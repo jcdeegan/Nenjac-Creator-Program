@@ -1,8 +1,8 @@
 /* Nenjac Creator offline helper.
    The app page always tries the network first (so updates show up right away)
-   and falls back to the saved copy when you're offline. Art, music and fonts are
-   saved the first time they load. */
-const CACHE = 'nenjac-creator-v6-1';
+   and falls back to the saved copy when you're offline. Art, music, fonts, the kit
+   PNGs and the spellcheck dictionary are saved the first time they load. */
+const CACHE = 'nenjac-creator-v6-3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
     return;
   }
-  const cacheable = (url.origin === location.origin && /\/assets\//.test(url.pathname)) || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || /\.(png|webmanifest)$/.test(url.pathname);
+  const cacheable = (url.origin === location.origin && (/\/assets\//.test(url.pathname) || (/\/(lib|kit)\//.test(url.pathname) && !/\.json$/.test(url.pathname)))) || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || /\.(png|webmanifest)$/.test(url.pathname);
   if (!cacheable || req.headers.has('range') || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
     if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }

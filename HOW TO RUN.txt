@@ -1,4 +1,4 @@
-NENJAC CREATOR 6.1: how to run it
+NENJAC CREATOR 6.3: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
@@ -6,6 +6,9 @@ animate it, post it.
 THE FILES
   Nenjac Creator/
     index.html             <- the app
+    kit/                   <- 🎭 the Nenjacimator Kit's starting PNGs (characters,
+                              backgrounds, props) + kit.json. Keep it next to index.html.
+    lib/                   <- spellcheck dictionary, the MP3 maker and the robot voice
     assets/                <- your art, backgrounds, props and music
       classic nenjac/      <- web-sized Classic Nenjac art + the 4 classic episodes
       sound fx/            <- the real sound effects (neen, vine boom, crash...)
@@ -87,6 +90,66 @@ ON YOUR PHONE
   notes and the wheels. The Pit, Animate and Art Studio work but are made for a big
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
+
+NEW IN 6.3: LIVE WRITING
+  ✍️ When you and Noah have the same script (or the same practice piece) open, every
+     change shows up on the other screen as it happens: computer ↔ computer, computer ↔
+     phone, phone ↔ phone. No more waiting 20 seconds for sync.
+     · The line someone is typing in is LOCKED for everyone else, with a dashed outline
+       and "Noah is typing…", so you never fight over a line. Type anywhere else.
+     · Typing on the phone: what he's typing shows up as a ghost line (with a blinking
+       cursor) before he hits Enter, then becomes a real line.
+     · 👁 Follow (up top on the computer, on the "is here" strip on the phone): your
+       screen scrolls along with his. Scroll yourself to stop following.
+     · Hot Potato on a shared script or practice piece is live now: watch his turn
+       happen word by word.
+     · GitHub sync still saves everything every ~20 seconds underneath. If the live link
+       can't connect (some school/work wifi blocks it), it just goes back to normal sync.
+     · Needs: both on 6.3 / Writer 2.3, both online, shared show connected, live cursors
+       on. Turn it off: Ctrl+K → Live writing (or ⚙ → Live cursors on the phone).
+
+NEW IN 6.2: THE YOU + NOAH UPDATE
+  🎭 NENJACIMATOR KIT (Make → 🎭 Kit): every character with all its expressions, plus
+     backgrounds and props. It started with everything in your "Nenjac City" folder
+     (minus the old "variants" folder; Young Warren is now warren_young_*).
+       ADD: drag PNGs onto a character (or ＋ Expression). Pick the expression, facing
+            and open/closed mouth, it names it for you: deegs_mad_left_open.png. If the
+            size doesn't match the base PNG it warns you (and can fit it for you).
+            A single-PNG character gets its own folder the moment it gets an expression.
+       DOWNLOAD: 📦 whole kit · 🆕 only what's new since your last download · ⬇ one
+            character's folder · ☑️ pick and choose. Unzip it and point Nenjacimator at
+            the "Nenjac City" folder. ⚙️ nenjacimator.json is its own button.
+       Anything you or Noah add, rename or delete syncs through the shared show. Noah
+       gets a 🎭 badge (and a ping). Deleted PNGs go to the Trash.
+  🔔 PHONE PINGS (Ctrl+K → Phone pings, or ⚙ in the phone writer): install the free
+     ntfy app, scan the code (or paste your channel), hit Send a test. You get pinged
+     when the other one changes a script, leaves a note, actors send takes, or the kit
+     gets new PNGs. Quiet hours per person. (Noah: ntfy from the App Store.)
+  👀 LIVE CURSORS: when you both have the same script open you see his line light up
+     with his name, and a pill up top says where he is. It connects your two devices
+     directly (ntfy just introduces them), so it's instant.
+  ⚔️ EDIT CLASHES: if you both change the same lines offline, an orange bar shows up
+     on the script: Pick versions → keep yours, his, or both, side by side.
+  🗑 TRASH (🗑 up top): scripts, characters, notes, ideas, practice pieces and kit PNGs
+     wait here until someone empties it. ♻️ brings anything back.
+  📜 WHO DID WHAT (📜 up top): script edits and kit changes from both of you.
+  ✅ Notes say "Seen by Noah · 2h ago". 📴 Offline? A chip counts what's waiting to sync.
+  🔤 SPELLCHECK: red squiggles in the script, click a word to fix it or add it to the
+     Nenjac dictionary (shared). Never flags character names, places, slang, swears or
+     AAAAAH. Turn it off: Ctrl+K → Spellcheck.
+  📌 PINS + 🗄 ARCHIVE: on scripts, practice pieces, ideas and notes.
+  🔁 RETAKES: 🔁 on any actor's take in the Voice Booth sends a redo to their page with
+     your note (Dailies' R key still works). Ctrl+K → Retakes shows what's still out.
+  🧼 AUTO-CLEAN: every take gets rumble cut and its loudness evened out, so quiet and
+     loud actors match. 🎤 Raw on a take switches back to the original.
+  🗣 HOW TO SAY IT: on a character's Bible card. Actors see it on their page and sides,
+     the robot voices say it right.
+  📄 EXPORT → Actor sides · 📚 Table read packet · 💬 Subtitles (.srt: words only, with
+     names, or TikTok chunks) · 🎧 Listen-on-the-go MP3 (your takes, a robot voice for
+     anything not recorded yet, a narrator, and the theme music).
+  📱 NENJAC WRITER 2.2: pings, live cursors, clash picker, Trash, who did what, receipts,
+     pins, an offline counter, and SHARE TO NENJAC (Android: share text or a link from
+     any app to the installed writer, it lands in the Idea Inbox or on a script).
 
 NEW IN 6.1: THE STREAMER UPDATE
   🔴 STREAMER MODE: the 🔴 button at the top (or Alt+Shift+L). Hides your GitHub key, setup

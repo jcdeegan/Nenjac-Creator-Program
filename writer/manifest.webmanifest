@@ -1,7 +1,7 @@
 {
   "name": "Nenjac Writer",
   "short_name": "Writer",
-  "description": "Write Nenjac on your phone: scripts, the Bible, Practice, Table Read, ideas and the Wheel. Syncs with the Nenjac Creator.",
+  "description": "Write Nenjac on your phone: scripts, the Bible, Practice, Table Read, ideas and the Wheel. Syncs with the Nenjac Creator. Share anything to it.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -61,5 +61,14 @@
         }
       ]
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
 }

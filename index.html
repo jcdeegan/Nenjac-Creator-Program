@@ -4071,6 +4071,106 @@ body.streamer :is(#syTok,#syRepo,#phBox,#phQr,#rmUrlIn,#rmOut,#rmQr,#caQr,#caMsg
 .spx .seg{display:inline-flex;border:2px solid #000;border-radius:10px;overflow:hidden}.spx .seg button{border:0;background:#fff;padding:6px 10px;font-weight:700;cursor:pointer;border-right:2px solid #000;font-family:var(--mono);font-size:13px}.spx .seg button:last-child{border-right:0}.spx .seg button.on{background:var(--sun)}
 .pot-new .seg{display:inline-flex;border:2px solid #000;border-radius:10px;overflow:hidden;flex-wrap:wrap}.pot-new .seg button{border:0;background:#fff;padding:6px 10px;font-weight:700;cursor:pointer;border-right:2px solid #000}.pot-new .seg button:last-child{border-right:0}.pot-new .seg button.on{background:var(--sun)}.pot-new .seg button[disabled]{opacity:.4}
 body.night .stp-big:not(.on),body.night .stp .seg button:not(.on),body.night .spx .seg button:not(.on),body.night .pot-new .seg button:not(.on),body.night #potPill:not(.mine){background:var(--card);color:var(--ink)}
+
+/* ===== [6.2] ===== */
+/* ⚡ long episodes stay fast */
+#editor .blk{content-visibility:auto;contain-intrinsic-size:auto 1.6em}
+/* 🗑 trash · 📜 activity · ⚔️ clashes · 🔔 pings · 🆕 what's new · 📖 dict */
+.modal:has(.trp),.modal:has(.acp),.modal:has(.pgp),.modal:has(.wnp),.modal:has(.dcp),.modal:has(.sdp),.modal:has(.srp),.modal:has(.m3p),.modal:has(.rtp){width:min(820px,100%)}
+.modal:has(.clp),.modal:has(.knp){width:min(960px,100%)}
+.tr-list,.ac-list,.wn-list,.rt-list{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;margin-top:8px}
+.tr-it,.ac-it,.wn-it,.rt-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--rule,#ddd);border-radius:12px;background:var(--card,#fff)}
+.tr-it small,.ac-it small,.wn-it small,.rt-it small{display:block;color:var(--muted)}
+.tr-k{font-size:12px;font-weight:800;white-space:nowrap;background:var(--soft,#eee);border-radius:8px;padding:3px 8px}
+.tr-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:30px;font-size:34px;color:var(--muted)}.tr-empty b{font-size:16px;color:var(--ink)}.tr-empty small{font-size:13px}
+.ac-av{width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;flex:none;border:2px solid #000}
+.wn-e{font-size:26px;width:36px;text-align:center}.wn-it b{font-size:15px}
+.rt-it.back{opacity:.65}
+#clashBar{position:sticky;top:0;z-index:13;display:flex;align-items:center;gap:8px;background:#e8590c;color:#fff;border:3px solid #000;border-radius:12px;box-shadow:var(--shadow-sm);padding:7px 8px 7px 12px;margin:0 auto 10px;max-width:860px;font-size:14px}
+#clashBar span{flex:1}#clashBar button{border:2px solid #000;background:var(--sun);color:#000;border-radius:8px;padding:4px 12px;font-weight:800;cursor:pointer}
+.clp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.clp-col{display:flex;flex-direction:column;gap:8px;border:3px solid #000;border-radius:14px;padding:10px;background:var(--card,#fff)}
+.clp-col h3{margin:0;font-size:15px}.clp-col small{color:var(--muted);font-weight:400}.clp-body{flex:1;max-height:42vh;overflow:auto;font-family:'Courier Prime',Courier,monospace;font-size:13px;background:var(--paper,#fffdf6);border-radius:8px;padding:8px}
+.cm{margin:2px 0;white-space:pre-wrap}.cm-character{text-align:center;margin-top:8px;font-weight:700}.cm-dialogue{margin:0 14%}.cm-paren{margin:0 22%;font-style:italic}.cm-scene{font-weight:800;margin-top:8px}.cm-note{background:#fff3bf;color:#5c4400;border-radius:6px;padding:2px 6px}.cm-empty{color:var(--muted);font-style:italic}
+@media (max-width:720px){.clp-grid{grid-template-columns:1fr}}
+.pgp-grid{display:grid;grid-template-columns:1fr 200px;gap:16px}.pgp-steps{padding-left:18px;margin:8px 0}.pgp-steps li{margin:3px 0}.pgp-qr{display:flex;flex-direction:column;align-items:center;gap:6px}.pgp-code{width:190px;background:#fff;border:3px solid #000;border-radius:12px;padding:6px}.pgp-code svg{width:100%;height:auto;display:block}
+.pgp-q{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--soft,#f2f2f2)}.pgp-kinds{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+@media (max-width:720px){.pgp-grid{grid-template-columns:1fr}}
+#ofcChip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;background:#ffe08a;color:#000;border:2px solid #000;border-radius:999px;padding:3px 10px;margin-left:6px;white-space:nowrap}
+#ofcChip.float{position:fixed;left:12px;bottom:12px;z-index:60}
+.dc-w{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+/* 👀 live cursors */
+#lvLayer{position:absolute;inset:0;pointer-events:none;z-index:3}
+.lv-cur{position:absolute;width:5px;border-radius:3px;background:var(--c);box-shadow:0 0 0 2px #fff8;transition:top .25s,height .25s}
+.lv-cur span{position:absolute;right:9px;top:-2px;white-space:nowrap;background:var(--c);color:#fff;font:800 11px/1 var(--font-ui,system-ui);padding:3px 7px;border-radius:7px 7px 2px 7px;border:2px solid #000}
+#lvPill{width:auto;padding:0 10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#lvPill i,.lv-dot{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;box-shadow:0 0 0 2px #000}
+.lv-dot{width:16px;height:16px;color:#fff;font:900 10px/16px system-ui;text-align:center;font-style:normal;margin-right:5px;vertical-align:1px}
+/* ✅ receipts */
+.np-seen{color:#2f9e44;font-weight:700}
+/* 📌 pins + archive */
+.pa-btns{display:inline-flex;gap:2px;margin-left:4px;opacity:.35;transition:opacity .15s}
+.script-item:hover .pa-btns,.wq-it:hover .pa-btns,.ql-idea:hover .pa-btns,.np-note:hover .pa-btns,.pa-pin .pa-btns,.pa-arch .pa-btns{opacity:1}
+.pa-b{border:0;background:none;cursor:pointer;font-size:13px;padding:2px 3px;border-radius:6px;filter:grayscale(1)}.pa-b.on{filter:none;background:var(--soft,#eee)}
+.pa-pin{box-shadow:inset 4px 0 0 var(--sun)}.pa-arch{opacity:.55}
+.pa-more{display:block;width:100%;margin:6px 0;border:2px dashed var(--rule,#ccc);background:none;color:var(--muted);border-radius:10px;padding:6px;font-weight:700;cursor:pointer}
+.script-item .pa-btns{position:absolute;right:30px;top:6px}.script-item{position:relative}
+/* 🔤 spellcheck */
+::highlight(nj-spell){text-decoration:underline wavy #e03131 1.5px;text-underline-offset:3px;text-decoration-skip-ink:none}
+#splPop{position:absolute;z-index:100;background:var(--card,#fff);color:var(--ink);border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;padding:6px;display:flex;flex-direction:column;min-width:190px;max-width:320px}
+#splPop button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:8px;cursor:pointer;font-weight:700;color:inherit}#splPop button:hover{background:var(--soft,#f1f1f1)}#splPop hr{border:0;border-top:2px solid var(--rule,#eee);margin:4px 0}
+#splPop button[data-sp]{font-size:15px}
+/* 🔁 retakes / 🧼 takes */
+.tk62{display:inline-flex;gap:4px;margin-left:6px}.tk62 .btn.on{background:#d3f9d8}
+.dl-pre{display:flex;flex-wrap:wrap;gap:6px}
+.bt-say{margin:10px auto;max-width:520px;background:#fff3bf;color:#5c4400;border:2px solid #000;border-radius:12px;padding:8px 12px;font-size:15px;text-align:center}
+/* 📄 sides · 💬 srt · 🎧 mp3 */
+.sd-list{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;margin-top:8px}
+.sd-it{display:flex;align-items:center;gap:10px;padding:7px 10px;border:2px solid var(--rule,#ddd);border-radius:10px;cursor:pointer}.sd-it b{min-width:120px}.sd-it small{flex:1;color:var(--muted)}
+.sr-prev{background:var(--paper,#fffdf6);border:2px solid var(--rule,#ddd);border-radius:10px;padding:10px;font-size:12px;max-height:200px;overflow:auto;white-space:pre-wrap}
+.srp .seg,.m3p .seg{flex-wrap:wrap}
+/* 🎭 the kit */
+#tabs [data-go="kit"].has-new::after{content:attr(data-n);position:absolute;top:2px;right:6px;background:#e03131;color:#fff;font:900 10px/16px system-ui;min-width:16px;height:16px;border-radius:8px;padding:0 4px}
+#tabs [data-go="kit"]{position:relative}
+.kit-wrap{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.kit-head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.kit-head h1{margin:0}.kit-head p{margin:4px 0 0}
+.kit-dl{display:flex;gap:6px;flex-wrap:wrap}.kit-dl .btn.on{background:var(--sun)}
+.kit-bar{display:flex;gap:8px;align-items:center;margin:16px 0 12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--paper,#fffdf6);padding:6px 0}.kit-bar .txt{width:200px}.kit-bar small{opacity:.6}
+.kit-pickbar{display:flex;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;background:var(--sun);border:3px solid #000;border-radius:12px}
+.kit-chars{display:flex;flex-direction:column;gap:12px}
+.kit-card{border:3px solid #000;border-radius:16px;background:var(--card,#fff);box-shadow:var(--shadow-sm);padding:10px 12px}
+.kit-card.single{display:inline-flex;flex-direction:column;vertical-align:top}
+.kit-card.kdrag,.kit-wrap.kdrag .kit-grid{outline:4px dashed #4a86e8;outline-offset:3px;background:color-mix(in srgb,#4a86e8 10%,var(--card,#fff))}
+.kit-ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}.kit-ch b{font-size:17px;text-transform:capitalize}.kit-ch small{color:var(--muted)}
+.kit-av{width:34px;height:34px;object-fit:contain;background:#f4f4f4;border-radius:8px;border:2px solid #000}
+.kit-face{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.kit-fl{width:62px;flex:none;font-size:12px;font-weight:800;color:var(--muted);padding-top:6px}
+.kit-row{display:flex;flex-wrap:wrap;gap:8px}.kit-pair{display:flex;gap:2px;background:var(--soft,#f2f2f2);border-radius:12px;padding:3px}
+.kit-th{position:relative;width:104px;border-radius:10px;background:repeating-conic-gradient(#eee 0 25%,#fafafa 0 50%) 0 0/14px 14px;border:2px solid transparent;cursor:default;overflow:hidden}
+.kit-th img{display:block;width:100%;height:104px;object-fit:contain}
+.kit-grid.bg .kit-th{width:200px}.kit-grid.bg .kit-th img{height:112px;object-fit:cover}
+.kit-th .kit-lb{display:block;font-size:11px;font-weight:700;text-align:center;padding:3px 4px;background:var(--card,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.kit-th .kit-new{position:absolute;top:4px;left:4px;background:#e03131;color:#fff;font:900 10px/1 system-ui;padding:3px 5px;border-radius:6px}
+.kit-th .kit-acts{position:absolute;top:3px;right:3px;display:none;gap:2px}.kit-th:hover .kit-acts{display:flex}
+.kit-th .kit-acts button{border:2px solid #000;background:#fff;border-radius:7px;font-size:12px;padding:1px 4px;cursor:pointer}
+.kit-th.sel{border-color:#4a86e8;box-shadow:0 0 0 3px #4a86e8}.kit-ck{position:absolute;top:4px;left:4px;font-size:16px}
+.kit-grid{display:flex;flex-wrap:wrap;gap:10px}
+.kit-add-tile{width:104px;min-height:126px;display:grid;place-items:center;text-align:center;border:3px dashed var(--rule,#ccc);border-radius:12px;font-weight:800;color:var(--muted);cursor:pointer;padding:6px}
+.kit-grid.bg .kit-add-tile{width:200px}
+.kit-foot{margin-top:18px}
+.knp-grid{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:8px}.knp-img{display:flex;flex-direction:column;align-items:center;gap:4px}.knp-img img{width:220px;height:220px;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fafafa 0 50%) 0 0/16px 16px;border:3px solid #000;border-radius:12px}
+.knp-chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;max-height:96px;overflow:auto}.knp-chips .chip{cursor:pointer}
+.knp-name{margin-top:12px;font-size:14px}.knp-name code{background:#1b1530;color:#ffd43b;padding:4px 8px;border-radius:8px;font-size:15px}
+.knp-w{margin-top:8px;background:#fff3bf;color:#5c4400;border:2px solid #000;border-radius:10px;padding:6px 10px;font-size:13px}
+@media (max-width:720px){.knp-grid{grid-template-columns:1fr}}
+body.night .kit-th .kit-lb{background:#1c2133}body.night .kit-th{background:repeating-conic-gradient(#2a3048 0 25%,#232840 0 50%) 0 0/14px 14px}
+body.night .knp-w,body.night .bt-say,body.night .cm-note{background:#4a3d00;color:#ffe08a}
+
+/* ===== [6.3] live writing ===== */
+#editor .blk.lw-lock{position:relative;outline:2px dashed var(--lwc);outline-offset:3px;border-radius:4px;cursor:not-allowed;background:color-mix(in srgb,var(--lwc) 8%,transparent)}
+#editor .blk.lw-lock::after{content:attr(data-lw);position:absolute;right:0;top:-12px;font:800 11px/1 system-ui;color:#fff;background:var(--lwc);border:2px solid #000;border-radius:7px;padding:3px 6px;pointer-events:none}
+.lv-cur.typing{animation:lwpulse 1s ease-in-out infinite}@keyframes lwpulse{50%{opacity:.45}}
+.lw-ghost{position:absolute;padding:6px 10px;border-radius:10px;border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card,#fff));color:var(--ink);font:14px 'Courier Prime',Courier,monospace;white-space:pre-wrap;pointer-events:none;transform:translateY(4px)}
+.lw-ghost b{font:800 11px system-ui;color:var(--c);margin-right:4px}.lw-ghost i{font-style:normal;animation:lwblink 1s steps(1) infinite;color:var(--c)}@keyframes lwblink{50%{opacity:0}}
+#lwFollow{width:auto;padding:0 10px;font-size:12px;font-weight:800;white-space:nowrap}#lwFollow.on{background:#4a86e8;color:#fff}
 </style>
 </head>
 <body data-mood="rehearsal">
@@ -8719,12 +8819,14 @@ async function buildEpisodeMix(events, A, {onProgress}={}){
   let n=0, lastLine=null; const total=events.length;
   for(const ev of events){
     n++; onProgress&&onProgress(n/total);
-    if(ev.k==='scene'){ scene=ev.x; if(!firstScene){ t+=A.sceneGap; if(A.sting){ items.push({k:'sfx',name:'whoosh',t:Math.max(0,t-.5)}); } } firstScene=false; continue; }
+    if(ev.k==='scene'){ scene=ev.x; if(!firstScene){ t+=A.sceneGap; if(A.sting){ items.push({k:'sfx',name:'whoosh',t:Math.max(0,t-.5)}); } } firstScene=false; if(A.narrate&&typeof njRobotBuf==='function'){ const nb=await njRobotBuf(njHeadingSay(ev.x),'NARRATOR'); if(nb){ items.push({k:'voice',buf:nb,t,dur:nb.duration,who:'NARRATOR',text:ev.x,scene,narr:true}); t+=nb.duration+.35; } } continue; }
     if(ev.k==='action'){ const nm=A.sfx?sfxForText(ev.x):null; if(nm) items.push({k:'sfx',name:nm,t});
+      if(A.narrate&&typeof njRobotBuf==='function'){ const nb=await njRobotBuf(ev.x,'NARRATOR'); if(nb){ items.push({k:'voice',buf:nb,t,dur:nb.duration,who:'NARRATOR',text:ev.x,scene,narr:true}); t+=nb.duration+.3; continue; } }
       if(A.actions){ const dur=Math.min(2.4,1+ev.x.split(/\s+/).length*.12); items.push({k:'action',t,dur,text:ev.x,scene}); t+=dur; } else if(nm) t+=Math.min(1.2,OSFX[nm].dur*.7);
       continue; }
     if(voiceStart==null) voiceStart=t;
     const placeOne=async(L,at,gi)=>{ const tk=findTake(L.key); if(tk){ const b=await renderTake(tk); if(b){ const dur=b._body||b.duration; items.push({k:'voice',buf:b,t:at,dur,who:L.who,text:L.text,take:true,scene,grpIdx:gi}); return dur; } }
+      if(A.missing==='robot'&&typeof njRobotBuf==='function'){ const rb=await njRobotBuf(L.text,L.who); if(rb){ items.push({k:'voice',buf:rb,t:at,dur:rb.duration,who:L.who,text:L.text,scene,grpIdx:gi}); return rb.duration; } }
       if(A.missing==='babble'){ let dur=babbleDur(L.text,pace); if(A.minRead) dur=Math.max(dur,readT(L.text)); items.push({k:'babble',t:at,dur,who:L.who,text:L.text,scene,grpIdx:gi}); return dur; }
       if(A.missing==='silence'){ const dur=Math.max(1,readT(L.text)); items.push({k:'gap',t:at,dur,who:L.who,text:L.text,scene,grpIdx:gi}); return dur; } return 0; };
     const dualOn=ev.dual&&lastLine, at=dualOn?lastLine.t:t; let dur=0;
@@ -11992,7 +12094,7 @@ drawWheel=function(){ whRender(); }; spinWheel=function(){ whSpin(); };
    points, storage safety, one-tab guard, error catcher, offline app,
    help menu, what's new, accessibility.
    =================================================================== */
-const APP_NAME='Nenjac Creator', APP_VER='6.1', BACKUP_FORMAT=2;
+const APP_NAME='Nenjac Creator', APP_VER='6.3', BACKUP_FORMAT=2;
 const showName = () => (S.settings.showName||'').trim() || 'Nenjac';
 S.version = Math.max(S.version||1, 4);
 const ONLINE_APP = /^https?:$/.test(location.protocol);
@@ -12002,6 +12104,14 @@ const ONLINE_APP = /^https?:$/.test(location.protocol);
 
 /* ---------- WHAT'S NEW ---------- */
 const CHANGELOG=[
+  {v:'6.3',title:'✍️ Live Writing',items:[
+    ['✍️','Write together, live','When you and Noah have the same script (or practice piece) open, every change shows up on the other screen as it happens, computer or phone. The line someone is typing in is locked for everyone else (with a “Noah is typing…” tag), so you never fight over a line. What he\'s typing on his phone shows up as a ghost line before he hits Enter. 👁 Follow scrolls your screen along with his. Hot Potato on a shared script is live now too. GitHub sync still saves everything underneath. Turn it off: Ctrl+K → Live writing.']]},
+  {v:'6.2',title:'🎭 The You + Noah Update',items:[
+    ['🎭','Nenjacimator Kit','A new 🎭 Kit room (Make): every character with all its expressions, plus backgrounds and props, shared with Noah. Drag PNGs onto a character and it names them the way Nenjacimator wants (deegs_mad_left_open.png), warns about wrong sizes, and gives single-PNG characters a folder automatically. Download the whole kit, just what\'s new, one character, or pick and choose. nenjacimator.json has its own button.'],
+    ['🔔','Phone pings + 👀 live cursors','Ctrl+K → Phone pings: your phone buzzes (free ntfy app) when Noah changes a script, leaves a note, actors send takes or the kit gets new PNGs, with quiet hours. When you both have a script open, you see his line light up as he moves.'],
+    ['🗑','Trash, edit clashes, who did what','Nothing is deleted for real until someone empties the 🗑 Trash. If you both change the same lines offline, a side-by-side picker lets you keep yours, his, or both. 📜 shows who changed what. Notes say “Seen by Noah”. Offline? A chip counts what\'s waiting to sync.'],
+    ['🔤','Writing','Nenjac spellcheck (red squiggles, click to fix, knows the show), pins + archive for scripts, practice pieces, ideas and notes, and long episodes stay fast.'],
+    ['🎙','Voices + paperwork','🔁 Retakes from the Voice Booth, 🧼 auto-cleaned takes (original kept), 🗣 “how to say it” on the Bible card, and Export → actor sides, a table read packet, subtitles (.srt) and an MP3 of the episode.']]},
   {v:'6.1',title:'🔴 Streamer Update',items:[
     ['🔍','What Changed','Open a script and every line that changed since you last looked (Noah\'s edits, or your own from your phone) is highlighted in blue, with a bar to jump between them. Scripts with changes waiting show a 🔍 count in the list. Works on the phone app too.'],
     ['🥔','Hot Potato','Ctrl+K → Hot Potato, or the card in 🏋️ Practice. One script and a timer: when it runs out, the script passes to the other writer mid-scene. Works across the shared show (computer or phone), or pass the laptop.'],
@@ -13138,13 +13248,14 @@ function mergeIdArr(b,l,r,ctx){ const bm=new Map(b.map(x=>[x.id,x])), lm=new Map
   return out; }
 const SY_VOLATILE=new Set(['updated','ratedAt','modified','lastOpened']);
 function merge3(b,l,r,ctx,depth=0,key=''){
+  if(depth===0&&ctx.script&&l&&l.id!=null) ctx.sid=l.id;
   if(deq(l,r)) return l; if(deq(b,l)) return r; if(deq(b,r)) return l;
   if(SY_VOLATILE.has(key)&&typeof l==='number'&&typeof r==='number') return Math.max(l,r);
   if(isObj(l)&&isObj(r)){ const bo=isObj(b)?b:{}, out={}; for(const k of new Set([...Object.keys(l),...Object.keys(r)])){ const v=merge3(bo[k],l[k],r[k],ctx,depth+1,k); if(v!==undefined) out[k]=v; } return out; }
   if(Array.isArray(l)&&Array.isArray(r)){ const bb=Array.isArray(b)?b:[], idd=a=>a.length&&a.every(x=>isObj(x)&&x.id!=null);
     if(idd(l)&&idd(r)&&(!bb.length||idd(bb))) return mergeIdArr(bb,l,r,ctx);
     const script=ctx.script&&depth===1&&key==='blocks';
-    const m=diff3(bb,l,r,(Lc,Rc)=>{ ctx.clash++; if(script) return [...Lc,{t:'note',x:`✂ SYNC CLASH: ${ctx.who||'Someone'} changed this part at the same time. Their version is below. Keep the one you like, then delete the other one and these ✂ notes.`},...Rc,{t:'note',x:'✂ End of their version'}]; return Lc; });
+    const m=diff3(bb,l,r,(Lc,Rc)=>{ ctx.clash++; if(script) return njClashMake(ctx,Lc,Rc); return Lc; });
     if(m) return m; }
   if(typeof l==='string'&&typeof r==='string'&&typeof b==='string'&&(l+r).includes('\n')){ const m=diff3(b.split('\n'),l.split('\n'),r.split('\n'),(Lc,Rc)=>{ ctx.clash++; return [...Lc,...Rc]; },x=>x); if(m) return m.join('\n'); }
   ctx.clash++; return l; }
@@ -13281,7 +13392,7 @@ async function syRound(){ const c=SY.cfg; SY.prog='Checking…'; syChip();
   c.lastCommit=newHead; c.joined=true; c.lastSync=Date.now(); SY.rmap=newR; sySaveCfg(); await SyncDB.write('meta',[{k:'remote',head:newHead,map:newR}]);
   if(applied.size){ save(true); await syRefresh(applied); }
   if(pulled&&head&&headMsg&&!headMsg.startsWith((c.name||'Someone')+':')) toast(`☁ ${esc(headMsg.slice(0,90))}`);
-  if(clashes) toast(`✂ ${clashes} sync clash${clashes>1?'es':''} in ${esc(clashIn.slice(0,2).join(', '))}. Both versions were kept${clashIn.length?' (look for the ✂ notes)':''}.`,'bad');
+  if(clashes) toast(`✂ ${clashes} sync clash${clashes>1?'es':''} in ${esc(clashIn.slice(0,2).join(', '))}. Both versions were kept${clashIn.length?' (pick one with the ⚔️ bar on the script)':''}.`,'bad');
   if(deferred){ SY.again=true; }
   SY.mode=null; return 'ok'; }
 
@@ -43110,8 +43221,9 @@ setTimeout(notesBadge,600);
 /* ---------- 🎬 the screenplay model: your script, the way the industry lays it out ---------- */
 const SP_OPT_DEF={heading:'int',titlePage:true,scenesNum:false};
 function spScene(x,o){ let h=String(x||'').replace(/^\[|\]$/g,'').trim().toUpperCase(); if(!h) return ''; if(o.heading==='int'&&!/^(INT|EXT|EST|I\/E|INT\.\/EXT)[\. ]/.test(h)) h='INT. '+h; return h; }
-function spModel(s,o={}){ o={...SP_OPT_DEF,...o}; const els=[]; let sn=0;
-  (s.blocks||[]).forEach(b=>{ const x=String(b.x||'').replace(/\s+$/,''); if(!x.trim()||b.t==='note') return;
+function spModel(s,o={}){ o={...SP_OPT_DEF,...o}; const els=[]; let sn=0, who='';
+  (s.blocks||[]).forEach(b=>{ const x=String(b.x||'').replace(/\s+$/,''); if(!x.trim()||b.t==='note') return; const n0=els.length;
+    if(b.t==='character') who=x.trim().toUpperCase(); else if(!['paren','dialogue','lyric'].includes(b.t)) who='';
     switch(b.t){
       case 'scene': { const h=spScene(x,o); if(h) els.push({t:'scene',x:h,n:++sn}); break; }
       case 'action': els.push({t:'action',x:x.replace(/^\[|\]$/g,'')}); break;
@@ -43122,7 +43234,7 @@ function spModel(s,o={}){ o={...SP_OPT_DEF,...o}; const els=[]; let sn=0;
       case 'song': els.push({t:'song',x:'SONG: '+x.trim().toUpperCase()}); break;
       case 'transition': { let t=x.replace(/^\[|\]$/g,'').trim().toUpperCase(); if(/^(INTRO|CREDITS|OUTRO|END CREDITS|TITLE CARD)$/.test(t)) els.push({t:'action',x:t,center:true}); else els.push({t:'transition',x:/:$/.test(t)?t:t+':'}); break; }
       default: els.push({t:'action',x});
-    } });
+    } for(let i=n0;i<els.length;i++){ els[i].sn=sn; if(who&&['character','paren','dialogue','lyric'].includes(els[i].t)) els[i].who=who; } });
   return {title:(s.title||'Untitled').trim(),code:s.code||'',by:o.by||s.author||'',contact:o.contact||'',draft:o.draft||new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),logline:s.logline||'',els,o}; }
 /* layout in Courier 12 (10 characters an inch, 6 lines an inch) */
 const SP_L={scene:{l:1.5,w:60,b:2},action:{l:1.5,w:60,b:1},character:{l:3.7,w:38,b:1},paren:{l:3.1,w:26,b:0},dialogue:{l:2.5,w:35,b:0},lyric:{l:2.5,w:35,b:0},song:{l:1.5,w:60,b:2},transition:{l:1.5,w:60,b:1,r:true}};
@@ -43131,7 +43243,7 @@ function spWrap(text,w){ const out=[]; String(text).split('\n').forEach(par=>{ l
     if((line+tok).length>w){ out.push(line.trimEnd()); line=tok; } else line+=tok; }); out.push(line.trimEnd()); }); return out; }
 function spLines(M){ /* every printed line: {x,l(in),bold,ital,under,center,right,kind} grouped in keep-together chunks */
   const chunks=[]; let cur=null, cue='';
-  M.els.forEach((e,i)=>{ const L=SP_L[e.t]||SP_L.action; const lines=spWrap(e.x,L.w).map(x=>({x,l:L.l,kind:e.t,bold:e.t==='scene'||e.t==='song',ital:e.t==='lyric',under:e.t==='song',right:L.r,center:e.center}));
+  M.els.forEach((e,i)=>{ const L=SP_L[e.t]||SP_L.action; const lines=spWrap(e.x,L.w).map(x=>({x,l:L.l,kind:e.t,who:e.who,sn:e.sn,bold:e.t==='scene'||e.t==='song',ital:e.t==='lyric',under:e.t==='song',right:L.r,center:e.center}));
     if(e.t==='character'){ cue=e.x; cur={blank:L.b,lines,speech:true,cue}; chunks.push(cur); return; }
     if((e.t==='paren'||e.t==='dialogue'||e.t==='lyric')&&cur&&cur.speech){ cur.lines.push(...lines); return; }
     cur={blank:e.t==='scene'&&i===0?0:L.b,lines,keepNext:e.t==='scene'||e.t==='song'}; chunks.push(cur); });
@@ -43142,8 +43254,8 @@ function spPaginate(M,perPage=54){ const pages=[[]]; let used=0; const chunks=sp
     if(used+need<=perPage){ for(let i=0;i<blank;i++) add({x:''}); c.lines.forEach(add); return; }
     if(c.speech&&c.lines.length>3&&perPage-used-blank>=4){ /* split the speech: (MORE) / (CONT'D) */
       for(let i=0;i<blank;i++) add({x:''}); let room=perPage-used-1, j=0; while(j<c.lines.length&&room>0){ add(c.lines[j]); j++; room--; }
-      if(c.lines[j-1]?.kind==='paren'){ pages[pages.length-1].pop(); j--; } add({x:'(MORE)',l:SP_L.character.l}); newPage();
-      add({x:c.cue+" (CONT'D)",l:SP_L.character.l,kind:'character'}); c.lines.slice(j).forEach(add); return; }
+      if(c.lines[j-1]?.kind==='paren'){ pages[pages.length-1].pop(); j--; } add({x:'(MORE)',l:SP_L.character.l,kind:'more',who:c.lines[0].who,sn:c.lines[0].sn}); newPage();
+      add({x:c.cue+" (CONT'D)",l:SP_L.character.l,kind:'character',who:c.lines[0].who,sn:c.lines[0].sn}); c.lines.slice(j).forEach(add); return; }
     newPage(); c.lines.forEach(add); });
   return pages.filter(p=>p.length); }
 /* plain-text to WinAnsi (what the PDF's built-in Courier can draw) */
@@ -43587,6 +43699,758 @@ ACH.push({id:'stream1',e:'🔴',n:'On Air',d:'Open the stream overlay'});
 { const _o=ovOpen; ovOpen=function(){ const w=_o.apply(this,arguments); if(w) unlock('stream1'); return w; }; }
 stApply();
 
+/* ===================================================================
+   [6.2] SHARED by the Creator and the phone Writer:
+   🔔 push pings (ntfy) · 👀 live cursors (straight computer-to-phone link,
+   ntfy only introduces the two) · ⚔️ edit clashes · 📜 activity · 🗑 trash
+   Each app sets NJP = {live(), save(), me(), syncOn(), dev} before use.
+   =================================================================== */
+const NJ_VER='6.2';
+const njBase=()=>{ try{ return (localStorage.getItem('nenjac.ntfy')||'https://ntfy.sh').replace(/\/$/,''); }catch(e){ return 'https://ntfy.sh'; } };
+const njSlug=n=>String(n||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'someone';
+function njHex(n){ const a=new Uint8Array(n); (crypto||window.crypto).getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+/* the shared "live" record (synced with the show): a secret channel name + everyone's ping settings */
+function njLive(){ const L=NJP.live(); if(!L.secret){ L.secret=njHex(12); NJP.save(); } L.people=L.people||{}; return L; }
+const njTopic=slug=>'nj'+njLive().secret+'-'+slug;
+function njMeReg(){ const me=NJP.me(); if(!me) return null; const L=njLive(), k=njSlug(me); const p=L.people[k]=L.people[k]||{name:me,since:Date.now()}; if(p.name!==me) p.name=me; return p; }
+function njOthers(){ const me=njSlug(NJP.me()); return Object.entries(njLive().people||{}).filter(([k,p])=>k!==me&&p&&p.pings!==false); }
+/* quiet hours: "23:00"–"09:00" in the receiver's own time zone */
+function njQuietUntil(p,now=Date.now()){ const q=p&&p.quiet; if(!q||!q.on||!q.from||!q.to) return 0; const tz=p.tz||undefined;
+  let parts; try{ parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(now)); }catch(e){ parts=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(now)); }
+  const hh=+parts.find(x=>x.type==='hour').value, mm=+parts.find(x=>x.type==='minute').value, cur=hh*60+mm, m=s=>{ const [a,b]=String(s).split(':'); return (+a||0)*60+(+b||0); }, f=m(q.from), t=m(q.to);
+  const inside=f<t?(cur>=f&&cur<t):(cur>=f||cur<t); if(!inside) return 0; let mins=(t-cur+1440)%1440; return now+mins*60e3; }
+const NJPING={log:[],last:{}};
+async function njSend(slug,{title,msg,tags,click,prio}){ const p=njLive().people[slug]; const at=njQuietUntil(p); const body={topic:njTopic(slug),title:String(title||'Nenjac').slice(0,120),message:String(msg||'').slice(0,900),tags:tags||[],priority:prio||3};
+  if(click) body.click=click; if(at) body.delay=String(Math.round(at/1000));
+  try{ const r=await fetch(njBase()+'/',{method:'POST',body:JSON.stringify(body)}); NJPING.log.unshift({to:slug,title:body.title,ok:r.ok,at:Date.now(),delay:!!at}); return r.ok; }catch(e){ NJPING.log.unshift({to:slug,title:body.title,ok:false,at:Date.now(),err:String(e)}); return false; } }
+/* kind = 'edits' | 'notes' | 'takes' | 'kit' ; to = 'others' | 'all' */
+async function njPing(kind,o,to='others'){ if(!NJP.syncOn()||!NJP.me()) return 0; njMeReg(); const me=njSlug(NJP.me());
+  const key=kind+'|'+(o.key||o.title); if(NJPING.last[key]&&Date.now()-NJPING.last[key]<60e3) return 0; NJPING.last[key]=Date.now();
+  const list=Object.entries(njLive().people).filter(([k,p])=>p&&p.pings!==false&&(to==='all'||k!==me)&&!(p.mute||[]).includes(kind)&&!(o.skip||[]).includes(k)); let n=0;
+  for(const [k] of list) if(await njSend(k,o)) n++; return n; }
+const njAppLink=(hash='')=>{ try{ const u=new URL(location.href); u.search=''; u.hash=hash; return u.href; }catch(e){ return ''; } };
+
+/* ---------- 👀 LIVE: who's where, right now ---------- */
+const LV={on:false,id:njHex(5),es:null,peers:{},others:{},me:null,lastSent:'',hb:0,listeners:[],msg:[],chunks:{},err:'',started:0};
+const LW={base:{},follow:null,ghost:{},lastSent:{},t:0,inDoc:new Set(),on:true,applying:false}; /* 6.3 live writing state */
+/* send anything to everyone connected (big messages are cut into pieces: phones only take small ones) */
+function lvSend(o,to){ const t=JSON.stringify(o), parts=[]; if(t.length>14000){ const id=njHex(4), n=Math.ceil(t.length/14000); for(let i=0;i<n;i++) parts.push(JSON.stringify({k:'chunk',id,n,i,d:t.slice(i*14000,(i+1)*14000)})); } else parts.push(t);
+  let sent=0; Object.entries(LV.peers).forEach(([pid,P])=>{ if(to&&pid!==to) return; if(P.ch&&P.ch.readyState==='open'){ try{ parts.forEach(x=>P.ch.send(x)); sent++; }catch(e){} } }); return sent; }
+function lvEmit(){ LV.listeners.forEach(f=>{ try{ f(LV.others); }catch(e){} }); }
+async function lvPub(o){ if(!LV.topic) return; try{ await fetch(njBase()+'/',{method:'POST',body:JSON.stringify({topic:LV.topic,message:JSON.stringify(o)})}); }catch(e){ LV.err='offline'; } }
+function lvStart(){ if(LV.on||!NJP.syncOn()||!NJP.me()||typeof RTCPeerConnection==='undefined'||typeof EventSource==='undefined') return; LV.on=true; LV.started=Date.now(); LV.topic=njTopic('live');
+  try{ LV.es=new EventSource(njBase()+'/'+LV.topic+'/sse'); }catch(e){ LV.on=false; LV.err='no live channel'; return; }
+  LV.es.onopen=()=>{ LV.err=''; lvPub({k:'hi',from:LV.id,name:NJP.me(),dev:NJP.dev}); };
+  LV.es.onerror=()=>{ LV.err='reconnecting'; };
+  LV.es.onmessage=ev=>{ let m; try{ m=JSON.parse(JSON.parse(ev.data).message||'{}'); }catch(e){ return; } if(!m||m.from===LV.id||(m.to&&m.to!==LV.id)) return; lvSignal(m); };
+  clearInterval(LV.hb); LV.hb=setInterval(()=>{ lvBeat(true); const now=Date.now(); Object.keys(LV.others).forEach(k=>{ if(now-LV.others[k].seen>45e3){ delete LV.others[k]; lvEmit(); } }); },15e3); }
+function lvStop(){ LV.on=false; try{ LV.es&&LV.es.close(); }catch(e){} Object.values(LV.peers).forEach(p=>{ try{ p.pc.close(); }catch(e){} }); LV.peers={}; LV.others={}; clearInterval(LV.hb); lvEmit(); }
+function lvGathered(pc){ return new Promise(res=>{ if(pc.iceGatheringState==='complete') return res(); const t=setTimeout(res,2500); pc.addEventListener('icegatheringstatechange',()=>{ if(pc.iceGatheringState==='complete'){ clearTimeout(t); res(); } }); }); }
+function lvPc(peer){ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}); const P=LV.peers[peer]={pc,ch:null,at:Date.now()};
+  pc.onconnectionstatechange=()=>{ if(['failed','closed','disconnected'].includes(pc.connectionState)){ setTimeout(()=>{ if(LV.peers[peer]&&LV.peers[peer].pc===pc&&pc.connectionState!=='connected'){ delete LV.peers[peer]; delete LV.others[peer]; lvEmit(); } },4000); } };
+  pc.ondatachannel=e=>lvWire(peer,e.channel); return P; }
+function lvWire(peer,ch){ const P=LV.peers[peer]; if(P) P.ch=ch; ch.onopen=()=>{ LV.lastSent=''; lvBeat(true); };
+  ch.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(_){ return; }
+    if(m.k==='chunk'){ const B=(LV.chunks[peer+'|'+m.id]=LV.chunks[peer+'|'+m.id]||[]); B[m.i]=m.d; if(B.filter(x=>x!=null).length===m.n){ delete LV.chunks[peer+'|'+m.id]; try{ m=JSON.parse(B.join('')); }catch(_){ return; } } else return; }
+    if(m.k==='pos'){ LV.others[peer]={...m,seen:Date.now()}; lvEmit(); } else if(m.k==='bye'){ delete LV.others[peer]; lvEmit(); }
+    LV.msg.forEach(f=>{ try{ f(peer,m); }catch(err){ console.warn(err); } }); };
+  ch.onclose=()=>{ delete LV.others[peer]; lvEmit(); }; }
+async function lvSignal(m){
+  if(m.k==='hi'){ if(LV.peers[m.from]&&LV.peers[m.from].ch?.readyState==='open') return;
+    if(LV.id<m.from){ const P=lvPc(m.from); const ch=P.pc.createDataChannel('nj'); lvWire(m.from,ch); await P.pc.setLocalDescription(await P.pc.createOffer()); await lvGathered(P.pc); lvPub({k:'offer',from:LV.id,to:m.from,sdp:P.pc.localDescription.sdp}); }
+    else lvPub({k:'hi',from:LV.id,name:NJP.me(),dev:NJP.dev,to:m.from}); return; }
+  if(m.k==='offer'){ const old=LV.peers[m.from]; if(old) try{ old.pc.close(); }catch(e){} const P=lvPc(m.from); await P.pc.setRemoteDescription({type:'offer',sdp:m.sdp}); await P.pc.setLocalDescription(await P.pc.createAnswer()); await lvGathered(P.pc); lvPub({k:'answer',from:LV.id,to:m.from,sdp:P.pc.localDescription.sdp}); return; }
+  if(m.k==='answer'){ const P=LV.peers[m.from]; if(P&&P.pc.signalingState==='have-local-offer') try{ await P.pc.setRemoteDescription({type:'answer',sdp:m.sdp}); }catch(e){} } }
+/* where I am: {sid,title,code,scene,bi,line} (or {} when not in a script) */
+function lvSet(pos){ LV.me=pos||{}; lvBeat(false); }
+function lvBeat(force){ const msg=JSON.stringify({k:'pos',name:NJP.me(),dev:NJP.dev,...(LV.me||{}),at:Date.now()}); const key=msg.replace(/"at":\d+/,''); if(!force&&key===LV.lastSent) return; LV.lastSent=key;
+  Object.values(LV.peers).forEach(P=>{ if(P.ch&&P.ch.readyState==='open') try{ P.ch.send(msg); }catch(e){} }); }
+const lvBeatSoon=(()=>{ let t=0; return ()=>{ clearTimeout(t); t=setTimeout(()=>lvBeat(false),250); }; })();
+function lvInScript(sid){ return Object.values(LV.others).filter(o=>o.sid&&String(o.sid)===String(sid)&&Date.now()-o.seen<45e3); }
+addEventListener('pagehide',()=>{ Object.values(LV.peers).forEach(P=>{ try{ P.ch&&P.ch.readyState==='open'&&P.ch.send(JSON.stringify({k:'bye'})); }catch(e){} }); });
+
+/* ---------- ⚔️ EDIT CLASHES: both versions are kept, you pick ---------- */
+/* in the script: a ▼ note, the version this device had, a ▲ note. The other version waits in the shared clash list. */
+const CLASH_RX=/^⚔️ EDIT CLASH ([a-z0-9]+) ▼/, CLASH_END_RX=/^⚔️ EDIT CLASH ([a-z0-9]+) ▲/;
+function njClashMake(ctx,Lc,Rc){ const id=njHex(4), me=(typeof NJP!=='undefined'&&NJP.me())||'You', who=ctx.who||'Someone';
+  const rec={id,sid:ctx.sid||'',at:Date.now(),a:{who:me,blocks:JSON.parse(JSON.stringify(Lc))},b:{who,blocks:JSON.parse(JSON.stringify(Rc))}}; (NJP.clashes()[id]=rec);
+  return [{t:'note',x:`⚔️ EDIT CLASH ${id} ▼ ${me} and ${who} both changed this part. ${me}'s version is below; ${who}'s is saved. Pick one with the clash picker.`},...Lc,{t:'note',x:`⚔️ EDIT CLASH ${id} ▲ end of the clash`}]; }
+function njClashesIn(s){ const out=[]; (s.blocks||[]).forEach((b,i)=>{ if(b.t!=='note') return; const m=String(b.x||'').match(CLASH_RX); if(m) out.push({id:m[1],i}); }); return out; }
+function njClashSpan(s,id){ const B=s.blocks||[]; const a=B.findIndex(b=>b.t==='note'&&String(b.x).match(CLASH_RX)?.[1]===id); if(a<0) return null; let e=B.findIndex((b,i)=>i>a&&b.t==='note'&&String(b.x).match(CLASH_END_RX)?.[1]===id); if(e<0) e=a; return [a,e]; }
+/* choice: 'a' | 'b' | 'both'. The "a" side is whatever is in the script now (so edits made since still count). */
+function njClashResolve(s,id,choice){ const sp=njClashSpan(s,id); if(!sp) return false; const [a,e]=sp, cur=s.blocks.slice(a+1,e), rec=NJP.clashes()[id], other=rec?rec.b.blocks:[];
+  const take=choice==='a'?cur:choice==='b'?other:[...cur,...other]; s.blocks.splice(a,e-a+1,...JSON.parse(JSON.stringify(take))); if(!s.blocks.length) s.blocks.push({t:'scene',x:''}); delete NJP.clashes()[id]; s.updated=Date.now(); return true; }
+
+/* ---------- 📜 ACTIVITY (shared log, newest first) ---------- */
+function njAct(e){ const A=NJP.activity(); A.items=A.items||[]; const now=Date.now(), who=NJP.me()||'Someone';
+  const prev=A.items.find(x=>x.who===who&&x.kind===e.kind&&x.ref===e.ref&&now-x.at<20*60e3&&x.verb===e.verb);
+  if(prev&&e.merge!==false){ prev.n=(prev.n||0)+(e.n||0); prev.cut=(prev.cut||0)+(e.cut||0); prev.at=now; if(e.text) prev.text=e.text; if(e.list) prev.list=[...new Set([...(prev.list||[]),...e.list])].slice(-12); }
+  else A.items.unshift({id:njHex(4),who,at:now,dev:NJP.dev,...e,merge:undefined}); if(A.items.length>400) A.items.length=400; NJP.save(); }
+function njActLine(x){ const t=x.title?`“${x.title}”`:'';
+  if(x.kind==='script') return x.verb==='new'?`started ${t}`:x.verb==='del'?`deleted ${t}`:x.verb==='restore'?`brought back ${t}`:`changed ${x.n||0} line${x.n===1?'':'s'}${x.cut?`, cut ${x.cut}`:''} in ${t}`;
+  if(x.kind==='kit'){ const L=(x.list||[]).slice(0,3).join(', '); return x.verb==='add'?`added ${x.n||1} PNG${(x.n||1)>1?'s':''} to the kit${L?': '+L:''}`:x.verb==='ren'?`renamed ${x.text||'a PNG'} in the kit`:x.verb==='del'?`deleted ${x.text||'a PNG'} from the kit`:x.verb==='restore'?`brought back ${x.text||'a PNG'} in the kit`:`changed the kit`; }
+  return x.text||''; }
+
+/* ---------- 🗑 TRASH (shared): nothing is gone until someone empties it ---------- */
+function njTrashPut(col,obj,label){ const T=NJP.trash(); T.items=T.items||[]; if(T.items.some(x=>x.col===col&&x.obj&&String(x.obj.id)===String(obj.id))) return;
+  T.items.unshift({id:njHex(4),col,label:label||obj.title||obj.name||obj.x||obj.text||'Untitled',obj:JSON.parse(JSON.stringify(obj)),by:NJP.me()||'Someone',at:Date.now()}); NJP.save(); }
+const TRASH_LABEL={scripts:'✍️ Script',chars:'📖 Character',lore:'🗺 Lore',notes:'🗒 Note',ideas:'💡 Idea',wild:'🎙 Wild line',practice:'🏋️ Practice piece',kit:'🎭 Kit PNG'};
+
+/* ===================================================================
+   [6.2] NENJAC CREATOR 6.2: the "you + Noah" update
+   🗑 Trash · ⚔️ Edit clashes · 🔔 Phone pings · 📜 Who did what ·
+   👀 Live cursors · ✅ Read receipts · 📴 Offline counter ·
+   🔤 Nenjac spellcheck · 📌 Pins + archive · ⚡ Big-episode speed
+   =================================================================== */
+S.live=S.live||{}; S.activity=S.activity||{items:[]}; S.trash=S.trash||{items:[]}; S.clashes=S.clashes||{}; S.dict=S.dict||{words:[]};
+['live','activity','trash','clashes','dict'].forEach(k=>{ if(typeof SY_MISC!=='undefined'&&!SY_MISC.includes(k)) SY_MISC.push(k); });
+var NJP={live:()=>(S.live=S.live&&typeof S.live==='object'?S.live:{}),save:()=>save(),me:()=>myName(),syncOn:()=>syOn(),dev:'💻',
+  clashes:()=>(S.clashes=S.clashes&&typeof S.clashes==='object'?S.clashes:{}),activity:()=>(S.activity=S.activity||{items:[]}),trash:()=>(S.trash=S.trash||{items:[]})};
+const lsJ=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
+const lsW=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+function iconBtn(id,ico,title){ if($('#'+id)) return $('#'+id); $('#notesBtn')?.insertAdjacentHTML('beforebegin',`<button class="iconbtn" id="${id}" title="${title}" aria-label="${title}">${ico}</button>`); return $('#'+id); }
+
+/* ===================================================================
+   🗑 TRASH: anything deleted (by you or Noah) waits here until someone empties it
+   =================================================================== */
+const TW={snap:{},pause:0,notes:{}};
+const TW_COLS=['scripts','chars','lore','notes','ideas','wild'];
+const twArr=c=>c==='practice'?(S.practice?.pieces||[]):(S[c]||[]);
+function twEmpty(c,o){ if(c==='scripts') return !(o.blocks||[]).some(b=>String(b.x||'').trim())&&!(o.title||'').trim(); if(c==='practice') return !(o.blocks||[]).some(b=>String(b.x||'').trim()); if(c==='notes') return !String(o.text||'').trim(); if(c==='ideas') return !String(o.x||'').trim(); return false; }
+function twSnap(){ [...TW_COLS,'practice'].forEach(c=>{ const m=new Map(); twArr(c).forEach(o=>{ if(o&&o.id!=null) m.set(String(o.id),o); }); TW.snap[c]=m; }); }
+function twLabel(c,o){ return c==='scripts'?((o.code?o.code+' · ':'')+(o.title||'Untitled')):c==='chars'?o.name:c==='lore'?(o.title||o.name):c==='notes'?String(o.text||'').slice(0,80):c==='ideas'?String(o.x||'').slice(0,80):c==='practice'?(o.title||'Practice piece'):c==='wild'?String(o.text||'').slice(0,60):'Item'; }
+function twCheck(){ if(TW.pause||TW.busy) return; const gone=[];
+  for(const c of [...TW_COLS,'practice']){ const prev=TW.snap[c]; if(!prev) continue; const now=new Set(twArr(c).map(o=>String(o&&o.id))); for(const [id,o] of prev) if(!now.has(id)&&!twEmpty(c,o)) gone.push([c,id,o]); }
+  twSnap(); if(!gone.length) return; TW.busy=true; try{ gone.forEach(([c,id,o])=>{ njTrashPut(c,o,twLabel(c,o)); if(c==='scripts') njAct({kind:'script',verb:'del',ref:id,title:twLabel(c,o),merge:false}); }); } finally{ TW.busy=false; } }
+function trashRestore(id){ const T=NJP.trash(), it=(T.items||[]).find(x=>x.id===id); if(!it) return;
+  if(it.col==='kit'){ if(typeof kitRestore==='function') kitRestore(it); }
+  else { const arr=it.col==='practice'?(S.practice.pieces=S.practice.pieces||[]):(S[it.col]=S[it.col]||[]); if(!arr.some(o=>String(o.id)===String(it.obj.id))) arr.push(JSON.parse(JSON.stringify(it.obj)));
+    if(it.col==='scripts') njAct({kind:'script',verb:'restore',ref:it.obj.id,title:it.label,merge:false}); }
+  T.items=T.items.filter(x=>x!==it); twSnap(); save(); syncSoon(800); toast(`♻️ ${esc(it.label)} is back`,'good'); try{ renderScriptList(); }catch(e){} }
+function trashOpen(filter=''){ const T=NJP.trash(), list=(T.items||[]).filter(x=>!filter||x.col===filter);
+  const kinds=[...new Set((T.items||[]).map(x=>x.col))];
+  openModal(`<div class="trp"><div class="row"><h2 class="grow">🗑 Trash</h2>${T.items?.length?'<button class="btn sm red" data-tr="empty">Empty Trash</button>':''}<button class="btn sm" onclick="closeModal()">✕</button></div>
+    <p class="tiny muted">Everything you or Noah delete waits here until someone empties the Trash. Bring anything back with ♻️.</p>
+    ${kinds.length>1?`<div class="seg mini" style="margin:6px 0 10px"><button data-trf="" class="${!filter?'on':''}">All ${T.items.length}</button>${kinds.map(k=>`<button data-trf="${k}" class="${filter===k?'on':''}">${TRASH_LABEL[k]||k} ${T.items.filter(x=>x.col===k).length}</button>`).join('')}</div>`:''}
+    <div class="tr-list">${list.map(x=>`<div class="tr-it" data-trid="${x.id}"><span class="tr-k">${TRASH_LABEL[x.col]||x.col}</span><div class="grow"><b>${esc(x.label)}</b><small>deleted by ${esc(x.by||'someone')} · ${ago(x.at)}</small></div><button class="btn sm primary" data-tr="back">♻️ Restore</button><button class="btn sm" data-tr="kill" title="Delete forever">✕</button></div>`).join('')||'<div class="tr-empty">🗑<b>The Trash is empty.</b><small>Deleted scripts, characters, notes, ideas, practice pieces and kit PNGs show up here.</small></div>'}</div></div>`);
+  $('#modal .trp').onclick=e=>{ const f=e.target.closest('[data-trf]'); if(f) return trashOpen(f.dataset.trf); const b=e.target.closest('[data-tr]'); if(!b) return; const a=b.dataset.tr;
+    if(a==='empty'){ if(!confirm(`Empty the Trash? ${T.items.length} thing${T.items.length===1?'':'s'} will be gone for good, for you and Noah.`)) return; if(typeof kitPurge==='function') kitPurge(T.items.filter(x=>x.col==='kit')); T.items=[]; save(); syncSoon(800); return trashOpen(); }
+    const id=b.closest('[data-trid]')?.dataset.trid; if(a==='back'){ trashRestore(id); return trashOpen(filter); }
+    if(a==='kill'){ const it=T.items.find(x=>x.id===id); if(!it||!confirm(`Delete “${it.label}” forever?`)) return; if(it.col==='kit'&&typeof kitPurge==='function') kitPurge([it]); T.items=T.items.filter(x=>x!==it); save(); syncSoon(800); trashOpen(filter); } }; }
+{ const _r=syRound; syRound=async function(){ TW.pause++; try{ return await _r.apply(this,arguments); } finally{ TW.pause--; twSnap(); } }; }
+
+/* ===================================================================
+   ⚔️ EDIT CLASHES: pick a version, side by side
+   =================================================================== */
+function clashBar(){ const s=activeScript(); let bar=$('#clashBar'); const C=s?njClashesIn(s):[]; if(!C.length){ bar?.remove(); return; }
+  if(!bar){ $('#pageWrap')?.insertAdjacentHTML('afterbegin','<div id="clashBar"></div>'); bar=$('#clashBar'); }
+  const who=[...new Set(C.map(c=>S.clashes[c.id]?.b?.who).filter(Boolean))].join(' & ')||'the other writer';
+  bar.innerHTML=`<span>⚔️ <b>${C.length} edit clash${C.length>1?'es':''}</b> with ${esc(who)}: you both changed the same lines.</span><button class="ok" data-clash="open">Pick versions</button>`; }
+function clashMini(blocks){ return (blocks||[]).map(b=>`<div class="cm cm-${b.t}">${esc(b.t==='character'?String(b.x).toUpperCase():b.t==='paren'?'('+String(b.x).replace(/^\(|\)$/g,'')+')':b.x)}</div>`).join('')||'<div class="cm cm-empty">(nothing: they deleted this part)</div>'; }
+function clashOpen(){ syncEditor(); const s=activeScript(); if(!s) return; const C=njClashesIn(s); if(!C.length){ closeModal(); clashBar(); return; }
+  const c=C[0], rec=S.clashes[c.id], sp=njClashSpan(s,c.id), cur=s.blocks.slice(sp[0]+1,sp[1]), A=rec?.a?.who||myName()||'You', Bw=rec?.b?.who||'Noah';
+  openModal(`<div class="clp"><div class="row"><h2 class="grow">⚔️ Edit clash ${C.length>1?`1 of ${C.length}`:''}</h2><button class="btn sm" onclick="closeModal()">✕</button></div>
+    <p class="tiny muted">${esc(A)} and ${esc(Bw)} changed the same part of <b>${esc(s.title||'this script')}</b> at the same time${rec?' ('+ago(rec.at)+')':''}. Keep one, or keep both and clean it up yourself.</p>
+    <div class="clp-grid"><div class="clp-col"><h3>${esc(A)}'s version <small>(in the script now)</small></h3><div class="clp-body">${clashMini(cur)}</div><button class="btn primary" data-cpick="a">Keep ${esc(A)}'s</button></div>
+      <div class="clp-col"><h3>${esc(Bw)}'s version</h3><div class="clp-body">${rec?clashMini(rec.b.blocks):'<div class="cm cm-empty">⏳ Their version is still on its way. Sync in a few seconds and open this again.</div>'}</div><button class="btn primary" data-cpick="b" ${rec?'':'disabled'}>Keep ${esc(Bw)}'s</button></div></div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-cpick="both" ${rec?'':'disabled'}>Keep both (one after the other)</button></div></div>`);
+  $('#modal .clp').onclick=e=>{ const p=e.target.closest('[data-cpick]')?.dataset.cpick; if(!p) return; syncEditor(); njClashResolve(s,c.id,p); save(); loadScriptIntoEditor(s); syncSoon(800); toast(p==='both'?'⚔️ Kept both. Clean it up when you\'re ready.':'⚔️ Clash settled','good'); clashOpen(); }; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-clash="open"]')) clashOpen(); });
+
+/* ===================================================================
+   🔔 PHONE PINGS (ntfy) + 📜 WHO DID WHAT
+   =================================================================== */
+const RP={dirty:lsJ('nenjac.repDirty',{}),snap:lsJ('nenjac.repSnap',{}),notes:{},pend:{}};
+function rpStore(){ lsW('nenjac.repDirty',RP.dirty); lsW('nenjac.repSnap',RP.snap); }
+function rpInit(){ let ch=false; (S.scripts||[]).forEach(s=>{ if(!RP.snap[s.id]){ RP.snap[s.id]=chgPrint(s.blocks||[]); ch=true; } }); if(ch) rpStore(); (S.notes||[]).forEach(n=>RP.notes[n.id]=(n.replies||[]).length); }
+const scLabel=s=>(s.code?s.code+' · ':'')+(s.title||'Untitled');
+function rpTick(force){ const now=Date.now(); let ch=false;
+  for(const sid of Object.keys(RP.dirty)){ if(!force&&now-RP.dirty[sid]<120e3) continue; const s=S.scripts.find(x=>String(x.id)===sid); delete RP.dirty[sid]; ch=true; if(!s) continue;
+    const prev=RP.snap[sid]; const nowP=chgPrint(s.blocks||[]); RP.snap[sid]=nowP; if(!prev){ njAct({kind:'script',verb:'new',ref:sid,title:scLabel(s),merge:false}); continue; }
+    const d=chgDiff(prev,s.blocks||[]), P=RP.pend[sid]||{n:0,cut:0}; delete RP.pend[sid]; const n=d.fresh.length+P.n, cut=d.cut+P.cut; if(!n&&!cut) continue;
+    njAct({kind:'script',verb:'edit',ref:sid,title:scLabel(s),n,cut});
+    const live=(typeof lwPeersHere==='function'?lwPeersHere(sid):[]).map(p=>njSlug(LV.others[p]?.name));
+    njPing('edits',{title:`✍️ ${myName()} changed ${n} line${n===1?'':'s'}${cut?`, cut ${cut}`:''}`,msg:scLabel(s),tags:['pencil2'],click:njAppLink('#s='+sid),key:'e'+sid,skip:live}); }
+  if(ch) rpStore(); }
+setInterval(()=>rpTick(false),30e3);
+addEventListener('pagehide',()=>{ try{ rpTick(true); }catch(e){} });
+{ const _s=syncEditor; syncEditor=function(){ const s=S.scripts.find(x=>x.id===editorScriptId), u=s?.updated; const r=_s.apply(this,arguments); if(s&&s.updated!==u&&!LW.applying){ RP.dirty[s.id]=Date.now(); lvBeatSoon(); } return r; }; }
+/* note pings: new notes and replies by me */
+function rpNotes(){ const me=myName(); if(!me) return; for(const n of S.notes||[]){ const was=RP.notes[n.id], now=(n.replies||[]).length;
+    if(was==null){ RP.notes[n.id]=now; if(n.author===me&&Date.now()-(n.at||0)<60e3) njPing('notes',{title:`🗒 ${me} left a note`,msg:`${n.where?.label||''}: ${n.text}`,tags:['memo'],click:njAppLink('#n='+n.id),key:'n'+n.id}); continue; }
+    if(now>was){ RP.notes[n.id]=now; const r=n.replies[now-1]; if(r&&r.author===me) njPing('notes',{title:`↩ ${me} replied to a note`,msg:r.text,tags:['speech_balloon'],click:njAppLink('#n='+n.id),key:'r'+n.id+now}); } } }
+/* takes from actors */
+const RPT={n:0,who:new Set(),t:0};
+{ const _a=rmAddTake; rmAddTake=async function(blob,take,meta){ const r=await _a.apply(this,arguments); if(r!=='dup'&&r!=='bad'){ RPT.n++; RPT.who.add(meta?.by||take?.w||'An actor'); clearTimeout(RPT.t); RPT.t=setTimeout(()=>{ const n=RPT.n, w=[...RPT.who].join(', '); RPT.n=0; RPT.who=new Set(); njPing('takes',{title:`🎙 ${n} new take${n===1?'':'s'} came in`,msg:`From ${w}. Open the Voice Booth → Dailies.`,tags:['microphone'],key:'t'+Date.now()},'all'); },20e3); } return r; }; }
+/* the save hook: trash watcher + note pings + offline counter */
+const OFC={set:new Set(),fail:false};
+{ const _s=save; save=function(){ try{ twCheck(); }catch(e){ console.warn(e); } try{ rpNotes(); }catch(e){} if(syOn()) OFC.set.add(current==='desk'?'s:'+S.activeScript:'x:'+current); return _s.apply(this,arguments); }; }
+{ const _r=syRound; syRound=async function(){ try{ const r=await _r.apply(this,arguments); if(!SY.err&&!SY.hold) OFC.set.clear(); OFC.fail=false; return r; } catch(e){ OFC.fail=true; throw e; } finally{ ofcShow(); } }; }
+function ofcShow(){ const n=OFC.set.size, off=navigator.onLine===false||OFC.fail||!!SY.err; let c=$('#ofcChip');
+  if(!syOn()||!n||!off){ c?.remove(); return; } if(!c){ $('#syncBtn')?.insertAdjacentHTML('afterend','<span id="ofcChip" title="These are saved on this computer and go out as soon as sync works again"></span>'); c=$('#ofcChip'); if(!c){ document.body.insertAdjacentHTML('beforeend','<span id="ofcChip" class="float"></span>'); c=$('#ofcChip'); } }
+  c.textContent=`📴 ${n} change${n===1?'':'s'} waiting to sync`; }
+addEventListener('online',()=>{ ofcShow(); syncSoon(500); }); addEventListener('offline',ofcShow); setInterval(ofcShow,5000);
+
+function pingPanel(){ const me=myName(); if(!syOn()){ toast('Pings go through your shared show. Connect it first (⚙ → Shared show).','bad'); return; }
+  if(!me){ const n=prompt('Your name (so Noah knows who changed what)',''); if(!n) return; S.settings.myName=n.trim(); save(); }
+  const p=njMeReg(), topic=njTopic(njSlug(myName())), url=njBase()+'/'+topic; p.tz=p.tz||Intl.DateTimeFormat().resolvedOptions().timeZone; const q=p.quiet=p.quiet||{on:false,from:'01:00',to:'09:00'}; save();
+  let qr=''; try{ const z=qrcode(0,'M'); z.addData(url); z.make(); qr=z.createSvgTag({cellSize:4,margin:2,scalable:true}); }catch(e){}
+  const others=njOthers();
+  openModal(`<div class="pgp"><div class="row"><h2 class="grow">🔔 Phone pings</h2><button class="btn sm" onclick="closeModal()">✕</button></div>
+    <div class="pgp-grid"><div><p>Your phone gets a notification when <b>${others.length?esc(others.map(([k,o])=>o.name).join(' & ')):'the other writer'}</b> changes a script, leaves you a note, when actors send takes, and when the kit gets new PNGs. Works even with the app closed.</p>
+      <ol class="pgp-steps"><li>Get the free <b>ntfy</b> app (Play Store on your Galaxy, App Store on an iPhone).</li><li>Scan this code with the phone camera, or in the app tap <b>＋</b> and type the channel name below.</li><li>Hit <b>Send a test</b>. Done.</li></ol>
+      <label class="lab">Your channel (keep it private)</label><div class="row"><input class="txt grow" readonly value="${esc(topic)}" id="pgTopic"><button class="btn sm" id="pgCopy">Copy</button></div>
+      <label class="row" style="margin-top:12px"><input type="checkbox" id="pgOn" ${p.pings!==false?'checked':''}> <b>Send me pings</b></label>
+      <div class="pgp-q"><label class="row"><input type="checkbox" id="pgQ" ${q.on?'checked':''}> <b>Quiet hours</b> (they wait until morning)</label><div class="row" style="gap:6px"><input class="txt" type="time" id="pgFrom" value="${q.from}"> to <input class="txt" type="time" id="pgTo" value="${q.to}"></div></div>
+      <label class="lab">Ping me about</label><div class="pgp-kinds">${[['edits','✍️ Script edits'],['notes','🗒 Notes + replies'],['takes','🎙 Voice takes + retakes'],['kit','🎭 New kit PNGs']].map(([k,l])=>`<label><input type="checkbox" data-pk="${k}" ${(p.mute||[]).includes(k)?'':'checked'}> ${l}</label>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="pgTest">📲 Send a test</button><span class="tiny muted" id="pgMsg"></span></div></div>
+      <div class="pgp-qr">${qr?`<div class="pgp-code">${qr}</div>`:''}<small>Scan with your phone</small></div></div>
+    ${NJPING.log.length?`<details style="margin-top:10px"><summary class="tiny">Recent pings</summary>${NJPING.log.slice(0,8).map(l=>`<div class="tiny">${l.ok?'✅':'⚠️'} ${esc(l.to)} · ${esc(l.title)} · ${ago(l.at)}${l.delay?' · waiting for quiet hours':''}</div>`).join('')}</details>`:''}</div>`);
+  const W=$('#modal .pgp'), upd=()=>{ p.pings=$('#pgOn').checked; q.on=$('#pgQ').checked; q.from=$('#pgFrom').value||'01:00'; q.to=$('#pgTo').value||'09:00'; p.mute=$$('[data-pk]',W).filter(x=>!x.checked).map(x=>x.dataset.pk); save(); syncSoon(1500); };
+  W.addEventListener('change',upd); $('#pgCopy').onclick=()=>{ navigator.clipboard?.writeText(topic); toast('Copied'); };
+  $('#pgTest').onclick=async()=>{ upd(); const ok=await njSend(njSlug(myName()),{title:'🎉 Nenjac pings work',msg:`This is how you'll hear about ${others.length?others[0][1].name+'\'s':'the other writer\'s'} edits.`,tags:['tada']}); $('#pgMsg').textContent=ok?(njQuietUntil(p)?'Sent. It\'s quiet hours, so it waits until they end.':'Sent! Check your phone.'):'Couldn\'t reach ntfy. Online?'; }; unlock('ping1'); }
+
+function actOpen(f=''){ const A=NJP.activity(), list=(A.items||[]).filter(x=>!f||x.kind===f).slice(0,150);
+  openModal(`<div class="acp"><div class="row"><h2 class="grow">📜 Who did what</h2><span class="seg mini"><button data-af="" class="${!f?'on':''}">Everything</button><button data-af="script" class="${f==='script'?'on':''}">✍️ Scripts</button><button data-af="kit" class="${f==='kit'?'on':''}">🎭 Kit</button></span><button class="btn sm" onclick="closeModal()">✕</button></div>
+    <div class="ac-list">${list.map(x=>`<div class="ac-it"><span class="ac-av" style="--c:${nameColor(x.who)}">${esc((x.who||'?')[0])}</span><div class="grow"><div><b>${esc(x.who)}</b> ${esc(njActLine(x))}</div><small>${ago(x.at)} · ${x.dev==='📱'?'on the phone':'on the computer'}</small></div>${x.kind==='script'&&x.verb!=='del'&&S.scripts.some(s=>String(s.id)===String(x.ref))?`<button class="btn sm" data-ago="s:${esc(x.ref)}">Open</button>`:x.kind==='kit'?'<button class="btn sm" data-ago="kit">Kit</button>':''}</div>`).join('')||'<p class="tiny muted" style="padding:12px">Nothing yet. Script edits and kit changes from both of you show up here.</p>'}</div></div>`);
+  $('#modal .acp').onclick=e=>{ const a=e.target.closest('[data-af]'); if(a) return actOpen(a.dataset.af); const g=e.target.closest('[data-ago]')?.dataset.ago; if(!g) return; closeModal(); if(g==='kit') return go('kit'); S.activeScript=g.slice(2); save(); go('desk'); }; }
+function nameColor(n){ let h=0; for(const c of String(n||'')) h=(h*31+c.charCodeAt(0))>>>0; return `hsl(${h%360} 65% 52%)`; }
+
+/* ===================================================================
+   👀 LIVE CURSORS: see Noah's line move as he types
+   =================================================================== */
+function lvMyPos(){ if(current!=='desk') return {where:current}; const s=activeScript(); if(!s) return {}; const b=currentBlock(); const kids=[...ED.children]; const bi=b?kids.indexOf(b):-1;
+  let scene=0; for(let i=0;i<=bi&&i<kids.length;i++) if(kids[i].dataset.t==='scene') scene++; return {sid:s.id,title:s.title||'Untitled',code:s.code||'',scene,bi,line:b?b.textContent.slice(0,70):''}; }
+document.addEventListener('selectionchange',()=>{ if(!LV.on||current!=='desk') return; const a=document.activeElement; if(a!==ED&&!ED.contains(a)) return; lvSet(lvMyPos()); });
+{ const _g=go; go=function(scr,...a){ const r=_g(scr,...a); if(LV.on) lvSet(lvMyPos()); setTimeout(lvRender,60); return r; }; }
+function lvRender(){ let layer=$('#lvLayer'); const d=typeof lwDeskDoc==='function'?lwDeskDoc():null, here=d?lvInScript(d.id):[];
+  if(!here.length&&!Object.keys(LW.ghost||{}).length){ layer&&(layer.innerHTML=''); } else { const host=ED.parentElement; if(getComputedStyle(host).position==='static') host.style.position='relative'; if(!layer||layer.parentElement!==host){ layer?.remove(); host.insertAdjacentHTML('beforeend','<div id="lvLayer" aria-hidden="true"></div>'); layer=$('#lvLayer'); }
+    const kids=ED.children, H=host.getBoundingClientRect(), E=ED.getBoundingClientRect(); layer.innerHTML=here.map(o=>{ const b=kids[Math.min(o.bi,kids.length-1)]; if(!b||o.bi<0) return ''; const R=b.getBoundingClientRect(), top=R.top-H.top+host.scrollTop, c=nameColor(o.name);
+      return `<div class="lv-cur ${o.ty&&Date.now()-o.ty<4000?'typing':''}" style="top:${Math.round(top)}px;height:${Math.round(R.height)}px;left:${Math.round(E.left-H.left-12)}px;--c:${c}"><span>${esc(o.name)}${o.dev==='📱'?' 📱':''}${o.ty&&Date.now()-o.ty<4000?' ✍️':''}</span></div>`; }).join('')+(typeof lwGhostHTML==='function'?lwGhostHTML(H,E):''); }
+  let pill=$('#lvPill'); const all=Object.values(LV.others).filter(o=>Date.now()-o.seen<45e3);
+  if(!all.length){ pill?.remove(); } else { if(!pill){ $('#notesBtn')?.insertAdjacentHTML('beforebegin','<button class="iconbtn" id="lvPill" title="Who\'s in the app right now"></button>'); pill=$('#lvPill'); }
+    if(pill){ const o=all[0]; pill.innerHTML=`<i style="--c:${nameColor(o.name)}"></i>${esc(o.name)}${o.sid?` · ${esc(o.code||o.title||'')}${o.scene?' sc.'+o.scene:''}`:o.where?' · '+esc(SCREEN_NAMES?.[o.where]||o.where):''}${all.length>1?` +${all.length-1}`:''}`; pill.dataset.sid=o.sid||''; pill.dataset.bi=o.bi??''; } }
+  $$('#scriptList .script-item').forEach(el=>{ const n=lvInScript(el.dataset.id); el.querySelector('.lv-dot')?.remove(); if(n.length) el.querySelector('b')?.insertAdjacentHTML('afterbegin',n.map(o=>`<span class="lv-dot" style="--c:${nameColor(o.name)}" title="${esc(o.name)} is in here">${esc(o.name[0])}</span>`).join('')); }); }
+LV.listeners.push(()=>lvRender());
+document.addEventListener('click',e=>{ const p=e.target.closest('#lvPill'); if(!p||!p.dataset.sid) return; S.activeScript=p.dataset.sid; save(); go('desk'); setTimeout(()=>{ const b=ED.children[+p.dataset.bi]; b?.scrollIntoView({block:'center',behavior:'smooth'}); },300); });
+ED.addEventListener('input',()=>{ clearTimeout(LV.rt); LV.rt=setTimeout(lvRender,200); });
+addEventListener('resize',()=>lvRender());
+function lvBoot(){ if(syOn()&&myName()&&S.settings.live!==false){ njMeReg(); lvStart(); setTimeout(()=>lvSet(lvMyPos()),800); } }
+setTimeout(lvBoot,2500);
+{ const _b=syBegin; syBegin=async function(){ const r=await _b.apply(this,arguments); setTimeout(lvBoot,3000); return r; }; }
+
+/* ===================================================================
+   ✅ READ RECEIPTS on notes
+   =================================================================== */
+{ const _r=renderNotes; renderNotes=function(){ _r.apply(this,arguments); const me=myName(); if(!me) return; const k=njSlug(me), now=Date.now(); let ch=false;
+  $$('#notesPanel .np-note').forEach(el=>{ const n=S.notes.find(x=>x.id===el.dataset.nid); if(!n) return;
+    if(n.author!==me){ n.seen=n.seen||{}; const last=Math.max(n.at||0,...(n.replies||[]).map(r=>r.at||0)); if(!n.seen[k]||n.seen[k]<last){ n.seen[k]=now; ch=true; } }
+    const by=Object.entries(n.seen||{}).filter(([s])=>s!==k).sort((a,b)=>b[1]-a[1]); if(n.author===me&&by.length){ const nm=s=>(S.live?.people?.[s]?.name)||s.replace(/-/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
+      el.querySelector('.np-meta')?.insertAdjacentHTML('beforeend',`<span class="np-seen"> · Seen by ${by.map(([s,t])=>`${esc(nm(s))} · ${ago(t)}`).join(', ')}</span>`); } });
+  if(ch){ save(); syncSoon(3000); } }; }
+
+/* ===================================================================
+   📌 PINS + 🗄 ARCHIVE (scripts, practice pieces, ideas, notes)
+   =================================================================== */
+const PA={show:{}};
+function paObj(kind,id){ return kind==='script'?S.scripts.find(x=>String(x.id)===id):kind==='practice'?(S.practice?.pieces||[]).find(x=>String(x.id)===id):kind==='idea'?(S.ideas||[]).find(x=>String(x.id)===id):kind==='note'?(S.notes||[]).find(x=>String(x.id)===id):null; }
+function paDecorate(box,kind,sel,idOf,{where='append'}={}){ if(!box) return; const items=$$(sel,box); if(!items.length) return; const pinned=[], arch=[];
+  items.forEach(el=>{ const id=idOf(el), o=id&&paObj(kind,id); if(!o) return; el.classList.toggle('pa-pin',!!o.pinned); el.classList.toggle('pa-arch',!!o.archived);
+    if(!el.querySelector('.pa-btns')){ const html=`<span class="pa-btns"><button class="pa-b ${o.pinned?'on':''}" data-pa="pin" data-pk="${kind}" data-pid="${esc(id)}" title="${o.pinned?'Unpin':'Pin to the top'}">📌</button><button class="pa-b ${o.archived?'on':''}" data-pa="arch" data-pk="${kind}" data-pid="${esc(id)}" title="${o.archived?'Bring back from the archive':'Archive (hide it, still searchable)'}">🗄</button></span>`;
+      const host=el.querySelector('.np-act,.ql-acts')||el; if(where==='append'||host!==el) host.insertAdjacentHTML('beforeend',html); else el.insertAdjacentHTML('afterbegin',html); }
+    if(o.pinned&&!o.archived) pinned.push(el); if(o.archived) arch.push(el); });
+  const parent=items[0].parentElement; pinned.reverse().forEach(el=>parent.insertBefore(el,parent.firstChild));
+  parent.querySelector(':scope > .pa-more')?.remove(); arch.forEach(el=>{ parent.appendChild(el); el.hidden=!PA.show[kind]; });
+  if(arch.length) parent.insertAdjacentHTML('beforeend',`<button class="pa-more" data-pa="show" data-pk="${kind}">🗄 ${PA.show[kind]?'Hide':'Show'} archived (${arch.length})</button>`);
+  const m=parent.querySelector(':scope > .pa-more'); if(m&&arch.length) parent.insertBefore(m,arch[0]); }
+function paRerender(kind){ if(kind==='script') renderScriptList(); else if(kind==='practice') wqRender(); else if(kind==='idea') openIdeas(); else if(kind==='note') renderNotes(); }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-pa]'); if(!b) return; e.stopPropagation(); e.preventDefault(); const kind=b.dataset.pk;
+  if(b.dataset.pa==='show'){ PA.show[kind]=!PA.show[kind]; return paRerender(kind); }
+  const o=paObj(kind,b.dataset.pid); if(!o) return; if(b.dataset.pa==='pin'){ o.pinned=!o.pinned; if(o.pinned) o.archived=false; } else { o.archived=!o.archived; if(o.archived) o.pinned=false; toast(o.archived?'🗄 Archived. It\'s still in search, and in “Show archived”.':'Back from the archive'); }
+  save(); paRerender(kind); },true);
+{ const _r=renderScriptList; renderScriptList=function(){ _r.apply(this,arguments); paDecorate($('#scriptList'),'script','.script-item',el=>el.dataset.id,{where:'append'}); try{ lvRender(); }catch(e){} }; }
+{ const _w=wqItem; wqItem=function(p){ return _w.apply(this,arguments).replace('<div class="wq-it"',`<div class="wq-it" data-pp="${p.id}"`); }; }
+{ const _r=wqRender; wqRender=function(){ const r=_r.apply(this,arguments); $$('.wq-list').forEach(L=>paDecorate(L,'practice','.wq-it[data-pp]',el=>el.dataset.pp)); return r; }; }
+{ const _o=openIdeas; openIdeas=function(){ const r=_o.apply(this,arguments); paDecorate($('#modal .ql-ideas'),'idea','.ql-idea[data-idea]',el=>el.dataset.idea); return r; }; }
+{ const _r=renderNotes; renderNotes=function(){ const r=_r.apply(this,arguments); paDecorate($('#notesPanel .np-list'),'note','.np-note[data-nid]',el=>el.dataset.nid); return r; }; }
+
+/* ===================================================================
+   🔤 NENJAC SPELLCHECK: red squiggles, tap to fix, knows the show
+   =================================================================== */
+const SPL={all:null,rank:null,top:[],loading:null,ranges:new Map(),bad:[],t:0,known:null,knownKey:''};
+const SPL_SLANG=`bruh bro bros brah dude dudes yo yeah yea yep yup nope nah naw ya yall y'all ain't gonna wanna gotta lemme gimme kinda sorta dunno outta lotta tryna finna boutta lowkey highkey fr frfr ngl tbh idk idc imo smh lmao lmfao lol lmaooo rofl omg omfg wtf wth stfu af ong deadass bet cap nocap sus sussy simp simping stan vibe vibes vibing vibin rizz rizzler mid slay slayed bussin sheesh yeet yeeted periodt bestie fam goat goated npc delulu ick skibidi gyatt ohio sigma aura cringe cringy based ratio rekt noob noobs pwned hype hyped lit salty savage shook snatched tea thicc boujee bougie extra fire drip dripped clout flex flexing ghosted ghosting jk ok okay okey k kk ugh uh uhh um umm hmm hm mhm huh heh hehe haha hahaha ha ah ahh oh ooh ohh ow ouch oof yikes eww ew whoa woah wow yay boo woo woohoo whoo psst shh pfft meh bleh blah duh dang darn heck frick fricking freaking frickin fuck fucks fucked fucker fuckers fucking fuckin motherfucker motherfuckers motherfucking shit shits shitty shitting bullshit horseshit dipshit shithead bitch bitches bitchin bitching ass asses asshole assholes dumbass jackass badass smartass damn dammit goddamn goddammit hell crap crappy piss pissed dick dicks dickhead prick bastard bastards douche douchebag twat wanker bollocks bloody cunt slut whore hoe hoes thot pussy cock jizz boner tits titties boobs butt butthole weed blunt blunts joint bong dab dabs edible edibles stoned stoner baked blazed 420 vape vaping nenjac nenshi dont im ive cant wont didnt doesnt isnt wasnt werent youre theyre thats whats lets hes shes wouldnt couldnt shouldnt aint youve weve theyll youll gotcha whatcha y'know c'mon 'cause cuz cos tho thru nite ok'd youtube youtuber tiktok tiktoker instagram insta google googled netflix spotify iphone android samsung discord twitch roblox minecraft fortnite mcdonalds walmart starbucks dunkin uber doordash venmo snapchat facebook twitter selfie emoji emojis podcast livestream`.split(/\s+/);
+async function splLoad(){ if(SPL.all) return true; if(SPL.loading) return SPL.loading; SPL.loading=(async()=>{ try{ const r=await fetch('lib/words.txt'); if(!r.ok) throw 0; const L=(await r.text()).split('\n'); const n=+L[0]||0; SPL.rank=new Map(); SPL.top=L.slice(1,n+1); SPL.top.forEach((w,i)=>SPL.rank.set(w,i)); SPL.all=new Set(L); return true; } catch(e){ SPL.err=true; return false; } })(); return SPL.loading; }
+function splKnown(){ const key=(S.chars||[]).length+'|'+(S.lore||[]).length+'|'+(S.dict?.words||[]).length; if(SPL.known&&SPL.knownKey===key) return SPL.known; const K=new Set(SPL_SLANG);
+  const add=t=>String(t||'').toLowerCase().split(/[^a-z']+/).forEach(w=>{ w=w.replace(/^'+|'+$/g,''); if(w) K.add(w.replace(/'s$/,'')); });
+  (S.chars||[]).forEach(c=>{ add(c.name); (c.aliases||c.nicknames||[]).forEach?.(add); add(c.nickname); }); (S.lore||[]).forEach(l=>add(l.title||l.name)); (S.dict?.words||[]).forEach(add);
+  try{ (typeof CT_PLACES_RAW!=='undefined'?CT_PLACES_RAW:[]).forEach(p=>add(p[1])); }catch(e){} SPL.known=K; SPL.knownKey=key; return K; }
+function splOk(w){ const lw=w.toLowerCase().replace(/[’]/g,"'"); if(lw.length<2&&lw!=='a'&&lw!=='i') return true; if(/\d/.test(lw)) return true; if(/([a-z])\1\1/.test(lw)) return true; /* AAAAAH, NEEEEN, hmmmm */
+  if(/^(ha)+h?$|^(he)+$|^a+h+$|^o+h+$|^u+[hg]+$|^m+$|^h+m+$|^b+r+$|^z+$|^s+h+$|^w+o+w*$/.test(lw)) return true; const K=splKnown(); const base=lw.replace(/'s$|'$/,'');
+  if(SPL.all.has(lw)||SPL.all.has(base)||K.has(lw)||K.has(base)) return true;
+  for(const suf of ["n't","'ll","'re","'ve","'d","'m"]) if(lw.endsWith(suf)&&SPL.all.has(lw.slice(0,-suf.length))) return true;
+  if(lw.endsWith("in'")&&SPL.all.has(lw.slice(0,-1)+'g')) return true; if(/-/.test(lw)) return lw.split('-').every(p=>!p||splOk(p)); return false; }
+function splScan(blk){ const out=[]; if(!blk||blk.dataset.t==='character'||blk.dataset.t==='transition') return out; const tw=document.createTreeWalker(blk,NodeFilter.SHOW_TEXT); let n;
+  let prevTxt=''; while((n=tw.nextNode())){ const t=n.nodeValue; const rx=/[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]/g; let m; while((m=rx.exec(t))){ const w=m[0], before=(prevTxt+t.slice(0,m.index)).replace(/\s+$/,''); if(/^[A-Z][a-z]/.test(w)&&before&&!/[.!?:"“(\[]$/.test(before)) continue; /* a Name mid-sentence */ if(!splOk(w)){ const r=document.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[0].length); out.push(r); } } prevTxt+=t; } return out; }
+function splPaint(){ if(!window.CSS?.highlights||typeof Highlight==='undefined') return; const all=[]; SPL.ranges.forEach(L=>all.push(...L)); SPL.bad=all; CSS.highlights.set('nj-spell',new Highlight(...all)); }
+async function splAll(){ if(!splOn()){ SPL.ranges.clear(); splPaint(); return; } if(!(await splLoad())) return; SPL.ranges.clear(); [...ED.children].forEach(b=>SPL.ranges.set(b,splScan(b))); splPaint(); }
+const splOn=()=>S.settings.spell!==false&&!!window.CSS?.highlights;
+function splBlock(){ if(!splOn()||!SPL.all) return; const b=currentBlock(); [...SPL.ranges.keys()].forEach(k=>{ if(!k.isConnected) SPL.ranges.delete(k); }); if(b) SPL.ranges.set(b,splScan(b)); splPaint(); }
+ED.addEventListener('input',()=>{ clearTimeout(SPL.t); SPL.t=setTimeout(splBlock,350); });
+{ const _l=loadScriptIntoEditor; loadScriptIntoEditor=function(){ const r=_l.apply(this,arguments); setTimeout(splAll,120); setTimeout(clashBar,60); return r; }; }
+function splDist(a,b,max){ const n=a.length,m=b.length; if(Math.abs(n-m)>max) return max+1; const d=[]; for(let i=0;i<=n;i++){ d[i]=[i]; } for(let j=1;j<=m;j++) d[0][j]=j;
+  for(let i=1;i<=n;i++){ let best=1e9; for(let j=1;j<=m;j++){ const c=a[i-1]===b[j-1]?0:1; let v=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c); if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) v=Math.min(v,d[i-2][j-2]+1); d[i][j]=v; if(v<best) best=v; } if(best>max) return max+1; } return d[n][m]; }
+function splSuggest(w){ const lw=w.toLowerCase(), out=[]; for(const c of SPL.top){ if(Math.abs(c.length-lw.length)>2||c[0]!==lw[0]&&c[1]!==lw[1]) continue; const d=splDist(lw,c,2); if(d<=2) out.push([d*1e6+SPL.rank.get(c),c]); }
+  out.sort((a,b)=>a[0]-b[0]); const cap=s=>w===w.toUpperCase()&&w.length>1?s.toUpperCase():w[0]===w[0].toUpperCase()?s[0].toUpperCase()+s.slice(1):s; return out.slice(0,5).map(x=>cap(x[1])); }
+ED.addEventListener('click',e=>{ $('#splPop')?.remove(); if(!SPL.bad.length) return; const pos=document.caretPositionFromPoint?document.caretPositionFromPoint(e.clientX,e.clientY):null; const cr=pos?null:document.caretRangeFromPoint?.(e.clientX,e.clientY);
+  const node=pos?pos.offsetNode:cr?.startContainer, off=pos?pos.offset:cr?.startOffset; if(!node) return; const hit=SPL.bad.find(r=>r.startContainer===node&&off>=r.startOffset&&off<=r.endOffset); if(!hit) return;
+  const word=hit.toString(), sug=splSuggest(word), rect=hit.getBoundingClientRect();
+  document.body.insertAdjacentHTML('beforeend',`<div id="splPop" style="left:${Math.round(rect.left+scrollX)}px;top:${Math.round(rect.bottom+scrollY+6)}px">${sug.map(s=>`<button data-sp="${esc(s)}">${esc(s)}</button>`).join('')||'<span class="tiny muted">No guesses</span>'}<hr><button data-spa="add">📖 Add “${esc(word)}” to the Nenjac dictionary</button><button data-spa="ign">Ignore</button></div>`);
+  $('#splPop').onmousedown=ev=>ev.preventDefault(); $('#splPop').onclick=ev=>{ const s=ev.target.closest('[data-sp]')?.dataset.sp, a=ev.target.closest('[data-spa]')?.dataset.spa; if(!s&&!a) return; $('#splPop').remove();
+    if(s){ const sel=getSelection(); sel.removeAllRanges(); sel.addRange(hit); document.execCommand('insertText',false,s); splBlock(); return; }
+    if(a==='add'){ S.dict.words=[...new Set([...(S.dict.words||[]),word.toLowerCase()])]; save(); syncSoon(3000); SPL.known=null; splAll(); toast(`📖 “${esc(word)}” is a Nenjac word now (for Noah too)`); }
+    if(a==='ign'){ SPL.known?.add(word.toLowerCase()); splAll(); } }; });
+document.addEventListener('mousedown',e=>{ if(!e.target.closest('#splPop')) $('#splPop')?.remove(); });
+
+/* ===================================================================
+   ⚡ big episodes stay fast, deep links, commands, what's new
+   =================================================================== */
+function njDeepLink(){ const h=location.hash||''; let m=h.match(/^#s=(.+)$/); if(m){ const s=S.scripts.find(x=>String(x.id)===decodeURIComponent(m[1])); if(s){ S.activeScript=s.id; go('desk'); } history.replaceState(null,'',location.pathname+location.search); return; }
+  m=h.match(/^#n=(.+)$/); if(m){ const n=S.notes.find(x=>x.id===decodeURIComponent(m[1])); if(n){ openNotes(); try{ noteJump(n); }catch(e){} } history.replaceState(null,'',location.pathname+location.search); } }
+setTimeout(njDeepLink,1200); addEventListener('hashchange',njDeepLink);
+setTimeout(()=>{ rpInit(); twSnap(); },300);
+{ const _c=commands; commands=function(){ const C=_c(); C.push(
+  {ico:'🗑',label:`Trash${S.trash?.items?.length?` (${S.trash.items.length})`:''}`,run:()=>trashOpen(),kw:'trash deleted restore undelete recycle bin'},
+  {ico:'🔔',label:'Phone pings (notifications)',run:()=>pingPanel(),kw:'ping push notification ntfy phone alert'},
+  {ico:'📜',label:'Who did what (activity)',run:()=>actOpen(),kw:'activity log history who changed edits'},
+  {ico:'🔤',label:splOn()?'Spellcheck: turn off':'Spellcheck: turn on',run:()=>{ S.settings.spell=S.settings.spell===false; save(); splAll(); toast(S.settings.spell===false?'Spellcheck off':'🔤 Spellcheck on'); },kw:'spelling spell check typo dictionary'},
+  {ico:'📖',label:'Nenjac dictionary',run:()=>dictOpen(),kw:'dictionary words spelling custom'},
+  {ico:'👀',label:S.settings.live===false?'Live cursors: turn on':'Live cursors: turn off',run:()=>{ S.settings.live=S.settings.live===false; save(); if(S.settings.live===false) lvStop(); else lvBoot(); toast(S.settings.live===false?'Live cursors off':'👀 Live cursors on'); },kw:'live cursor presence where is noah'},
+  {ico:'🆕',label:'What\'s new in 6.2',run:()=>wnOpen(),kw:'whats new update changelog 6.2'}); return C; }; }
+function dictOpen(){ const W=S.dict.words||[]; openModal(`<div class="dcp"><div class="row"><h2 class="grow">📖 Nenjac dictionary</h2><button class="btn sm" onclick="closeModal()">✕</button></div><p class="tiny muted">Words spellcheck never flags (shared with Noah). Character names, places from the Bible and lore, slang, swears and stretched-out sounds (AAAAH, NEEEEN) are already covered.</p>
+  <div class="row"><input class="txt grow" id="dcIn" placeholder="Add a word"><button class="btn primary" id="dcAdd">Add</button></div><div class="dc-w">${W.map(w=>`<span class="chip">${esc(w)} <span class="x" data-dx="${esc(w)}">✕</span></span>`).join('')||'<span class="tiny muted">Nothing added yet.</span>'}</div></div>`);
+  $('#dcAdd').onclick=()=>{ const w=$('#dcIn').value.trim().toLowerCase(); if(!w) return; S.dict.words=[...new Set([...W,w])]; save(); SPL.known=null; dictOpen(); splAll(); };
+  $('#modal .dcp').onclick=e=>{ const x=e.target.closest('[data-dx]')?.dataset.dx; if(!x) return; S.dict.words=W.filter(w=>w!==x); save(); SPL.known=null; dictOpen(); splAll(); }; }
+iconBtn('trashBtn','🗑','Trash: deleted stuff waits here').addEventListener('click',()=>trashOpen());
+{ const b=iconBtn('actBtn','📜','Who did what'); b.addEventListener('click',()=>actOpen()); }
+ACH.push({id:'ping1',e:'🔔',n:'Ping!',d:'Set up phone pings'},{id:'kit1',e:'🎭',n:'Kit Builder',d:'Add a PNG to the Nenjacimator kit'},{id:'mp31',e:'🎧',n:'Radio Hour',d:'Export an episode as an MP3'},{id:'sides1',e:'📄',n:'Sides Ready',d:'Make actor sides'});
+
+/* 🆕 what's new, with "show me" buttons */
+const WN620=[['🎭','Nenjacimator Kit','Every character, expression, background and prop in one place. Add variants, it names them right, and download the exact folder for Premiere.',()=>go('kit')],
+  ['🔔','Phone pings','Your phone buzzes when Noah changes a script, leaves a note, actors send takes, or the kit gets new PNGs.',()=>pingPanel()],
+  ['👀','Live cursors','See exactly which line Noah is on while you both write. A pill up top says where he is.',()=>{ go('desk'); toast('👀 When Noah has the same script open, his line lights up in his color.'); }],
+  ['⚔️','Edit clash picker','If you both changed the same lines offline, pick yours, his, or both, side by side.',()=>{ go('desk'); toast('⚔️ Clashes show a bar at the top of the script when they happen.'); }],
+  ['🗑','Trash','Deleted scripts, characters, notes, ideas, practice pieces and kit PNGs wait here until someone empties it.',()=>trashOpen()],
+  ['📜','Who did what','A log of script edits and kit changes from both of you.',()=>actOpen()],
+  ['✅','Read receipts','Your notes say “Seen by Noah · 2h ago”.',()=>{ NOTES_FILTER='all'; openNotes(); }],
+  ['🔤','Nenjac spellcheck','Red squiggles, click to fix. Never flags character names, places, slang, swears or AAAAAH.',()=>{ go('desk'); setTimeout(splAll,300); }],
+  ['📌','Pins + archive','Pin the scripts you\'re on, archive the old ones. Same for practice pieces, ideas and notes.',()=>go('desk')],
+  ['🔁','Retakes','🔁 on any actor take in the Voice Booth sends a redo to their page, with your note. 🔁 Retakes shows what\'s still out.',()=>{ go('voice'); setTimeout(()=>typeof rtPanel==='function'&&rtPanel(),400); }],
+  ['🧼','Auto-clean takes','Every take gets rumble cut and evened-out loudness, so quiet and loud actors match. The original is kept (🎤 Raw).',()=>go('voice')],
+  ['🗣','Pronunciation','Add “how to say it” to a character in the Bible. Actors see it, and the robot voices say it right.',()=>go('bible')],
+  ['📄','Sides, packets, subtitles, MP3','Export → actor sides, a table read packet, subtitles (.srt) or an MP3 of the episode to listen to on the go.',()=>{ go('desk'); setTimeout(()=>$('#exportMenu')?.classList.add('open'),300); }],
+  ['📴','Offline counter','No wifi? A chip says how many changes are waiting to sync.',()=>toast('📴 It shows up next to the sync button when you\'re offline.')]];
+function wnOpen(){ openModal(`<div class="wnp"><div class="row"><h2 class="grow">🆕 New in 6.2</h2><button class="btn sm" onclick="closeModal()">✕</button></div><div class="wn-list">${WN620.map((w,i)=>`<div class="wn-it"><span class="wn-e">${w[0]}</span><div class="grow"><b>${w[1]}</b><small>${w[2]}</small></div><button class="btn sm primary" data-wn="${i}">Show me</button></div>`).join('')}</div></div>`);
+  $('#modal .wnp').onclick=e=>{ const i=e.target.closest('[data-wn]')?.dataset.wn; if(i==null) return; closeModal(); WN620[+i][3](); }; }
+
+/* ===================================================================
+   [6.2] VOICES + PAPERWORK
+   🗣 Pronunciation · 🧼 Auto-clean takes · 🔁 Retakes ·
+   📄 Actor sides · 📚 Table read packet · 💬 Subtitles · 🎧 MP3
+   =================================================================== */
+/* ---------- 🗣 PRONUNCIATION ("how to say it" lives on the Bible card) ---------- */
+function njSayList(){ return (S.chars||[]).filter(c=>c.name&&String(c.say||'').trim()).map(c=>[c.name,String(c.say).trim()]); }
+function njSay(text){ let t=String(text||''); njSayList().sort((a,b)=>b[0].length-a[0].length).forEach(([n,s])=>{ const rx=new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'); t=t.replace(rx,s); }); return t; }
+function njSayFor(text,who){ const T=(String(text||'')+' '+String(who||'')).toLowerCase(); return njSayList().filter(([n])=>T.includes(n.toLowerCase())); }
+{ const _o=openCharEditor; openCharEditor=function(id){ const r=_o.apply(this,arguments); const c=S.chars.find(x=>x.id===id)||S.chars.find(x=>x.name===id); const anchor=$('#ceTags')?.previousElementSibling;
+  if(c&&anchor&&!$('#ceSay')){ anchor.insertAdjacentHTML('beforebegin',`<label class="lab">🗣 How to say it <small class="muted">(actors see this, robot voices use it)</small></label><div class="row"><input class="txt grow" id="ceSay" value="${esc(c.say||'')}" placeholder="e.g. NEN-jack (rhymes with “then, Jack”)"><button class="btn sm" id="ceSayHear" title="Hear the robot say it">🔊</button></div>`);
+    $('#ceSay').oninput=e=>{ c.say=e.target.value; c.updated=Date.now(); save(); }; $('#ceSayHear').onclick=()=>{ try{ trSpeak(njSay(c.name+'.'),c.name); }catch(e){} }; } return r; }; }
+{ const _t=trSpeak; trSpeak=function(text,who,...a){ return _t.call(this,njSay(text),who,...a); }; }
+/* actors: their page shows how to say names in their lines */
+{ const _l=caLinesFor; caLinesFor=function(r){ return _l.apply(this,arguments).map(L=>{ const pr=njSayFor(L.t+' '+(L.c?L.c.join(' '):''),L.w); return pr.length?{...L,pr}:L; }); }; }
+{ const _b=btRender; btRender=function(){ const r=_b.apply(this,arguments); try{ const L=BT.inv?.lines?.[BT.i]; if(L?.pr?.length&&BT.screen==='rec'&&!$('#booth .bt-say')){ const host=[...$$('#booth *')].reverse().find(el=>el.children.length===0&&el.textContent&&L.t&&el.textContent.includes(L.t.slice(0,24)));
+      (host||$('#booth'))?.insertAdjacentHTML('afterend',`<div class="bt-say">🗣 ${L.pr.map(([n,s])=>`<b>${esc(n)}</b> = “${esc(s)}”`).join(' · ')}</div>`); } }catch(e){} return r; }; }
+
+/* ---------- 🧼 AUTO-CLEAN TAKES: rumble cut + even loudness, original kept ---------- */
+const acOn=t=>S.settings.autoClean!==false&&t&&t.clean!==false;
+async function acProcess(buf,gain=1){ const sr=buf.sampleRate, oc=new OfflineAudioContext(1,buf.length,sr), src=oc.createBufferSource(); src.buffer=buf; const hp=oc.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=80; hp.Q.value=.7;
+  src.connect(hp).connect(oc.destination); src.start(); const out=await oc.startRendering(); const d=out.getChannelData(0), win=Math.max(1,Math.round(sr*.05)); let sum=0, cnt=0, peak=0;
+  for(let i=0;i<d.length;i+=win){ let s=0; const e=Math.min(d.length,i+win); for(let j=i;j<e;j++){ s+=d[j]*d[j]; const a=Math.abs(d[j]); if(a>peak) peak=a; } const rms=Math.sqrt(s/(e-i)); if(rms>.006){ sum+=rms*rms*(e-i); cnt+=e-i; } }
+  if(!cnt||!peak) return out; const rms=Math.sqrt(sum/cnt), target=.1 /* about -20 dBFS while talking */; let g=Math.min(target/rms*gain,.89/peak); g=Math.max(.1,Math.min(g,12)); for(let i=0;i<d.length;i++) d[i]*=g; return out; }
+{ const _r=renderTake; renderTake=async function(t){ const b=await _r.apply(this,arguments); if(!b||!acOn(t)) return b; const k=[t.id,t.trimS,t.trimE,t.gain,t.norm,t.fx,t.pitch||0,'clean'].join('|'); if(RENDERED[k]) return RENDERED[k];
+  try{ const pk=(()=>{ let p=0; const d=b.getChannelData(0); for(let i=0;i<d.length;i+=4){ const a=Math.abs(d[i]); if(a>p) p=a; } return p||1; })(); const out=await acProcess(b,(t.gain??1)); out._body=b._body; RENDERED[k]=out; return out; }catch(e){ return b; } }; }
+
+/* ---------- 🔁 RETAKES: from the Voice Booth, plus a "what's still out" list ---------- */
+const RT_PRE=['Louder','More energy','Slower','Funnier','Clearer','Less yelling','More deadpan','Read it as written'];
+async function rtRequest(t,note){ if(!rmUrl()){ toast('Retakes go to the actor\'s page, which needs the ☁️ Google Drive drop box.','bad'); return false; }
+  let a=caByCode(t.fromInv); if(!a){ const name=dlActorName(t); a=S.actors.find(x=>x.name.toLowerCase()===String(name).toLowerCase()); if(!a){ a={id:uid(),name:name||'Actor',code:'P'+rmCode(),chars:[t.who],reqs:[],created:Date.now()}; S.actors.push(a); } }
+  a.reqs=a.reqs||[]; let r=a.reqs.find(x=>x.pickup&&!x.done&&x.sid===t.scriptId); if(!r){ r={id:uid(),sid:t.scriptId,chars:[],keys:[],pickup:true,redo:{},created:Date.now(),due:''}; a.reqs.push(r); }
+  if(!r.chars.includes(t.who)) r.chars.push(t.who); if(!r.keys.includes(t.key)) r.keys.push(t.key); r.redo[t.key]={n:note,at:Date.now()}; t.rev='r'; await VoiceDB.put(t); save();
+  const ok=await caPublish(a,{quiet:true}); toast(ok?`🔁 Retake sent to ${esc(a.name)}'s page`:`Saved. ${esc(a.name)}'s page updates next time it can (${esc(a.pubErr||'offline')}).`,ok?'good':'bad'); return true; }
+function rtAsk(t){ openModal(`<div class="rtp"><div class="row"><h2 class="grow">🔁 Ask for a retake</h2><button class="btn sm" onclick="closeModal()">✕</button></div><p class="tiny muted"><b>${esc(t.who)}</b>: “${esc(String(t.text||'').slice(0,140))}”</p>
+  <div class="dl-pre">${RT_PRE.map(p=>`<button class="chip" data-rtp="${esc(p)}">${esc(p)}</button>`).join('')}</div><div class="row" style="margin-top:8px"><input class="txt grow" id="rtN" placeholder="Your note (they see it on the line)"><button class="btn primary" id="rtGo">Send to their page</button></div></div>`);
+  $('#modal .rtp').onclick=e=>{ const p=e.target.closest('[data-rtp]')?.dataset.rtp; if(p){ const i=$('#rtN'); i.value=i.value?i.value+'. '+p:p; i.focus(); } }; $('#rtN').focus();
+  $('#rtN').onkeydown=e=>{ e.stopPropagation(); if(e.key==='Enter') $('#rtGo').click(); }; $('#rtGo').onclick=async()=>{ if(await rtRequest(t,$('#rtN').value.trim())){ closeModal(); vbRenderMain?.(); } }; }
+async function rtPanel(){ const takes=await VoiceDB.all(); const rows=[];
+  for(const a of S.actors||[]) for(const r of a.reqs||[]){ if(!r.pickup||r.done) continue; const s=S.scripts.find(x=>x.id===r.sid); for(const k of r.keys||[]){ const rq=r.redo?.[k]||{}, stamp=(rq.at||r.created).toString(36), pk=`${r.sid}~${k}~r${stamp}`, back=takes.some(t=>t.portalKey===pk);
+      const L=(typeof vbParse==='function'?vbParse(r.sid).lines:[]).find(x=>x.key===k); rows.push({a,s,L,rq,back}); } }
+  openModal(`<div class="rtp"><div class="row"><h2 class="grow">🔁 Retakes</h2><button class="btn sm" onclick="closeModal()">✕</button></div>
+    <p class="tiny muted">Every redo you asked for, and whether it came back. Ask for one with 🔁 on any actor's take (Voice Booth or Dailies).</p>
+    <div class="rt-list">${rows.map(x=>`<div class="rt-it ${x.back?'back':''}"><span>${x.back?'✅':'⏳'}</span><div class="grow"><b>${esc(x.a.name)}</b> as ${esc(x.L?.who||'?')} · ${esc(x.s?.code||x.s?.title||'')}<small>“${esc(String(x.L?.text||'').slice(0,90))}”${x.rq.n?` · note: ${esc(x.rq.n)}`:''} · asked ${ago(x.rq.at||0)}</small></div></div>`).join('')||'<p class="tiny muted" style="padding:10px">No retakes out right now.</p>'}</div></div>`); }
+{ const _m=vbRenderMain; vbRenderMain=function(){ const r=_m.apply(this,arguments); try{ $$('.take[data-tk]').forEach(el=>{ if(el.querySelector('.tk62')) return; const t=VB.takes.find(x=>x.id===el.dataset.tk); if(!t) return;
+    el.insertAdjacentHTML('beforeend',`<span class="tk62">${t.fromInv?`<button class="btn sm" data-tk62="rt" title="Ask the actor for a retake">🔁</button>`:''}<button class="btn sm ${acOn(t)?'on':''}" data-tk62="cl" title="${acOn(t)?'Cleaned (rumble cut, even volume). Click for the raw take.':'Raw take. Click to clean it.'}">${acOn(t)?'🧼':'🎤 Raw'}</button></span>`); }); }catch(e){} return r; }; }
+document.addEventListener('click',async e=>{ const b=e.target.closest('[data-tk62]'); if(!b) return; e.stopPropagation(); const t=VB.takes.find(x=>x.id===b.closest('[data-tk]')?.dataset.tk); if(!t) return;
+  if(b.dataset.tk62==='rt') return rtAsk(t); t.clean=!acOn(t); await VoiceDB.put(t); vbRenderMain(); toast(t.clean?'🧼 Cleaned':'🎤 Raw take'); },true);
+{ const _c=commands; commands=function(){ const C=_c(); C.push({ico:'🔁',label:'Retakes: what\'s still out',run:()=>rtPanel(),kw:'retake redo pickup actor'},{ico:'🧼',label:S.settings.autoClean===false?'Auto-clean takes: turn on':'Auto-clean takes: turn off',run:()=>{ S.settings.autoClean=S.settings.autoClean===false; save(); toast(S.settings.autoClean===false?'🎤 Raw takes everywhere':'🧼 Takes get cleaned'); },kw:'clean takes normalize loudness noise'}); return C; }; }
+
+/* ---------- 📄 PDF pages (Courier, like the screenplay export) ---------- */
+function pdfOut(P){ const W=612,H=792, fonts={F1:'Courier',F2:'Courier-Bold',F3:'Courier-Oblique'}; let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const off=[]; const obj=(n,body)=>{ off[n]=out.length; out+=`${n} 0 obj\n${body}\nendobj\n`; };
+  const fid={}; let id=3; Object.entries(fonts).forEach(([k,v])=>{ fid[k]=id; obj(id++,`<< /Type /Font /Subtype /Type1 /BaseFont /${v} /Encoding /WinAnsiEncoding >>`); }); const res=`<< /Font << ${Object.keys(fonts).map(k=>`/${k} ${fid[k]} 0 R`).join(' ')} >> >>`, kids=[];
+  P.forEach(ops=>{ const st=ops.join('\n'); const c=id++, p=id++; obj(c,`<< /Length ${st.length} >>\nstream\n${st}\nendstream`); obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources ${res} /Contents ${c} 0 R >>`); kids.push(p); });
+  obj(2,`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`); obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  const xref=out.length; let x=`xref\n0 ${id}\n0000000000 65535 f \n`; for(let i=1;i<id;i++) x+=String(off[i]||0).padStart(10,'0')+' 00000 n \n'; out+=x+`trailer\n<< /Size ${id} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const u=new Uint8Array(out.length); for(let i=0;i<out.length;i++) u[i]=out.charCodeAt(i)&255; return new Blob([u],{type:'application/pdf'}); }
+const pT=(x,y,t,f='F1',sz=12)=>`BT /${f} ${sz} Tf ${(+x).toFixed(1)} ${(+y).toFixed(1)} Td (${spAnsi(t)}) Tj ET`;
+const pC=(y,t,f='F1',sz=12)=>pT((612-String(t).length*sz*.6)/2,y,t,f,sz);
+function spScriptPages(M,{hl,dim,num,startPage=1,stamp=''}={}){ const pages=spPaginate(M), H=792, P=[]; let n=0;
+  pages.forEach((lines,pi)=>{ const ops=[], pn=startPage+pi; if(pn>1){ const t=pn+'.'; ops.push(pT(540-t.length*7.2,H-36,t)); } if(stamp) ops.push(pT(72,H-36,stamp,'F3',10));
+    lines.forEach((ln,i)=>{ if(!ln.x) return; const y=H-72-12*(i+1)+3, f=ln.bold?'F2':ln.ital?'F3':'F1', w=ln.x.length*7.2; let x=(ln.l||1.5)*72; if(ln.right) x=540-w; if(ln.center) x=(612-w)/2;
+      const h=hl&&hl(ln), d=!h&&dim&&dim(ln); if(h) ops.push(`1 0.92 0.35 rg ${(x-3).toFixed(1)} ${y-3} ${(w+6).toFixed(1)} 13 re f 0 g`);
+      if(h&&num&&ln.kind==='character'&&!/CONT'D/.test(ln.x)) { n++; ops.push(pT(54,y,String(n),'F2',10)); }
+      if(d) ops.push('0.55 g'); ops.push(pT(x,y,ln.x,f)); if(d) ops.push('0 g'); if(ln.under) ops.push(`${x.toFixed(1)} ${y-2} m ${(x+w).toFixed(1)} ${y-2} l 0.6 w S`); });
+    P.push(ops); }); return {P,count:n}; }
+function scCues(s){ const set=new Set(); (s.blocks||[]).forEach(b=>{ if(b.t==='character') spCueNames(b.x).forEach(n=>set.add(n)); }); return [...set]; }
+const spCueNames=x=>String(x||'').toUpperCase().replace(/\(.*?\)/g,'').split(/\s*(?:&|\/|,|\bAND\b)\s*/).map(v=>v.trim()).filter(Boolean);
+function actorFor(name){ const N=String(name).toUpperCase(); return (S.actors||[]).find(a=>(a.chars||[]).some(c=>String(c).toUpperCase()===N)); }
+function sayPageOps(title,list){ const ops=[pC(792-96,title,'F2')]; let y=792-140; list.forEach(([n,s])=>{ spWrap(`${n.toUpperCase()}: “${s}”`,64).forEach((l,i)=>{ ops.push(pT(i?108:90,y,l)); y-=14; }); y-=6; }); return ops; }
+function notesPageOps(head,sub){ const ops=[pT(72,792-72,head,'F2'),pT(72,792-88,sub,'F3',10)]; for(let y=792-120;y>72;y-=24) ops.push(`0.8 G 72 ${y} m 540 ${y} l 0.5 w S 0 G`); return ops; }
+
+/* ---------- 📄 ACTOR SIDES ---------- */
+function sidesFor(s,chars,actorName){ const set=new Set(chars.map(c=>c.toUpperCase())), M=spModel(s,{...spOpts(s),titlePage:false}), speaks=w=>spCueNames(w).some(n=>set.has(n));
+  const keep=new Set(M.els.filter(e=>e.who&&speaks(e.who)).map(e=>e.sn)); M.els=M.els.filter(e=>keep.has(e.sn)); if(!M.els.length) return null;
+  const hl=ln=>!!ln.who&&speaks(ln.who)&&['character','paren','dialogue','lyric','more'].includes(ln.kind), dim=ln=>['action','dialogue','paren','character','lyric'].includes(ln.kind);
+  const body=spScriptPages(M,{hl,dim,num:true,startPage:2,stamp:`SIDES: ${chars.join(' / ')}`}), pr=njSayList().filter(([n])=>M.els.some(e=>String(e.x).toLowerCase().includes(n.toLowerCase())));
+  const cover=[pC(792-200,'SIDES','F2',20),pC(792-240,(s.code?s.code+'  ':'')+String(s.title||'Untitled').toUpperCase(),'F2'),pC(792-270,`${actorName?actorName+' as ':''}${chars.join(' & ')}`),pC(792-300,`${body.count} line${body.count===1?'':'s'} in ${keep.size} scene${keep.size===1?'':'s'} · your lines are highlighted and numbered`,'F3',10)];
+  if(pr.length){ let y=792-360; cover.push(pT(108,y,'HOW TO SAY IT','F2')); y-=18; pr.forEach(([n,v])=>{ cover.push(pT(108,y,`${n}: “${v}”`)); y-=14; }); }
+  cover.push(pC(96,new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),'F1',10)); return {blob:pdfOut([cover,...body.P]),lines:body.count}; }
+function sidesOpen(s){ if(!s) return; syncEditor(); const cues=scCues(s); const rows=[]; const used=new Set();
+  (S.actors||[]).forEach(a=>{ const ch=(a.chars||[]).filter(c=>cues.includes(String(c).toUpperCase())); if(ch.length){ rows.push({key:'a:'+a.id,label:a.name,chars:ch.map(c=>String(c).toUpperCase())}); ch.forEach(c=>used.add(String(c).toUpperCase())); } });
+  cues.filter(c=>!used.has(c)).forEach(c=>rows.push({key:'c:'+c,label:'',chars:[c]}));
+  openModal(`<div class="sdp"><div class="row"><h2 class="grow">📄 Actor sides</h2><button class="btn sm" onclick="closeModal()">✕</button></div><p class="tiny muted">One PDF per actor with only the scenes they're in. Their lines are highlighted and numbered, everything else is gray. “How to say it” goes on the cover.</p>
+    <div class="sd-list">${rows.map((r,i)=>`<label class="sd-it"><input type="checkbox" data-sdi="${i}" checked><b>${esc(r.label||r.chars[0])}</b><small>${r.label?'as '+esc(r.chars.join(' & ')):'(nobody assigned yet)'}</small><button class="btn sm" data-sdone="${i}">⬇ PDF</button></label>`).join('')||'<p class="tiny muted">No characters speak in this script yet.</p>'}</div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" id="sdAll">⬇ Download the checked ones (.zip)</button></div></div>`);
+  const name=r=>`${s.code?s.code+' ':''}${(r.label||r.chars[0]).replace(/[^\w .&-]/g,'')} sides.pdf`;
+  $('#modal .sdp').onclick=async e=>{ const one=e.target.closest('[data-sdone]'); if(one){ e.preventDefault(); const r=rows[+one.dataset.sdone], x=sidesFor(s,r.chars,r.label); if(!x) return toast('They have no lines in this one','bad'); download(name(r),x.blob); unlock('sides1'); return; }
+    if(e.target.closest('#sdAll')){ const pick=$$('[data-sdi]').filter(c=>c.checked).map(c=>rows[+c.dataset.sdi]); const files=[]; for(const r of pick){ const x=sidesFor(s,r.chars,r.label); if(x) files.push([name(r),new Uint8Array(await x.blob.arrayBuffer())]); }
+      if(!files.length) return toast('Nothing to make','bad'); download(`${s.code||'script'} sides.zip`,zipBin(files)); unlock('sides1'); toast(`📄 ${files.length} sides`,'good'); } }; }
+
+/* ---------- 📚 TABLE READ PACKET ---------- */
+function packetFor(s){ const M=spModel(s,{...spOpts(s),titlePage:false}), cues=scCues(s), cast=cues.map(c=>[c,actorFor(c)?.name||'']), readers=[...new Set(cast.map(x=>x[1]).filter(Boolean))];
+  const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  const cover=[pC(792-230,'TABLE READ','F2',22),pC(792-270,String(s.title||'Untitled').toUpperCase(),'F2'),...(s.code?[pC(792-292,s.code)]:[]),pC(792-330,'Written by'),pC(792-350,spOpts(s).by||myName()||''),pC(108,date)];
+  const castOps=[pC(792-96,'CAST','F2')]; let y=792-140; cast.forEach(([c,r])=>{ const dots='.'.repeat(Math.max(3,44-c.length-(r||'______').length)); castOps.push(pT(108,y,`${c} ${dots} ${r||'______'}`)); y-=16; if(y<90){ y=792-140; } });
+  const body=spScriptPages(M,{startPage:1});
+  const pr=njSayList().filter(([n])=>cues.includes(n.toUpperCase())||M.els.some(e=>String(e.x).toLowerCase().includes(n.toLowerCase())));
+  const pages=[cover,castOps,...body.P]; if(pr.length) pages.push(sayPageOps('HOW TO SAY IT',pr));
+  (readers.length?readers:['']).forEach(r=>{ const ch=cast.filter(x=>x[1]===r).map(x=>x[0]); pages.push(notesPageOps(`NOTES: ${r||'________________'}`,r?`reading ${ch.join(', ')}`:'')); });
+  return pdfOut(pages); }
+
+/* ---------- 💬 SUBTITLES (.srt) ---------- */
+function srtTime(s){ const ms=Math.max(0,Math.round(s*1000)), h=Math.floor(ms/36e5), m=Math.floor(ms/6e4)%60, se=Math.floor(ms/1000)%60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(se).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`; }
+function srtSplit(text,max){ const words=String(text).split(/\s+/).filter(Boolean), out=[]; let cur='';
+  words.forEach(w=>{ if((cur+' '+w).trim().length>max&&cur){ out.push(cur); cur=w; } else cur=(cur+' '+w).trim(); if(/[.!?]$/.test(w)&&cur.length>max*.5){ out.push(cur); cur=''; } }); if(cur) out.push(cur); return out; }
+function srtBuild(cues,style){ const out=[]; cues.forEach(c=>{ let chunks; const name=String(c.who||'').toUpperCase();
+    if(style==='tiktok'){ const w=String(c.text).split(/\s+/).filter(Boolean); chunks=[]; for(let i=0;i<w.length;){ const n=w.length-i<=4?w.length-i:3; chunks.push(w.slice(i,i+n).join(' ')); i+=n; } }
+    else { const lines=srtSplit(c.text,42); chunks=[]; for(let i=0;i<lines.length;i+=2) chunks.push(lines.slice(i,i+2).join('\n')); }
+    const tot=chunks.reduce((n,x)=>n+x.length,0)||1; let t=c.t; chunks.forEach((x,i)=>{ const d=c.dur*x.length/tot; out.push({a:t,b:t+d-.02,x:style==='names'&&i===0&&name&&name!=='NARRATOR'?`${name}: ${x}`:x}); t+=d; }); });
+  return out.map((c,i)=>`${i+1}\n${srtTime(c.a)} --> ${srtTime(c.b)}\n${c.x}\n`).join('\n'); }
+function srtEstimate(sid){ const P=vbParse(sid), out=[]; let t=0, lastScene=null; P.events.forEach(ev=>{ if(ev.k==='scene'){ if(lastScene!==null) t+=1; lastScene=ev.x; return; } if(ev.k!=='line') return;
+    const L=ev.L||(ev.grp&&ev.grp[0]); if(!L) return; const dur=Math.max(1.1,L.text.split(/\s+/).length*.34+.35); out.push({t,dur,who:ev.grp?ev.grp.map(g=>g.who).join(' & '):L.who,text:L.text}); t+=dur+.35; }); return out; }
+async function srtOpen(s){ if(!s) return; syncEditor(); const takes=(await VoiceDB.all()).filter(t=>t.scriptId===s.id).length;
+  openModal(`<div class="srp"><div class="row"><h2 class="grow">💬 Subtitles (.srt)</h2><button class="btn sm" onclick="closeModal()">✕</button></div><p class="tiny muted">For Premiere, YouTube, TikTok or CapCut. Drop the .srt on your timeline.</p>
+    <label class="lab">Style</label><div class="seg" id="srSt"><button data-v="words" class="on">Just the words</button><button data-v="names">With speaker names</button><button data-v="tiktok">TikTok chunks (2–4 words)</button></div>
+    <label class="lab">Timing</label><div class="seg" id="srTm"><button data-v="takes" class="${takes?'on':''}" ${takes?'':'disabled'}>From your voice takes (${takes})</button><button data-v="est" class="${takes?'':'on'}">Estimated (reading speed)</button></div>
+    <pre class="sr-prev" id="srPrev"></pre><div class="row"><button class="btn primary" id="srGo">⬇ Download .srt</button><span class="tiny muted" id="srMsg"></span></div></div>`);
+  const seg=id=>$(`#${id} .on`)?.dataset.v; let cues=null, key='';
+  const build=async()=>{ const tm=seg('srTm'); if(key!==tm){ key=tm; $('#srMsg').textContent=tm==='takes'?'Lining up your takes…':''; if(tm==='takes'){ const mix=await buildEpisodeMix(vbParse(s.id).events,{...VB.asm,missing:'silence',sfx:false,sting:false,intro:'',outro:'',bed:'',actions:false,from:1,to:999}); cues=mix?mix.cues.filter(c=>!c.grpIdx):srtEstimate(s.id); } else cues=srtEstimate(s.id); $('#srMsg').textContent=''; }
+    const txt=srtBuild(cues,seg('srSt')); $('#srPrev').textContent=txt.split('\n').slice(0,16).join('\n')+(txt.split('\n').length>16?'\n…':''); return txt; };
+  $('#modal .srp').onclick=async e=>{ const b=e.target.closest('.seg button'); if(b&&!b.disabled){ $$('button',b.parentNode).forEach(x=>x.classList.toggle('on',x===b)); await build(); return; }
+    if(e.target.closest('#srGo')){ const txt=await build(); download(`${s.code?s.code+' ':''}${(s.title||'script').replace(/[^\w .-]/g,'')}.srt`,txt); toast('💬 Subtitles saved','good'); } };
+  build(); }
+
+/* ---------- 🤖 ROBOT VOICES you can save to a file (SAM, the 1982 talking computer) ---------- */
+const ROBO={lib:null,cache:new Map()};
+function njLoadScript(src,test){ return new Promise((res,rej)=>{ if(test()) return res(true); const s=document.createElement('script'); s.src=src; s.onload=()=>test()?res(true):rej(new Error('lib')); s.onerror=()=>rej(new Error("Couldn't load "+src)); document.head.appendChild(s); }); }
+function rbVoice(who){ const n=String(who||'').toUpperCase(); if(n==='NARRATOR') return {speed:78,pitch:72,mouth:128,throat:128}; let h=0; for(const c of n) h=(h*131+c.charCodeAt(0))>>>0;
+  return {speed:64+h%28,pitch:40+(h>>5)%70,mouth:105+(h>>9)%90,throat:100+(h>>13)%90}; }
+async function njRobotBuf(text,who){ try{ await njLoadScript('lib/samjs.min.js',()=>typeof SamJs!=='undefined'); }catch(e){ return null; }
+  const clean=njSay(String(text||'')).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[^A-Za-z0-9 .,!?'-]/g,' ').replace(/\s+/g,' ').trim(); if(!clean) return null; const k=who+'|'+clean; if(ROBO.cache.has(k)) return ROBO.cache.get(k);
+  const parts=clean.match(/[^.!?]+[.!?]*/g)||[clean], v=rbVoice(who), sam=new SamJs(v), bufs=[];
+  for(let p of parts){ p=p.trim(); while(p.length>0){ let chunk=p.slice(0,180); if(p.length>180){ const cut=chunk.lastIndexOf(' '); if(cut>40) chunk=chunk.slice(0,cut); } p=p.slice(chunk.length).trim(); try{ const b=sam.buf32(chunk); if(b&&b.length) bufs.push(b); }catch(e){} } }
+  if(!bufs.length) return null; const gap=Math.round(22050*.12), len=bufs.reduce((n,b)=>n+b.length+gap,0); const ab=new AudioBuffer({length:len,sampleRate:22050,numberOfChannels:1}), d=ab.getChannelData(0); let o=0;
+  bufs.forEach(b=>{ for(let i=0;i<b.length;i++) d[o+i]=b[i]*1.5; o+=b.length+gap; }); ROBO.cache.set(k,ab); return ab; }
+function njHeadingSay(x){ return String(x||'').replace(/^\[|\]$/g,'').replace(/\bINT\.\s*/i,'Inside, ').replace(/\bEXT\.\s*/i,'Outside, ').replace(/\s+-\s+/g,', ').toLowerCase(); }
+
+/* ---------- 🎧 LISTEN-ON-THE-GO MP3 ---------- */
+async function mp3Encode(buf,onP){ await njLoadScript('lib/lame.min.js',()=>typeof lamejs!=='undefined'); const ch=buf.numberOfChannels>1?2:1, sr=buf.sampleRate, enc=new lamejs.Mp3Encoder(ch,sr,128), L=buf.getChannelData(0), R=ch>1?buf.getChannelData(1):null, out=[], B=1152, toI=a=>{ const o=new Int16Array(a.length); for(let i=0;i<a.length;i++){ const v=Math.max(-1,Math.min(1,a[i])); o[i]=v<0?v*32768:v*32767; } return o; };
+  for(let i=0;i<L.length;i+=B*64){ for(let j=i;j<Math.min(L.length,i+B*64);j+=B){ const l=toI(L.subarray(j,j+B)), mp=R?enc.encodeBuffer(l,toI(R.subarray(j,j+B))):enc.encodeBuffer(l); if(mp.length) out.push(new Uint8Array(mp)); } onP&&onP(i/L.length); await new Promise(r=>setTimeout(r,0)); }
+  const f=enc.flush(); if(f.length) out.push(new Uint8Array(f)); return new Blob(out,{type:'audio/mpeg'}); }
+async function mp3Open(s){ if(!s) return; syncEditor(); const ch=await musicChoices(), takes=(await VoiceDB.all()).filter(t=>t.scriptId===s.id).length, P=vbParse(s.id);
+  const pick=(want)=>ch.find(c=>c.key===want)?.key||'', intro=S.settings.mp3Intro??pick('p:nenjac intro music'), outro=S.settings.mp3Outro??pick('p:outro ep2');
+  openModal(`<div class="m3p"><div class="row"><h2 class="grow">🎧 Listen-on-the-go MP3</h2><button class="btn sm" onclick="closeModal()">✕</button></div>
+    <p class="tiny muted">The whole episode as one MP3 for the bus or the T. Your best take for every line (${takes} take${takes===1?'':'s'} so far); a robot voice reads anything nobody's recorded yet${S.settings.autoClean===false?'':', takes cleaned'}.</p>
+    <label class="row"><input type="checkbox" id="m3Nar" ${S.settings.mp3Narr!==false?'checked':''}> 🎙 Narrator reads scene headings and action (radio play)</label>
+    <div class="asm-row"><label class="lab">Intro</label>${musicSelect('m3In',intro,ch)}</div><div class="asm-row"><label class="lab">Outro</label>${musicSelect('m3Out',outro,ch)}</div>
+    ${location.protocol==='file:'&&typeof assetsLinked==='function'&&!assetsLinked()?'<p class="link-note tiny">🔗 The theme songs live in your assets folder. Link it once in the Voice Booth\'s Episode Assembler, or pick “none”.</p>':''}
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="m3Go">🎧 Make the MP3</button><button class="btn" id="m3Hear" title="Hear a robot line">🔊 Robot test</button></div><div class="vb-bar" id="m3Bar" hidden><i style="width:0"></i></div><p class="tiny muted" id="m3Msg"></p></div>`);
+  $('#m3Hear').onclick=async()=>{ const L=P.lines[0]; const b=await njRobotBuf(L?L.text:'Get out of my theater.',L?.who||'DEEGS'); if(!b) return toast('Robot voice unavailable here (open the app from the website)','bad'); const ac=new AudioContext(), src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); src.start(); };
+  $('#m3Go').onclick=async()=>{ const nar=$('#m3Nar').checked, i=$('#m3In').value, o=$('#m3Out').value; S.settings.mp3Narr=nar; S.settings.mp3Intro=i; S.settings.mp3Outro=o; save();
+    const bar=$('#m3Bar'), msg=$('#m3Msg'), set=(p,t)=>{ bar.hidden=false; bar.firstElementChild.style.width=Math.round(p*100)+'%'; msg.textContent=t; }; $('#m3Go').disabled=true;
+    try{ set(.02,'Mixing the episode…'); const A={...VB.asm,missing:'robot',narrate:nar,intro:i,outro:o,introLen:8,bed:'',sfx:true,sting:true,actions:false,from:1,to:999,gap:.32,sceneGap:.9};
+      const mix=await buildEpisodeMix(P.events,A,{onProgress:p=>set(p*.6,'Mixing the episode…')}); if(!mix) throw new Error('Couldn\'t load the music. Pick “none” or link your assets folder.');
+      const blob=await mp3Encode(mix.buf,p=>set(.6+p*.4,'Making the MP3…')); download(`${s.code?s.code+' ':''}${(s.title||'episode').replace(/[^\w .-]/g,'')}.mp3`,blob); set(1,`✅ ${fmtT(mix.len)} · ${(blob.size/1048576).toFixed(1)} MB. Check your Downloads.`); unlock('mp31'); }
+    catch(e){ msg.textContent='⚠️ '+(e.message||e); } $('#m3Go').disabled=false; }; }
+
+/* ---------- export menu ---------- */
+$('#exportMenu .drop')?.insertAdjacentHTML('beforeend',`<button data-x62="sides">📄 Actor sides <small>A PDF per actor: only their scenes, their lines highlighted.</small></button><button data-x62="packet">📚 Table read packet <small>Cover, cast list, script, how-to-say-it and notes pages.</small></button><button data-x62="srt">💬 Subtitles (.srt) <small>Words only, with names, or TikTok chunks.</small></button><button data-x62="mp3">🎧 Listen-on-the-go MP3 <small>Takes + robot fill-ins + narrator + theme music.</small></button>`);
+$('#exportMenu .drop')?.addEventListener('click',e=>{ const k=e.target.closest('[data-x62]')?.dataset.x62; if(!k) return; e.stopPropagation(); $('#exportMenu').classList.remove('open'); syncEditor(); const s=activeScript(); if(!s) return;
+  if(k==='sides') return sidesOpen(s); if(k==='srt') return srtOpen(s); if(k==='mp3') return mp3Open(s);
+  if(k==='packet'){ download(`${s.code?s.code+' ':''}${(s.title||'script').replace(/[^\w .-]/g,'')} table read.pdf`,packetFor(s)); toast('📚 Table read packet saved','good'); } },true);
+
+/* binary zip (stored) */
+function zipBin(files){ const enc=new TextEncoder(), parts=[], cen=[]; let off=0; const u16=n=>[n&255,(n>>>8)&255], u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  const now=new Date(), dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xffff, dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xffff;
+  files.forEach(([name,data])=>{ const nb=enc.encode(name), crc=spCrc(data);
+    const head=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x800),...u16(0),...u16(dt),...u16(dd),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0)]);
+    parts.push(head,nb,data); cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(dt),...u16(dd),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=head.length+nb.length+data.length; });
+  const cs=cen.reduce((n,x)=>n+x.length,0); const end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0]); return new Blob([...parts,...cen,end],{type:'application/zip'}); }
+
+/* ===================================================================
+   [6.2] 🎭 NENJACIMATOR NKIT
+   Every character PNG (with all its expressions), background and prop,
+   shared with Noah. Add a variant and it names it the way Nenjacimator
+   wants (deegs_mad_left_open.png). Download the exact folder as a zip.
+   The starting kit ships with the website (kit/). Anything either of you
+   adds, renames or deletes rides along with the shared show.
+   =================================================================== */
+const KitDB={db:null,open(){ return new Promise(res=>{ if(this.db) return res(this.db); try{ const r=indexedDB.open('nenjac-kit',1); r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'}); r.onsuccess=()=>{ this.db=r.result; res(this.db); }; r.onerror=()=>res(null); }catch(e){ res(null); } }); },
+  async all(){ const db=await this.open(); if(!db) return []; return new Promise(res=>{ const q=db.transaction('files').objectStore('files').getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]); }); },
+  async put(o){ const db=await this.open(); if(!db) return; return new Promise(res=>{ const tx=db.transaction('files','readwrite'); tx.objectStore('files').put(o); tx.oncomplete=res; tx.onerror=res; }); },
+  async del(id){ const db=await this.open(); if(!db) return; return new Promise(res=>{ const tx=db.transaction('files','readwrite'); tx.objectStore('files').delete(id); tx.oncomplete=res; tx.onerror=res; }); }};
+if(typeof BK_STORES!=='undefined'&&!BK_STORES.some(b=>b.key==='kit')) BK_STORES.push({key:'kit',label:'Nenjacimator kit',db:()=>KitDB,st:'files'});
+if(typeof SY_DB_MAP!=='undefined') SY_DB_MAP.kit=['KitDB','files'];
+SCREEN_NAMES.kit='The Kit';
+addTab('kit','🎭','Kit',{before:'voice'});
+{ const m=HUBS.find(h=>h.k==='make'); if(m&&!m.s.includes('kit')) m.s.splice(Math.max(0,m.s.indexOf('anim')+1),0,'kit'); HUB_SHORT.kit='Nenjacimator Kit'; }
+{ const _g=go; go=function(scr,...a){ const r=_g(scr,...a); if(scr==='kit') kitRender(); return r; }; }
+const NKIT={man:null,recs:[],tab:'Characters',q:'',pick:null,urls:new Map(),err:'',loaded:false};
+const KIT_ROOT='Nenjac City';
+const kitEnc=p=>'kit/'+p.split('/').map(encodeURIComponent).join('/');
+const kitId=p=>'p:'+p;
+async function kitLoad(){ if(!NKIT.man){ try{ const r=await fetch('kit/kit.json',{cache:'no-cache'}); if(!r.ok) throw 0; NKIT.man=await r.json(); }catch(e){ NKIT.man={files:[]}; NKIT.err=location.protocol==='file:'?'file':'net'; } }
+  NKIT.recs=await KitDB.all(); NKIT.loaded=true; return kitFiles(); }
+/* the kit as it is now: starting files, then everything you two added, renamed or deleted on top */
+function kitFiles(){ const M=new Map(); (NKIT.man?.files||[]).forEach(f=>M.set(f.p,{p:f.p,w:f.w,h:f.h,site:f.p}));
+  NKIT.recs.slice().sort((a,b)=>(a.at||0)-(b.at||0)).forEach(r=>{ if(r.del) M.delete(r.p); else M.set(r.p,{p:r.p,w:r.w,h:r.h,site:r.src||null,blob:r.blob||null,rec:r}); }); return M; }
+function kitUrl(f){ if(f.blob){ let u=NKIT.urls.get(f.rec.id+'|'+f.rec.at); if(!u){ u=URL.createObjectURL(f.blob); NKIT.urls.set(f.rec.id+'|'+f.rec.at,u); } return u; } return f.site?kitEnc(f.site):''; }
+async function kitBytes(f){ if(f.blob) return new Uint8Array(await f.blob.arrayBuffer()); const r=await fetch(kitEnc(f.site)); if(!r.ok) throw new Error('missing '+f.p); return new Uint8Array(await r.arrayBuffer()); }
+/* names: characters/deegs/deegs_mad_left_open.png → {char:'deegs', expr:'mad', face:'left', open:true} */
+const KIT_FACES=['left','right','backwards'];
+function kitParse(p){ const parts=p.split('/'); if(parts[0]!=='Characters') return null; const file=parts[parts.length-1], stem=file.replace(/\.png$/i,'');
+  if(parts.length===2) return {char:stem,folder:false,variant:'',expr:'',face:'front',open:false};
+  const char=parts[1]; let v=stem===char?'':stem.startsWith(char+'_')?stem.slice(char.length+1):stem; const t=v?v.split('_'):[]; let open=false, face='front'; const rest=[];
+  t.forEach(x=>{ if(x==='open') open=true; else if(KIT_FACES.includes(x)) face=x; else rest.push(x); }); return {char,folder:true,variant:v,expr:rest.join('_'),face,open}; }
+function kitName(char,expr,face,open){ const t=[]; expr=kitClean(expr); if(expr&&expr!=='neutral') t.push(expr); if(face&&face!=='front') t.push(face); if(open) t.push('open'); return char+(t.length?'_'+t.join('_'):'')+'.png'; }
+const kitClean=s=>String(s||'').trim().toLowerCase().replace(/\.png$/,'').replace(/[\/\\:*?"<>|]+/g,'').replace(/\s+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'');
+function kitChars(F){ const C=new Map(); for(const f of F.values()){ const k=kitParse(f.p); if(!k) continue; const c=C.get(k.char)||{name:k.char,folder:false,files:[]}; c.files.push({...f,k}); if(k.folder) c.folder=true; C.set(k.char,c); }
+  return [...C.values()].sort((a,b)=>(b.folder-a.folder)||(b.files.length-a.files.length)||a.name.localeCompare(b.name)); }
+function kitExprs(F){ const s=new Set(); for(const f of F.values()){ const k=kitParse(f.p); if(k&&k.expr) s.add(k.expr); } return [...s].sort(); }
+const kitNew=()=>{ const seen=lsJ('nenjac.kitSeen',0), me=myName(); return NKIT.recs.filter(r=>!r.del&&r.at>seen&&r.by&&r.by!==me).length; };
+function kitBadge(){ const b=$('#tabs [data-go="kit"]'); if(!b) return; const n=kitNew(); b.dataset.n=n||''; b.classList.toggle('has-new',n>0); }
+
+async function kitRender(){ const el=$('#scr-kit'); if(!el) return; if(!NKIT.loaded) el.innerHTML='<div class="kit-wrap"><p class="muted">Opening the kit…</p></div>'; const F=await kitLoad(); lsW('nenjac.kitSeen',Date.now()); setTimeout(kitBadge,50);
+  const tabs=['Characters','Backgrounds','Props'], cnt=t=>[...F.values()].filter(f=>f.p.startsWith(t+'/')).length, q=NKIT.q.toLowerCase(), newBy=f=>f.rec&&f.rec.by&&f.rec.by!==myName()&&(Date.now()-f.rec.at<7*864e5);
+  let body='';
+  if(NKIT.tab==='Characters'){ const C=kitChars(F).filter(c=>!q||c.name.includes(q));
+    body=`<div class="kit-chars">${C.map(c=>kitCard(c,newBy)).join('')}</div>`; }
+  else { const L=[...F.values()].filter(f=>f.p.startsWith(NKIT.tab+'/')&&(!q||f.p.toLowerCase().includes(q))).sort((a,b)=>a.p.localeCompare(b.p));
+    body=`<div class="kit-grid ${NKIT.tab==='Backgrounds'?'bg':''}">${L.map(f=>kitThumb(f,f.p.split('/').pop().replace(/\.\w+$/,''),newBy(f))).join('')}<label class="kit-add-tile">＋ Add ${NKIT.tab==='Backgrounds'?'backgrounds':'props'}<input type="file" accept="image/png,image/jpeg" multiple hidden data-kadd="${NKIT.tab}"></label></div>`; }
+  el.innerHTML=`<div class="kit-wrap" data-kdrop="${NKIT.tab}"><div class="kit-head"><div><h1>🎭 Nenjacimator Kit</h1><p class="muted">${F.size} files · the exact folder Nenjacimator reads. Shared with ${esc(njOthers().map(([k,p])=>p.name).join(' & ')||'the other writer')} through your shared show.</p></div>
+      <div class="kit-dl"><button class="btn primary" data-kdl="all">📦 Download kit</button><button class="btn" data-kdl="new">🆕 Only what's new</button><button class="btn ${NKIT.pick?'on':''}" data-kdl="pick">☑️ Pick and choose</button><button class="btn" data-kdl="json">⚙️ nenjacimator.json</button></div></div>
+    ${NKIT.err==='file'?'<p class="link-note">📂 Opened from a file, so the starting kit can\'t load here. Open the app from your website to see it. Anything you add still works.</p>':NKIT.err?'<p class="link-note">⚠️ Couldn\'t load the starting kit (offline?). What you two added is still here.</p>':''}
+    ${NKIT.pick?`<div class="kit-pickbar"><b>${NKIT.pick.size} picked</b><button class="btn sm" data-kdl="pickall">Pick everything here</button><button class="btn sm" data-kdl="picknone">Clear</button><button class="btn sm primary" data-kdl="pickgo" ${NKIT.pick.size?'':'disabled'}>📦 Download these</button><button class="btn sm" data-kdl="pickx">Done</button></div>`:''}
+    <div class="kit-bar"><span class="seg">${tabs.map(t=>`<button data-ktab="${t}" class="${NKIT.tab===t?'on':''}">${t==='Characters'?'🧍':t==='Backgrounds'?'🏙':'📦'} ${t} <small>${cnt(t)}</small></button>`).join('')}</span><input class="txt" id="kitQ" placeholder="Search…" value="${esc(NKIT.q)}">${NKIT.tab==='Characters'?'<button class="btn" data-knewc="1">＋ New character</button>':''}</div>
+    ${body}<p class="tiny muted kit-foot">Drag PNGs onto a character to add expressions. Names follow Nenjacimator: <code>character_expression_facing_open.png</code> (like <code>deegs_mad_left_open.png</code>). A character with no expressions is a single PNG; give it one and it gets its own folder automatically.</p></div>`;
+  const qi=$('#kitQ'); qi.oninput=()=>{ NKIT.q=qi.value; clearTimeout(NKIT.qt); NKIT.qt=setTimeout(()=>{ kitRender().then(()=>{ const i=$('#kitQ'); i.focus(); i.setSelectionRange(i.value.length,i.value.length); }); },200); }; }
+function kitThumb(f,label,isNew){ const sel=NKIT.pick?.has(f.p); return `<div class="kit-th ${sel?'sel':''}" data-kp="${esc(f.p)}" title="${esc(f.p)} · ${f.w||'?'}×${f.h||'?'}">${NKIT.pick?`<span class="kit-ck">${sel?'☑️':'⬜'}</span>`:''}<img loading="lazy" src="${esc(kitUrl(f))}" alt=""><span class="kit-lb">${esc(label)}</span>${isNew?'<span class="kit-new">NEW</span>':''}
+    <span class="kit-acts"><button data-ka="ren" title="Rename">✏️</button><button data-ka="dl" title="Download this PNG">⬇</button><button data-ka="del" title="Delete (goes to the Trash)">🗑</button></span></div>`; }
+function kitCard(c,newBy){ const base=c.files.find(f=>!f.k.variant&&f.k.face==='front'&&!f.k.open)||c.files[0];
+  if(!c.folder) return `<div class="kit-card single" data-kc="${esc(c.name)}" data-kdrop="char:${esc(c.name)}"><div class="kit-ch"><b>${esc(c.name)}</b><small>single PNG · no expressions yet</small><span class="grow"></span><label class="btn sm">＋ Expression<input type="file" accept="image/png" multiple hidden data-kadd="char:${esc(c.name)}"></label></div><div class="kit-row">${kitThumb(base,'base',newBy(base))}</div></div>`;
+  const faces=['front','left','right','backwards']; const rows=faces.map(face=>{ const L=c.files.filter(f=>f.k.face===face); if(!L.length) return ''; const ex=[...new Set(L.map(f=>f.k.expr))].sort((a,b)=>(a?1:0)-(b?1:0)||a.localeCompare(b));
+      return `<div class="kit-face"><span class="kit-fl">${face==='front'?'Front':face==='backwards'?'Back':face[0].toUpperCase()+face.slice(1)}</span><div class="kit-row">${ex.map(x=>{ const cl=L.find(f=>f.k.expr===x&&!f.k.open), op=L.find(f=>f.k.expr===x&&f.k.open);
+        return `<div class="kit-pair">${cl?kitThumb(cl,(x||'neutral').replace(/_/g,' '),newBy(cl)):''}${op?kitThumb(op,(x||'neutral').replace(/_/g,' ')+' · open',newBy(op)):''}</div>`; }).join('')}</div></div>`; }).join('');
+  return `<div class="kit-card" data-kc="${esc(c.name)}" data-kdrop="char:${esc(c.name)}"><div class="kit-ch"><img class="kit-av" src="${esc(kitUrl(base))}" alt=""><b>${esc(c.name)}</b><small>${c.files.length} PNGs${base?.w?` · ${base.w}×${base.h}`:''}</small><span class="grow"></span><label class="btn sm primary">＋ Expression<input type="file" accept="image/png" multiple hidden data-kadd="char:${esc(c.name)}"></label><button class="btn sm" data-kdlc="${esc(c.name)}" title="Download ${esc(c.name)}'s folder">⬇ Folder</button></div>${rows}</div>`; }
+
+/* ---------- adding ---------- */
+function kitImgSize(blob){ return new Promise(res=>{ const u=URL.createObjectURL(blob), im=new Image(); im.onload=()=>{ res({w:im.naturalWidth,h:im.naturalHeight}); URL.revokeObjectURL(u); }; im.onerror=()=>{ res({w:0,h:0}); URL.revokeObjectURL(u); }; im.src=u; }); }
+async function kitPut(p,blob,{w,h,src=null}={}){ if(!w&&blob){ const z=await kitImgSize(blob); w=z.w; h=z.h; } const old=NKIT.recs.find(r=>r.id===kitId(p)); const rec={id:kitId(p),p,blob:blob||null,src:src||null,w,h,by:myName()||'Someone',at:Date.now()}; await KitDB.put(rec); NKIT.recs=NKIT.recs.filter(r=>r.id!==rec.id).concat(rec); return rec; }
+async function kitTomb(p,{trash=true,f=null}={}){ const F=f||kitFiles().get(p); const rec={id:kitId(p),p,del:true,by:myName()||'Someone',at:Date.now()}; if(trash&&F){ rec.trashed={blob:F.blob||null,src:F.site||null,w:F.w,h:F.h}; njTrashPut('kit',{id:rec.id,p},p.split('/').slice(-2).join('/')); }
+  await KitDB.put(rec); NKIT.recs=NKIT.recs.filter(r=>r.id!==rec.id).concat(rec); }
+async function kitMove(from,to){ const F=kitFiles(), f=F.get(from); if(!f) return false; await kitPut(to,f.blob||null,{w:f.w,h:f.h,src:f.blob?null:f.site}); await kitTomb(from,{trash:false}); return true; }
+/* a single-PNG character gets a folder the moment it gets its first expression */
+async function kitFolderize(char){ const F=kitFiles(), loose='Characters/'+char+'.png'; if(F.has(loose)) await kitMove(loose,`Characters/${char}/${char}.png`); }
+async function kitAfterAdd(added){ if(!added.length) return; njAct({kind:'kit',verb:'add',n:added.length,list:added.map(p=>p.split('/').pop()),ref:'kit'}); save(); syncSoon(1500); unlock('kit1');
+  njPing('kit',{title:`🎭 ${myName()||'Someone'} added ${added.length} PNG${added.length===1?'':'s'} to the kit`,msg:added.map(p=>p.split('/').pop()).slice(0,6).join(', '),tags:['art'],click:njAppLink(),key:'k'+Date.now()}); kitRender(); }
+async function kitAddFiles(target,files){ files=[...files].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g)$/i.test(f.name)); if(!files.length) return;
+  if(target==='Backgrounds'||target==='Props'){ const added=[]; for(const f of files){ let name=f.name.replace(/[\/\\:*?"<>|]+/g,'').trim(); if(target==='Props') name=name.toLowerCase(); const p=target+'/'+name; if(kitFiles().has(p)&&!confirm(`${name} is already in ${target}. Replace it?`)) continue; await kitPut(p,f); added.push(p); } return kitAfterAdd(added); }
+  if(target.startsWith('char:')){ const char=target.slice(5); return kitNamer(char,files); } }
+function kitNamer(char,files,{rename=null}={}){ const queue=[...files], added=[]; let i=0;
+  const next=async()=>{ if(i>=queue.length){ closeModal(); return kitAfterAdd(added); } const file=queue[i], F=kitFiles(), base=F.get(`Characters/${char}/${char}.png`)||F.get(`Characters/${char}.png`), sz=await kitImgSize(file), url=URL.createObjectURL(file), guess=kitGuess(char,file.name), ex=kitExprs(F);
+    openModal(`<div class="knp"><div class="row"><h2 class="grow">${rename?'✏️ Rename':'＋ New expression for'} <b>${esc(char)}</b>${queue.length>1?` <small>(${i+1} of ${queue.length})</small>`:''}</h2><button class="btn sm" data-kn="x">✕</button></div>
+      <div class="knp-grid"><div class="knp-img"><img src="${url}" alt=""><small>${sz.w}×${sz.h}${base?.w?` · base is ${base.w}×${base.h}`:''}</small></div><div>
+        <label class="lab">Expression</label><input class="txt" id="knE" value="${esc(guess.expr)}" placeholder="mad, sad, scared… (empty = neutral)"><div class="knp-chips">${ex.slice(0,40).map(x=>`<button class="chip" data-kx="${esc(x)}">${esc(x.replace(/_/g,' '))}</button>`).join('')}</div>
+        <label class="lab">Facing</label><div class="seg" id="knF">${['front','left','right','backwards'].map(f=>`<button data-v="${f}" class="${guess.face===f?'on':''}">${f==='front'?'Front':f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div>
+        <label class="lab">Mouth</label><div class="seg" id="knM"><button data-v="0" class="${guess.open?'':'on'}">Closed</button><button data-v="1" class="${guess.open?'on':''}">Open (talking)</button></div>
+        <div class="knp-name">Saves as <code id="knOut"></code></div><div id="knWarn"></div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" data-kn="save">💾 Save</button>${queue.length>1?'<button class="btn" data-kn="skip">Skip this one</button>':''}</div></div></div></div>`);
+    const W=$('#modal .knp'), val=()=>({e:$('#knE').value,f:$('#knF .on')?.dataset.v||'front',o:$('#knM .on')?.dataset.v==='1'});
+    const upd=()=>{ const v=val(), name=kitName(char,v.e,v.f,v.o), p=`Characters/${char}/${name}`, exists=kitFiles().has(p)&&p!==rename; $('#knOut').textContent=name;
+      const warn=[]; if(base&&base.w&&sz.w&&(base.w!==sz.w||base.h!==sz.h)) warn.push(`<div class="knp-w">⚠️ This PNG is <b>${sz.w}×${sz.h}</b> but ${esc(char)}'s base is <b>${base.w}×${base.h}</b>. Nenjacimator swaps same-size PNGs, so this one would jump around. <button class="btn sm" data-kn="fit">Fit it to ${base.w}×${base.h}</button> or save anyway.</div>`);
+      if(exists) warn.push(`<div class="knp-w">♻️ <b>${esc(name)}</b> already exists. Saving replaces it (the old one goes to the Trash).</div>`); if(!v.e.trim()&&v.f==='front'&&!v.o) warn.push('<div class="knp-w">This is the base PNG name.</div>'); $('#knWarn').innerHTML=warn.join(''); };
+    W.addEventListener('input',upd); upd();
+    W.onclick=async e=>{ const x=e.target.closest('[data-kx]'); if(x){ $('#knE').value=x.dataset.kx; return upd(); } const sb=e.target.closest('.seg button'); if(sb){ $$('button',sb.parentNode).forEach(b=>b.classList.toggle('on',b===sb)); return upd(); }
+      const a=e.target.closest('[data-kn]')?.dataset.kn; if(!a) return; if(a==='x'){ closeModal(); URL.revokeObjectURL(url); if(added.length) kitAfterAdd(added); return; } if(a==='skip'){ i++; URL.revokeObjectURL(url); return next(); }
+      if(a==='fit'){ queue[i]=await kitFit(file,base.w,base.h); return next(); }
+      if(a==='save'){ const v=val(), name=kitName(char,v.e,v.f,v.o), p=`Characters/${char}/${name}`; if(rename){ if(p!==rename){ await kitMove(rename,p); njAct({kind:'kit',verb:'ren',text:`${rename.split('/').pop()} → ${name}`,ref:'kit',merge:false}); save(); syncSoon(1500); } closeModal(); return kitRender(); }
+        await kitFolderize(char); const F2=kitFiles(); if(F2.has(p)) await kitTomb(p,{f:F2.get(p)}); await kitPut(p,file,{w:sz.w,h:sz.h}); added.push(p); i++; URL.revokeObjectURL(url); next(); } }; };
+  next(); }
+function kitGuess(char,fname){ const stem=kitClean(fname).replace(new RegExp('^'+char.replace(/[^a-z0-9]/g,'.')+'_?'),''); const k=kitParse(`Characters/${char}/${char}_${stem}.png`)||{expr:'',face:'front',open:false}; return {expr:k.expr==='image'||/^\d+$/.test(k.expr)||/screenshot|img|untitled|copy/.test(k.expr)?'':k.expr,face:k.face,open:k.open}; }
+async function kitFit(file,w,h){ const u=URL.createObjectURL(file), im=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=u; }); const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'), s=Math.min(w/im.width,h/im.height);
+  g.drawImage(im,(w-im.width*s)/2,(h-im.height*s),im.width*s,im.height*s); URL.revokeObjectURL(u); const b=await new Promise(r=>c.toBlob(r,'image/png')); return new File([b],file.name,{type:'image/png'}); }
+function kitNewChar(){ openModal(`<div class="knp"><div class="row"><h2 class="grow">＋ New character</h2><button class="btn sm" onclick="closeModal()">✕</button></div><label class="lab">Name (lowercase, like in your folder)</label><input class="txt" id="kcN" placeholder="e.g. travis corbin">
+  <label class="lab">Base PNG</label><input type="file" id="kcF" accept="image/png"><p class="tiny muted">Starts as a single PNG. Give it an expression later and it gets its own folder.</p><div class="row"><button class="btn primary" id="kcGo">Add</button></div></div>`);
+  $('#kcGo').onclick=async()=>{ const n=$('#kcN').value.trim().toLowerCase().replace(/[\/\\:*?"<>|]+/g,''), f=$('#kcF').files[0]; if(!n||!f) return toast('Name and a PNG, please','bad'); const F=kitFiles(); if(F.has(`Characters/${n}.png`)||F.has(`Characters/${n}/${n}.png`)) return toast('That character is already in the kit','bad');
+    await kitPut(`Characters/${n}.png`,f); closeModal(); kitAfterAdd([`Characters/${n}.png`]); }; }
+
+/* ---------- trash hooks ---------- */
+async function kitRestore(it){ const p=it.obj?.p; const r=NKIT.recs.find(x=>x.id===kitId(p)); if(!r||!r.del) return; const t=r.trashed||{}; await KitDB.del(r.id); NKIT.recs=NKIT.recs.filter(x=>x!==r);
+  if(t.blob||(!(NKIT.man?.files||[]).some(f=>f.p===p)&&t.src)) await kitPut(p,t.blob||null,{w:t.w,h:t.h,src:t.blob?null:t.src}); njAct({kind:'kit',verb:'restore',text:p.split('/').pop(),ref:'kit',merge:false}); if(current==='kit') kitRender(); }
+async function kitPurge(items){ for(const it of items){ const r=NKIT.recs.find(x=>x.id===kitId(it.obj?.p)); if(r&&r.trashed){ delete r.trashed; await KitDB.put(r); } } }
+
+/* ---------- downloads ---------- */
+async function kitZip(paths,name){ const F=kitFiles(), files=[]; let i=0; toast(`📦 Packing ${paths.length} files…`);
+  for(const p of paths){ const f=F.get(p); if(!f) continue; try{ files.push([KIT_ROOT+'/'+p,await kitBytes(f)]); }catch(e){} if(++i%25===0) await new Promise(r=>setTimeout(r,0)); }
+  if(!files.length) return toast('Nothing to download','bad'); download(name,zipBin(files)); lsW('nenjac.kitDl',Date.now()); toast(`📦 ${files.length} files. Unzip it and point Nenjacimator at the “${KIT_ROOT}” folder.`,'good'); }
+async function kitJson(){ let base={version:1,variantOrder:[''],colors:{},scenes:[]}; try{ const r=await fetch('kit/nenjacimator.json',{cache:'no-cache'}); if(r.ok) base=await r.json(); }catch(e){}
+  const F=kitFiles(), C=kitChars(F), vo=base.variantOrder||[''], col=base.colors||{}; let n=Object.keys(col).length;
+  C.forEach(c=>{ if(!(c.name in col)) col[c.name]=(n++)%16; c.files.forEach(f=>{ if(f.k.variant&&!vo.includes(f.k.variant)) vo.push(f.k.variant); }); });
+  base.variantOrder=vo; base.colors=col; download('nenjacimator.json',JSON.stringify(base,null,2),'application/json'); toast('⚙️ nenjacimator.json saved. It goes in the “'+KIT_ROOT+'” folder.'); }
+document.addEventListener('click',async e=>{ if(!e.target.closest('#scr-kit')) return; const t=e.target;
+  const tb=t.closest('[data-ktab]'); if(tb){ NKIT.tab=tb.dataset.ktab; return kitRender(); }
+  if(t.closest('[data-knewc]')) return kitNewChar();
+  const dc=t.closest('[data-kdlc]'); if(dc){ const c=dc.dataset.kdlc, F=kitFiles(); return kitZip([...F.keys()].filter(p=>p.startsWith(`Characters/${c}/`)||p===`Characters/${c}.png`),`${c}.zip`); }
+  const d=t.closest('[data-kdl]')?.dataset.kdl; if(d){ const F=kitFiles();
+    if(d==='all') return kitZip([...F.keys()],`${KIT_ROOT}.zip`);
+    if(d==='new'){ const since=lsJ('nenjac.kitDl',0), L=[...F.values()].filter(f=>f.rec&&f.rec.at>since).map(f=>f.p); if(!L.length) return toast(since?'Nothing new since your last download':'Nothing added yet. The full kit has everything.'); return kitZip(L,`${KIT_ROOT} (new).zip`); }
+    if(d==='json') return kitJson();
+    if(d==='pick'){ NKIT.pick=NKIT.pick?null:new Set(); return kitRender(); } if(d==='pickx'){ NKIT.pick=null; return kitRender(); } if(d==='picknone'){ NKIT.pick=new Set(); return kitRender(); }
+    if(d==='pickall'){ $$('#scr-kit [data-kp]').forEach(x=>NKIT.pick.add(x.dataset.kp)); return kitRender(); } if(d==='pickgo') return kitZip([...NKIT.pick],`${KIT_ROOT} (picked).zip`); }
+  const th=t.closest('[data-kp]'); if(!th) return; const p=th.dataset.kp, a=t.closest('[data-ka]')?.dataset.ka, F=kitFiles(), f=F.get(p); if(!f) return;
+  if(NKIT.pick&&!a){ NKIT.pick.has(p)?NKIT.pick.delete(p):NKIT.pick.add(p); th.classList.toggle('sel'); const ck=th.querySelector('.kit-ck'); if(ck) ck.textContent=NKIT.pick.has(p)?'☑️':'⬜'; const pb=$('.kit-pickbar b'); if(pb) pb.textContent=NKIT.pick.size+' picked'; const go=$('[data-kdl="pickgo"]'); if(go) go.disabled=!NKIT.pick.size; return; }
+  if(a==='dl'){ const b=await kitBytes(f); return download(p.split('/').pop(),new Blob([b],{type:'image/png'})); }
+  if(a==='del'){ if(!confirm(`Delete ${p.split('/').pop()}? It goes to the Trash (for both of you).`)) return; await kitTomb(p); njAct({kind:'kit',verb:'del',text:p.split('/').pop(),ref:'kit',merge:false}); save(); syncSoon(1500); return kitRender(); }
+  if(a==='ren'){ const k=kitParse(p); if(k&&k.folder){ const blob=new Blob([await kitBytes(f)],{type:'image/png'}); return kitNamer(k.char,[new File([blob],p.split('/').pop(),{type:'image/png'})],{rename:p}); }
+    const dir=p.split('/').slice(0,-1).join('/'), old=p.split('/').pop(), n=prompt('New file name',old); if(!n||n===old) return; let nn=n.replace(/[\/\\:*?"<>|]+/g,'').trim(); if(!/\.(png|jpe?g)$/i.test(nn)) nn+=old.match(/\.\w+$/)[0]; if(dir==='Characters') nn=nn.toLowerCase();
+    const to=dir+'/'+nn; if(F.has(to)) return toast('That name is taken','bad'); await kitMove(p,to); njAct({kind:'kit',verb:'ren',text:`${old} → ${nn}`,ref:'kit',merge:false}); save(); syncSoon(1500); return kitRender(); } });
+document.addEventListener('change',e=>{ const i=e.target.closest('#scr-kit [data-kadd]'); if(!i) return; kitAddFiles(i.dataset.kadd,i.files); i.value=''; });
+document.addEventListener('dragover',e=>{ const z=e.target.closest?.('#scr-kit [data-kdrop]'); if(!z) return; e.preventDefault(); $$('#scr-kit .kdrag').forEach(x=>x!==z&&x.classList.remove('kdrag')); z.classList.add('kdrag'); });
+document.addEventListener('dragleave',e=>{ const z=e.target.closest?.('#scr-kit [data-kdrop]'); if(z&&!z.contains(e.relatedTarget)) z.classList.remove('kdrag'); });
+document.addEventListener('drop',e=>{ const z=e.target.closest?.('#scr-kit [data-kdrop]'); if(!z) return; e.preventDefault(); e.stopPropagation(); z.classList.remove('kdrag'); const tgt=z.dataset.kdrop; if(tgt==='Characters') return toast('Drop PNGs right on a character\'s card, or use ＋ New character.'); kitAddFiles(tgt,e.dataTransfer.files); },true);
+/* new stuff from Noah: badge on the tab, refresh if open */
+{ const _r=syRefresh; syRefresh=async function(A){ const r=await _r.apply(this,arguments); try{ if(A&&(A.has?.('kit')||[...A].some?.(x=>String(x).startsWith('kit')))){ NKIT.recs=await KitDB.all(); kitBadge(); if(current==='kit') kitRender(); } }catch(e){} return r; }; }
+setTimeout(async()=>{ NKIT.recs=await KitDB.all(); kitBadge(); },1500);
+{ const _c=commands; commands=function(){ const C=_c(); C.push({ico:'🎭',label:'Nenjacimator Kit',run:()=>go('kit'),kw:'kit png expressions variants nenjacimator premiere characters backgrounds props'}); return C; }; }
+
+/* ===================================================================
+   [6.3] ✍️ LIVE WRITING (shared by the Creator and the phone Writer)
+   When you both have the same script (or practice piece) open, every
+   change goes straight to the other device over the live link from 6.2:
+   lines show up as they're typed, the line someone is typing in is
+   locked for everyone else, and GitHub sync keeps saving underneath.
+   Each app sets LWP = {doc(), gitBase(id), applied(doc,old,new), paint(), scrollTo(bi)}.
+   doc() → {id, read(), write(blocks, oldBlocks)} for whatever is open, or null.
+   =================================================================== */
+const lwKey=b=>(b&&b.t)+'\u0001'+String(b&&b.x||'');
+/* two people never type in the same line (it's locked), so a true tie is rare.
+   When it happens, both devices pick the same winner (the lower device id). */
+function lwMerge(peer,base,local,remote){ const m=diff3(base,local,remote,(Lc,Rc)=>LV.id<peer?Lc:Rc); if(m) return m; return deq(local,base)?remote:local; }
+function lwMapIdx(oldB,newB,i){ if(i==null||i<0) return i; const m=lcsMatch(oldB.map(lwKey),newB.map(lwKey)); if(!m) return Math.min(i,newB.length-1);
+  if(m[i]>=0) return m[i]; for(let j=Math.min(i,oldB.length)-1;j>=0;j--) if(m[j]>=0) return m[j]+1; return 0; }
+function lwPeersHere(id){ return Object.entries(LV.others).filter(([p,o])=>o.sid!=null&&String(o.sid)===String(id)&&Date.now()-o.seen<45e3).map(([p])=>p); }
+function lwSend(force,to){ if(!LW.on||!LV.on) return; const d=LWP.doc(); if(!d) return; const here=lwPeersHere(d.id); if(!here.length&&!to) return;
+  const b=d.read(), j=JSON.stringify(b); if(!force&&!to&&LW.lastSent[d.id]===j) return; LW.lastSent[d.id]=j; lvSend({k:'doc',id:d.id,b},to); }
+function lwSendSoon(ms=160){ clearTimeout(LW.t); LW.t=setTimeout(()=>lwSend(false),ms); }
+function lwRecvDoc(peer,m){ const key=peer+'|'+m.id, d=LWP.doc(); if(!d||String(d.id)!==String(m.id)){ LW.base[key]=m.b; return; }
+  const local=d.read(); let base=LW.base[key]; if(!base) base=LWP.gitBase(m.id)||[]; const merged=lwMerge(peer,base,local,m.b); LW.base[key]=m.b;
+  if(deq(merged,local)){ if(!deq(merged,m.b)) lwSendSoon(); return; }
+  LW.applying=true; try{ d.write(merged,local); LWP.applied&&LWP.applied(d,local,merged); } finally{ LW.applying=false; }
+  if(deq(merged,m.b)) LW.lastSent[d.id]=JSON.stringify(merged); else lwSendSoon(); }
+LV.msg.push((peer,m)=>{ if(m.k==='doc') return lwRecvDoc(peer,m); if(m.k==='ghost'){ if(m.text) LW.ghost[peer]={...m,at:Date.now()}; else delete LW.ghost[peer]; LWP.paint&&LWP.paint(); } });
+/* someone just opened the script you're in: send them your copy right away */
+LV.listeners.push(()=>{ const d=LWP.doc(); if(!d) return; const here=new Set(lwPeersHere(d.id).map(p=>p+'|'+d.id));
+  here.forEach(k=>{ if(!LW.inDoc.has(k)) lwSend(true,k.split('|')[0]); }); LW.inDoc=here;
+  if(LW.follow){ const o=LV.others[LW.follow]; if(o&&String(o.sid)===String(d.id)&&o.bi>=0) LWP.scrollTo&&LWP.scrollTo(o.bi); }
+  LWP.paint&&LWP.paint(); });
+/* who is typing where (a line is locked while someone typed in it in the last 4 seconds) */
+function lwLocks(){ const d=LWP.doc(); if(!d) return []; return Object.entries(LV.others).filter(([p,o])=>String(o.sid)===String(d.id)&&o.ty&&Date.now()-o.ty<4000&&o.bi>=0).map(([p,o])=>({peer:p,name:o.name,bi:o.bi,dev:o.dev})); }
+const lvBeatTyping=(()=>{ let last=0,t=0; return ()=>{ const now=Date.now(); clearTimeout(t); if(now-last>350){ last=now; lvBeat(false); } else t=setTimeout(()=>{ last=Date.now(); lvBeat(false); },350-(now-last)); }; })();
+setInterval(()=>{ const now=Date.now(); let ch=false; Object.keys(LW.ghost).forEach(k=>{ if(now-LW.ghost[k].at>8000){ delete LW.ghost[k]; ch=true; } }); if(ch||lwLocks().length) LWP.paint&&LWP.paint(); },1500);
+
+/* ===================================================================
+   [6.3] ✍️ LIVE WRITING: the Writing Desk + the Practice Room editor
+   =================================================================== */
+function lwDeskDoc(){ if(typeof WQH!=='undefined'&&WQH.home&&editorScriptId==='__wq'&&WQ.run&&!WQ.run.reread){ const p=wqPiece(WQ.run.id); if(!p) return null;
+    return {id:'pp:'+p.id,title:p.title||'Practice',code:'🏋️',read:()=>{ p.blocks=serialize(); return p.blocks; },write:(b)=>{ p.blocks=b; p.updated=Date.now(); lwPatchDOM(b); }}; }
+  if(current!=='desk'||!editorScriptId||editorScriptId==='__wq') return null; const s=S.scripts.find(x=>x.id===editorScriptId); if(!s) return null;
+  return {id:s.id,title:s.title||'Untitled',code:s.code||'',read:()=>{ syncEditor(); return s.blocks; },write:(b)=>{ s.blocks=b; s.updated=Date.now(); lwPatchDOM(b); }}; }
+/* put the other person's changes into the editor without touching the line you're on */
+function lwPatchDOM(B){ const kids=[...ED.children], oldK=kids.map(k=>k.dataset.t+'\u0001'+cleanBlock(k.dataset.t,k.textContent)), newK=B.map(lwKey), m=lcsMatch(newK,oldK);
+  if(!m){ const sel=currentBlock(), i=sel?kids.indexOf(sel):-1; ED.innerHTML=''; B.forEach(b=>ED.appendChild(blockEl(b.t,b.x))); if(i>=0) ED.children[Math.min(i,B.length-1)]?.focus?.(); return; }
+  const used=new Set(); let ref=null;
+  for(let i=B.length-1;i>=0;i--){ let node; if(m[i]>=0){ node=kids[m[i]]; used.add(node); } else { node=blockEl(B[i].t,B[i].x); ED.insertBefore(node,ref); } ref=node; }
+  kids.forEach(k=>{ if(!used.has(k)) k.remove(); }); clearTimeout(LW.st); LW.st=setTimeout(()=>{ try{ splAll(); }catch(e){} },700); try{ lwLockPaint(); lvRender(); }catch(e){} }
+function lwGitBase(id){ try{ if(String(id).startsWith('pp:')){ const t=SY.base['show/misc/practice.json']?.text; if(!t) return null; return (JSON.parse(t).pieces||[]).find(p=>'pp:'+p.id===String(id))?.blocks||null; }
+  const t=SY.base[`show/scripts/${syIdSafe(id)}.json`]?.text; return t?JSON.parse(t).blocks||null:null; }catch(e){ return null; } }
+var LWP={doc:lwDeskDoc,gitBase:lwGitBase,
+  applied(d,old,merged){ if(!String(d.id).startsWith('pp:')){ const s=S.scripts.find(x=>x.id===d.id); if(s){ try{ chgMine(s); }catch(e){} if(RP.snap[s.id]){ if(RP.dirty[s.id]){ const x=chgDiff(RP.snap[s.id],old), P=RP.pend[s.id]=RP.pend[s.id]||{n:0,cut:0}; P.n+=x.fresh.length; P.cut+=x.cut; } RP.snap[s.id]=chgPrint(merged); rpStore(); } } } save(); },
+  paint(){ lwLockPaint(); try{ lvRender(); }catch(e){} lwFollowBtn(); },
+  scrollTo(bi){ if(LW.fbi===bi) return; LW.fbi=bi; const b=ED.children[bi]; if(b) b.scrollIntoView({block:'center',behavior:'smooth'}); }};
+/* the line someone else is typing in is locked for you */
+function lwLockPaint(){ const L=lwLocks(), mine=currentBlock(), kids=ED.children; const want=new Map(); L.forEach(l=>{ const b=kids[l.bi]; if(b&&b!==mine) want.set(b,l); });
+  $$('#editor .blk.lw-lock').forEach(b=>{ if(!want.has(b)){ b.classList.remove('lw-lock'); b.removeAttribute('contenteditable'); b.removeAttribute('data-lw'); } });
+  want.forEach((l,b)=>{ b.classList.add('lw-lock'); b.setAttribute('contenteditable','false'); b.setAttribute('data-lw',`${l.name} is typing…`); b.style.setProperty('--lwc',nameColor(l.name)); }); }
+/* what the other person is typing on their phone, before they hit Enter */
+function lwGhostHTML(H,E){ const d=lwDeskDoc(); if(!d) return ''; return Object.values(LW.ghost).filter(g=>String(g.id)===String(d.id)&&g.text).map(g=>{ const kids=ED.children, b=kids[Math.min(Math.max(g.bi,0),kids.length-1)]; if(!b) return '';
+  const R=b.getBoundingClientRect(), top=(g.edit?R.top:R.bottom)-H.top+(ED.parentElement.scrollTop||0); return `<div class="lw-ghost" style="top:${Math.round(top)}px;left:${Math.round(E.left-H.left)}px;width:${Math.round(E.width)}px;--c:${nameColor(g.name)}"><b>${esc(g.name)} ✍️</b> ${esc(g.text)}<i>▍</i></div>`; }).join(''); }
+/* 👁 follow mode */
+function lwFollowBtn(){ const d=lwDeskDoc(), here=d?lwPeersHere(d.id):[]; let b=$('#lwFollow'); if(!here.length){ b?.remove(); if(LW.follow&&!LV.others[LW.follow]) LW.follow=null; return; }
+  if(!b){ ($('#lvPill')||$('#notesBtn'))?.insertAdjacentHTML('beforebegin','<button class="iconbtn" id="lwFollow"></button>'); b=$('#lwFollow'); } if(!b) return; const o=LV.others[here[0]];
+  b.classList.toggle('on',LW.follow===here[0]); b.textContent=LW.follow===here[0]?`👁 Following ${o?.name||''}`:`👁 Follow ${o?.name||''}`; b.title='Your screen scrolls along with theirs'; b.dataset.peer=here[0]; }
+document.addEventListener('click',e=>{ const b=e.target.closest('#lwFollow'); if(!b) return; LW.follow=LW.follow===b.dataset.peer?null:b.dataset.peer; LW.fbi=null; lwFollowBtn(); if(LW.follow){ const o=LV.others[LW.follow]; if(o?.bi>=0) LWP.scrollTo(o.bi); toast(`👁 Following ${esc(o?.name||'')}. Click again to stop.`); } });
+ED.addEventListener('wheel',()=>{ if(LW.follow){ LW.follow=null; lwFollowBtn(); } },{passive:true});
+/* you type → they see it */
+{ const _p=lvMyPos; lvMyPos=function(){ const d=lwDeskDoc(); if(!d) return _p(); const b=currentBlock(), kids=[...ED.children], bi=b?kids.indexOf(b):-1; let scene=0; for(let i=0;i<=bi&&i<kids.length;i++) if(kids[i].dataset.t==='scene') scene++;
+  return {sid:d.id,title:d.title,code:d.code,scene,bi,line:b?b.textContent.slice(0,70):'',ty:LV.me?.ty||0}; }; }
+ED.addEventListener('input',()=>{ if(LW.applying||!LV.on) return; const d=lwDeskDoc(); if(!d) return; LV.me=LV.me||{}; LV.me.ty=Date.now(); lvSet(lvMyPos()); lvBeatTyping(); lwSendSoon(); });
+document.addEventListener('selectionchange',()=>{ if(!LV.on||current==='desk') return; const a=document.activeElement; if(a!==ED&&!ED.contains(a)) return; if(lwDeskDoc()) lvSet(lvMyPos()); });
+/* typing Enter / Tab / pasting also changes lines */
+ED.addEventListener('keyup',e=>{ if(['Enter','Tab','Backspace','Delete'].includes(e.key)) lwSendSoon(120); });
+{ const _w=wqStart; wqStart=function(){ const r=_w.apply(this,arguments); setTimeout(()=>{ if(LV.on){ lvSet(lvMyPos()); lwSend(true); } },400); return r; }; }
+{ const _w=wqOpen; wqOpen=function(){ const r=_w.apply(this,arguments); setTimeout(()=>{ if(LV.on){ lvSet(lvMyPos()); lwSend(true); } },400); return r; }; }
+{ const _l=loadScriptIntoEditor; loadScriptIntoEditor=function(){ const r=_l.apply(this,arguments); setTimeout(()=>{ if(LV.on){ lvSet(lvMyPos()); } },200); return r; }; }
+{ const _c=commands; commands=function(){ const C=_c(); C.push({ico:'✍️',label:LW.on?'Live writing: turn off':'Live writing: turn on',run:()=>{ LW.on=!LW.on; S.settings.liveWrite=LW.on; save(); toast(LW.on?'✍️ Live writing on':'Live writing off (you\'ll still sync every ~20 seconds)'); },kw:'live writing realtime google docs co-write together'}); return C; }; }
+LW.on=S.settings.liveWrite!==false&&S.settings.live!==false;
+
 if(!FIRST_RUN&&!S.settings.seen594&&S.settings.seen600) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello594" role="status"><div class="h40-art">${castArt('Nerd')}</div><div><b>5.9.4: The Variety Pack.</b><small>${S.settings.seen593?'':'🏋️ The Practice Room (Write → Practice), plus: '}a 🆘 Stuck? button on the Writing Desk, 120 cold open starters, 18 new templates, and hundreds of new chaos cards, challenges, wheel slices, headlines and bets.</small><div class="row"><button class="btn sm primary" id="h594p">🏋️ Practice Room</button><button class="btn sm" id="h594w">✨ What's new</button><button class="btn sm" id="h594x" aria-label="Dismiss">✕</button></div></div></div>`);
   const done=()=>{ ['seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello594')?.remove(); }; $('#h594p').onclick=()=>{ done(); go('practice'); }; $('#h594w').onclick=()=>{ done(); openWhatsNew(); }; $('#h594x').onclick=done; },3300);
 if(FIRST_RUN) S.settings.seen594=true;
@@ -43596,9 +44460,14 @@ if(!FIRST_RUN&&!S.settings.seen600&&S.settings.seen610) setTimeout(()=>{ if($('#
   const done=()=>{ ['seen600','seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello600')?.remove(); }; $('#h600s').onclick=()=>{ done(); studioToggle(true); }; $('#h600w').onclick=()=>{ done(); openWhatsNew(); }; $('#h600x').onclick=done; },3300);
 if(FIRST_RUN) S.settings.seen600=true;
 
-if(!FIRST_RUN&&!S.settings.seen610) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello610" role="status"><div class="h40-art">${castArt('Starr')}</div><div><b>6.1: The Streamer Update.</b><small>🔴 Streamer Mode + an overlay for OBS and TikTok LIVE Studio, 🔍 see what changed in a script, 🥔 Hot Potato with Noah, 🎬 real screenplay PDFs and Final Draft files, ☁️ send scripts to Google Docs, and 🎃 Holiday Mode.${S.settings.seen600?'':' (Plus everything from 6.0: the Big Move, 🎛 Studio Mode and the new phone app.)'}</small><div class="row"><button class="btn sm primary" id="h610s">🔴 Set up streaming</button><button class="btn sm" id="h610w">✨ Everything new</button><button class="btn sm" id="h610x" aria-label="Dismiss">✕</button></div></div></div>`);
+if(!FIRST_RUN&&!S.settings.seen610&&S.settings.seen620) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello610" role="status"><div class="h40-art">${castArt('Starr')}</div><div><b>6.1: The Streamer Update.</b><small>🔴 Streamer Mode + an overlay for OBS and TikTok LIVE Studio, 🔍 see what changed in a script, 🥔 Hot Potato with Noah, 🎬 real screenplay PDFs and Final Draft files, ☁️ send scripts to Google Docs, and 🎃 Holiday Mode.${S.settings.seen600?'':' (Plus everything from 6.0: the Big Move, 🎛 Studio Mode and the new phone app.)'}</small><div class="row"><button class="btn sm primary" id="h610s">🔴 Set up streaming</button><button class="btn sm" id="h610w">✨ Everything new</button><button class="btn sm" id="h610x" aria-label="Dismiss">✕</button></div></div></div>`);
   const done=()=>{ ['seen610','seen600','seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello610')?.remove(); }; $('#h610s').onclick=()=>{ done(); stPanel(); }; $('#h610w').onclick=()=>{ done(); openWhatsNew(); }; $('#h610x').onclick=done; },3300);
 if(FIRST_RUN) S.settings.seen610=true;
+
+if(!FIRST_RUN&&!S.settings.seen620) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello620" role="status"><div class="h40-art">${castArt('Warren')}</div><div><b>6.2: The You + Noah Update.</b><p>🎭 The Nenjacimator Kit, 🔔 phone pings, 👀 live cursors, 🗑 Trash, ⚔️ edit clash picker, 🔤 spellcheck, 📄 sides, 🎧 MP3s and more.</p><div class="row"><button class="btn sm primary" id="h620go">🆕 See what's new</button><button class="btn sm" id="h620x">Later</button></div></div></div>`);
+  const done=()=>{ ['seen620','seen610','seen600','seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello620')?.remove(); };
+  $('#h620go').onclick=()=>{ done(); wnOpen(); }; $('#h620x').onclick=done; },2600);
+if(FIRST_RUN) S.settings.seen620=true;
 
 </script>
 </body>
