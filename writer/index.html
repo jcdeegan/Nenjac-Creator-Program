@@ -466,6 +466,55 @@ button.w2-it{width:100%;text-align:left;cursor:pointer}.list .w2-it{border-width
 .lw-ghost b{color:var(--c);font-size:12px;margin-right:4px}.lw-ghost i{font-style:normal;animation:lwblink 1s steps(1) infinite;color:var(--c)}
 @keyframes lwblink{50%{opacity:0}}
 #lvStrip button.on{background:#4a86e8;color:#fff}
+/* ===== [6.4] shared: update banner, status, devices, teleprompter, voice ideas, flags ===== */
+.nj-upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;z-index:9000;display:flex;align-items:center;gap:10px;max-width:min(620px,calc(100vw - 24px));padding:10px 12px;border-radius:14px;background:#141414;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.3 system-ui,sans-serif}
+.nj-upd .grow{flex:1;min-width:0}.nj-upd small{display:block;opacity:.75;font-size:12px}
+.nj-upd button{border:0;border-radius:10px;padding:7px 11px;font:700 13px system-ui;cursor:pointer;background:#ffd43b;color:#000}.nj-upd #njUpdX{background:transparent;color:#fff;padding:6px}
+.nj-upd.min{left:auto;right:12px;transform:none;padding:6px 8px}.nj-upd.min .grow,.nj-upd.min #njUpdX{display:none}
+.nj-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 2px rgba(47,191,113,.25);vertical-align:middle}
+.nj-st-sec{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 6px}
+.nj-st-row{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card2,var(--soft,#f3f3f3));margin-bottom:6px}
+.nj-st-row small{display:block;color:var(--muted);font-size:12px}.nj-st-ico{font-size:22px;width:28px;text-align:center}
+.nj-st-pre{display:flex;flex-wrap:wrap;gap:6px}.nj-st-custom{display:flex;gap:6px;margin-top:8px}.nj-st-custom input:last-child{flex:1}
+.nj-st-exp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.nj-st-exp small{color:var(--muted)}
+.nj-st .chip.on,.nj-st-exp .chip.on{background:#ffd43b;color:#000;border-color:#000}
+.nj-devg{margin-bottom:10px}.nj-devg>b{display:block;margin:6px 0}
+.nj-dev{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:2px solid var(--rule,var(--line,#ddd));margin-bottom:6px}
+.nj-dev small{display:block;color:var(--muted);font-size:12px}.nj-dev .grow{flex:1;min-width:0}.nj-dev-ico{font-size:22px}
+.nj-dev.old{border-color:#f59f00;background:rgba(245,159,0,.08)}.nj-dev-up{font-weight:800;font-size:12px;color:#d9480f;white-space:nowrap}.nj-dev-ok{color:#2fbf71;font-weight:900}
+/* teleprompter */
+.prm{position:fixed;inset:0;z-index:9500;background:#000;color:#fff;display:flex;flex-direction:column;font-family:system-ui,sans-serif}
+.prm-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#111;border-bottom:1px solid #222}
+.prm-bar .grow{flex:1}.prm-bar button,.prm-bar select{background:#222;color:#fff;border:1px solid #333;border-radius:9px;padding:6px 9px;font:600 14px system-ui;cursor:pointer;max-width:46vw}
+.prm-bar .prm-play{background:#ffd43b;color:#000;min-width:44px}.prm-seg{display:inline-flex;gap:2px}.prm-seg .on{background:#ffd43b;color:#000}
+.prm-bar b{min-width:28px;text-align:center;font-size:13px;color:#aaa}
+.prm-view{position:relative;flex:1;overflow:hidden;touch-action:none}
+.prm-line{position:absolute;left:0;right:0;top:32%;height:0;border-top:2px dashed rgba(255,212,59,.45);pointer-events:none;z-index:2}
+.prm-txt{position:absolute;left:0;right:0;top:0;padding:0 7vw;line-height:1.32;will-change:transform;cursor:pointer}
+.prm-txt p{margin:0 0 .55em}.prm-me{font-weight:700}.prm-who{display:block;font-size:.42em;letter-spacing:.08em;color:#ffd43b}
+.prm-cue{font-size:.5em;color:#8a8a8a}.prm-cue b{color:#bbb}.prm-par{font-size:.55em;font-style:italic;color:#9ad}.prm-sc{font-size:.45em;color:#ffd43b;letter-spacing:.06em;margin-top:1.2em}.prm-act{font-size:.5em;color:#999}
+.prm-hint{padding:6px 10px;font-size:12px;color:#666;text-align:center}
+.prm-paste{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:16px}.prm-paste textarea{flex:1;background:#111;color:#fff;border:1px solid #333;border-radius:12px;padding:14px;font:18px/1.5 system-ui;resize:none}
+.prm-go{align-self:flex-end;background:#ffd43b;color:#000;border:0;border-radius:12px;padding:10px 18px;font:800 16px system-ui;cursor:pointer}
+@media (max-width:640px){.prm-txt{padding:0 5vw}.prm-hint{display:none}}
+/* voice ideas */
+.vr-btn{user-select:none;-webkit-user-select:none;touch-action:none}.vr-btn.rec{background:#e03131!important;color:#fff!important;animation:vrP 1s infinite}
+@keyframes vrP{50%{box-shadow:0 0 0 8px rgba(224,49,49,.25)}}.vr-t{font-variant-numeric:tabular-nums;margin-left:4px}
+.vr-att{margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(224,49,49,.08);font-size:13px;display:flex;align-items:center;gap:8px}
+.vr-play{display:flex;align-items:center;gap:8px;margin-top:6px}.vr-play audio{height:32px;max-width:260px}.vr-play small{color:var(--muted)}
+/* flags */
+.nj-flag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fff0f0;color:#c92a2a;border:1.5px solid #ffa8a8}.nj-flag.me{background:#e03131;color:#fff;border-color:#e03131}
+.nj-upd.top{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;left:8px;right:8px;transform:none;width:auto;max-width:none;font-size:13px}.nj-upd.top.min{left:auto}.nj-upd.top.min{top:calc(env(safe-area-inset-top,0px) + 8px)}
+/* ===== [Writer 2.4] ===== */
+.wx-st{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-size:13px;max-width:100%;overflow:hidden}
+.wx-st b{font-weight:800}.wx-st small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wx-st.live{box-shadow:inset 3px 0 0 #2fbf71}
+.wx-to{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.wx-to small{color:var(--muted)}.wx-to .chip.on{background:#e03131;color:#fff;border-color:#e03131}.wx-to .chip[data-wxto=""].on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wx-forme{box-shadow:0 0 0 2.5px #e03131}.wx-note .nj-flag{margin-bottom:4px}
+.wx-seg{display:flex;gap:4px;margin-bottom:10px}.wx-seg button{flex:1;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-weight:700}.wx-seg button.on{background:var(--ink);color:var(--bg)}
+.wb-list{display:flex;flex-direction:column;gap:8px}.wb-bit{padding:10px 12px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);white-space:pre-wrap}
+.wb-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:12px}.wb-meta span{font-weight:700;color:var(--muted)}.wb-meta i{margin-left:auto;color:var(--muted)}
+.idea-in .vr-btn.rec{border-color:#e03131}
+.nj64m .btn{min-height:34px}
 </style>
 </head>
 <body>
@@ -716,7 +765,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=t=>{ if(!t) return ''; const d=(Date.now()-t)/1000; if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago'; if(d<86400*7) return Math.floor(d/86400)+'d ago'; return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const APP_VER='2.3';
+const APP_VER='2.4';
 Object.assign(GROUPS,{'Main Cast':'#4a86e8','Side Characters':'#e69138','Background Cast':'#9aa3b2','Real Life':'#c2255c','Classic Nenjac':'#a1887f','Fusions':'#cc5de8'});
 const PREF=Object.assign({view:'chat',alt:true,hints:true,fs:17,theme:'auto'},lsGet('nwriter.prefs',{}));
 function savePrefs(){ lsSet('nwriter.prefs',PREF); }
@@ -2522,6 +2571,234 @@ document.addEventListener('touchmove',()=>{ if(LW.follow&&$('.ed')){ LW.follow=n
 { const _p=PAGES.script; PAGES.script=function(sid){ const P=_p.apply(this,arguments); setTimeout(()=>{ if(LV.on){ lvwPos(); lwSend(true); } },500); return P; }; }
 { const _r=edRender; edRender=function(){ const r=_r.apply(this,arguments); try{ lwGhostPaint(); }catch(e){} return r; }; }
 LW.on=PREF.liveWrite!==false&&PREF.live!==false;
+
+/* ===================================================================
+   [6.4] shared by the Creator and the phone Writer:
+   📱 Devices · 🟢 Status · ✨ Update nag · ⌨️ Keyboard clack ·
+   📜 Teleprompter · 🃏 Bit bank (data) · 🎙 Voice ideas · 🚩 @ flags
+   Each app adds to NJP: app, ver(), verUrl, where(), busy(), flush(),
+   clackOn(), bits(), scripts(), ui(title, html) → element, close().
+   =================================================================== */
+const NJ64={latest:null,it:0};
+const njVer=s=>String(s||'0').split('.').map(n=>parseInt(n,10)||0);
+function njVerCmp(a,b){ const A=njVer(a), B=njVer(b); for(let i=0;i<Math.max(A.length,B.length);i++){ const d=(A[i]||0)-(B[i]||0); if(d) return d>0?1:-1; } return 0; }
+function njDevId(){ let d=null; try{ d=localStorage.getItem('nenjac.devId'); }catch(e){} if(!d){ d=njHex(6); try{ localStorage.setItem('nenjac.devId',d); }catch(e){} } return d; }
+function njDevName(){ const u=navigator.userAgent, os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android phone':/CrOS/.test(u)?'Chromebook':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows PC':'Computer';
+  const br=/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung Internet':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'browser';
+  const pwa=matchMedia?.('(display-mode: standalone)').matches||navigator.standalone; return os+' · '+(pwa?'app':br)+(location.protocol==='file:'?' · offline copy':''); }
+
+/* ---------- 📱 DEVICES: every phone/computer that syncs checks in ---------- */
+function njDevs(){ const L=njLive(); L.dev=L.dev&&typeof L.dev==='object'?L.dev:{}; return L.dev; }
+function njDevCheckin(){ const me=NJP.me(); if(!me||!NJP.syncOn()) return; const D=njDevs(), id=njDevId(), cur=D[id], o={who:me,app:NJP.app,ver:String(NJP.ver()),name:njDevName(),ico:NJP.dev};
+  if(cur&&cur.who===o.who&&cur.app===o.app&&cur.ver===o.ver&&cur.name===o.name&&Date.now()-(cur.at||0)<6*3600e3) return; D[id]={...o,at:Date.now()}; NJP.save(); }
+setTimeout(njDevCheckin,5000); setInterval(njDevCheckin,3600e3);
+function njLatestFor(app){ const L=NJ64.latest; return L?(app==='writer'?L.writer:L.creator):null; }
+function njDevRows(){ const D=njDevs(), now=Date.now(), liveDev=new Set(Object.values(LV.others||{}).filter(o=>now-o.seen<45e3&&o.devId).map(o=>o.devId)); liveDev.add(njDevId());
+  return Object.entries(D).filter(([id,d])=>d&&now-(d.at||0)<60*864e5).map(([id,d])=>{ const lat=njLatestFor(d.app); return {id,...d,me:id===njDevId(),live:liveDev.has(id),old:lat&&njVerCmp(d.ver,lat)<0,lat}; })
+    .sort((a,b)=>String(a.who).localeCompare(String(b.who))||(b.at-a.at)); }
+function njDevHTML(){ const R=njDevRows(); if(!R.length) return '<p class="tiny muted">No devices yet. Turn on the shared show and each phone and computer shows up here.</p>'; const by={}; R.forEach(r=>(by[r.who]=by[r.who]||[]).push(r));
+  return Object.entries(by).map(([who,L])=>`<div class="nj-devg"><b>${esc(who)}</b>${L.map(d=>`<div class="nj-dev ${d.old?'old':''}"><span class="nj-dev-ico">${d.app==='writer'?'📱':'💻'}</span><span class="grow"><b>${esc(d.name||'Device')}${d.me?' <small>(this one)</small>':''}</b><small>${d.app==='writer'?'Writer':'Creator'} ${esc(d.ver||'?')} · ${d.live?'<i class="nj-on"></i> here now':'checked in '+esc(ago(d.at))}</small></span>${d.old?`<span class="nj-dev-up">⚠️ needs ${esc(d.lat)}</span>`:'<span class="nj-dev-ok">✓</span>'}</div>`).join('')}</div>`).join('')
+    +`<p class="tiny muted" style="margin-top:8px">${NJ64.latest?`Newest: Creator ${esc(NJ64.latest.creator)} · Writer ${esc(NJ64.latest.writer)}. Old versions reload themselves when nobody's typing.`:'Couldn\'t check the newest version (offline, or opened from a file).'}</p>`; }
+
+/* ---------- ✨ UPDATE NAG: banner, then reload when you stop typing ---------- */
+const NJIDLE={last:Date.now()}; ['keydown','pointerdown','input','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{ NJIDLE.last=Date.now(); },{passive:true,capture:true}));
+async function njCheckLatest(){ if(location.protocol==='file:'||!NJP.verUrl) return; try{ const r=await fetch(NJP.verUrl+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const j=await r.json(); if(!j||!j.creator) return; NJ64.latest=j;
+    const want=njLatestFor(NJP.app); if(want&&njVerCmp(NJP.ver(),want)<0) njUpdateBanner(want); }catch(e){} }
+function njUpdTry(v){ try{ const t=JSON.parse(localStorage.getItem('nenjac.updTry')||'{}'); return t.v===v?t:{v,n:0,at:0}; }catch(e){ return {v,n:0,at:0}; } }
+function njUpdateBanner(v){ const T=njUpdTry(v); const waiting=T.n>0; let b=document.getElementById('njUpd');
+  if(!b){ document.body.insertAdjacentHTML('beforeend',`<div id="njUpd" class="nj-upd ${NJP.app==='writer'?'top':''}" role="status"><span>✨</span><span class="grow"><b>${NJP.app==='writer'?'Writer':'Nenjac Creator'} ${esc(v)} is out.</b> <small id="njUpdS"></small></span><button id="njUpdGo">Reload now</button><button id="njUpdX" aria-label="Hide">✕</button></div>`); b=document.getElementById('njUpd');
+    document.getElementById('njUpdGo').onclick=()=>njDoReload(v); document.getElementById('njUpdX').onclick=()=>b.classList.add('min'); }
+  document.getElementById('njUpdS').textContent=waiting&&T.n>=3?'GitHub is still publishing it. Try again in a few minutes.':waiting?'Almost there, GitHub is still publishing it. Trying again soon.':'It reloads by itself once you stop typing. Your work is saved first.';
+  clearInterval(NJ64.it); NJ64.it=setInterval(()=>{ const t=njUpdTry(v); if(t.n>=3) return; if(t.n&&Date.now()-t.at<4*60e3) return; if(Date.now()-NJIDLE.last>45e3&&!(NJP.busy&&NJP.busy())) njDoReload(v); },5e3); }
+async function njDoReload(v){ const t=njUpdTry(v); try{ localStorage.setItem('nenjac.updTry',JSON.stringify({v,n:t.n+1,at:Date.now()})); }catch(e){} try{ NJP.flush&&await NJP.flush(); }catch(e){}
+  try{ await fetch(location.pathname,{cache:'reload'}); }catch(e){} location.reload(); }
+setTimeout(njCheckLatest,8000); setInterval(njCheckLatest,10*60e3); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&Date.now()-(NJ64.lastVis||0)>60e3){ NJ64.lastVis=Date.now(); njCheckLatest(); } });
+
+/* ---------- 🟢 STATUS: what each of you is up to ---------- */
+const NJ_ST_PRESETS=[['✍️','Writing'],['🎬','Animating'],['🎙','Recording'],['🎨','Drawing faces'],['🎮','Gaming, ping me'],['😴','Asleep'],['🍃','Too baked for notes rn'],['🚫','Do not disturb']];
+function njStMine(){ const p=njMeReg(); const s=p&&p.status; if(!s||!s.text) return null; if(s.until&&Date.now()>s.until) return null; return s; }
+function njStSet(ico,text,until){ const p=njMeReg(); if(!p) return toast('Set your name first (⚙ Settings)','bad'); p.status=text?{ico:ico||'💬',text:String(text).slice(0,60),until:until||0,at:Date.now()}:null; NJP.save(); lvBeatPos(); }
+function njSeenTick(){ const p=njMeReg(); if(!p||!NJP.syncOn()) return; const w=NJP.where(); if(!w) return; const s=p.seen||{}; if(s.where===w&&Date.now()-(s.at||0)<30*60e3) return; if(Date.now()-(s.at||0)<10*60e3&&s.where) return; p.seen={where:w,at:Date.now(),app:NJP.app}; NJP.save(); }
+setInterval(njSeenTick,60e3); setTimeout(njSeenTick,12e3);
+function njStatusOf(slug){ const p=(njLive().people||{})[slug]||{}, now=Date.now(); const lv=Object.values(LV.others||{}).filter(o=>njSlug(o.name)===slug&&now-o.seen<45e3).sort((a,b)=>b.seen-a.seen)[0];
+  const st=lv&&lv.st&&lv.st.text&&(!lv.st.until||now<lv.st.until)?lv.st:(p.status&&p.status.text&&(!p.status.until||now<p.status.until)?p.status:null);
+  if(st) return {ico:st.ico||'💬',text:st.text,live:!!lv,custom:true,at:st.at};
+  if(lv) return {ico:'🟢',text:lv.where||'online',live:true};
+  if(p.seen&&p.seen.where) return {ico:'⚪',text:'last '+p.seen.where,at:p.seen.at,live:false};
+  return {ico:'⚪',text:'hasn\'t been on lately',live:false}; }
+function njStUntil(k){ const n=new Date(); if(k==='1h') return Date.now()+3600e3; if(k==='4h') return Date.now()+4*3600e3; if(k==='today'){ n.setHours(23,59,0,0); return +n; } return 0; }
+function njStatusHTML(){ const mine=njStMine(), me=njSlug(NJP.me()||''), others=njOthers().map(([k,p])=>[k,p.name]);
+  return `<div class="nj-st"><div class="nj-st-sec">Everyone</div>${others.length?others.map(([k,n])=>{ const s=njStatusOf(k); return `<div class="nj-st-row"><span class="nj-st-ico">${esc(s.ico)}</span><span class="grow"><b>${esc(n)}</b> <span>${esc(s.text)}</span><small>${s.live?'<i class="nj-on"></i> online':s.at?esc(ago(s.at)):''}</small></span></div>`; }).join(''):'<p class="tiny muted">Nobody else yet. Once Noah syncs, he shows up here.</p>'}
+    <div class="nj-st-sec">You${mine?` · <b>${esc(mine.ico)} ${esc(mine.text)}</b>${mine.until?` <small>until ${new Date(mine.until).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small>`:''}`:' · <small>showing what you have open</small>'}</div>
+    <div class="nj-st-pre">${NJ_ST_PRESETS.map(([i,t])=>`<button class="chip" data-njst="${esc(i)}|${esc(t)}">${i} ${esc(t)}</button>`).join('')}</div>
+    <div class="nj-st-custom"><input class="txt inp" id="njStI" maxlength="2" placeholder="💬" value="${esc(mine?.ico||'')}" style="width:52px;text-align:center"><input class="txt inp" id="njStT" maxlength="60" placeholder="Type your own…" value="${esc(mine?.text||'')}"></div>
+    <div class="nj-st-exp"><small>Clears</small>${[['1h','in 1 hour'],['4h','in 4 hours'],['today','tonight'],['never','never']].map(([k,l],i)=>`<button class="chip ${i===1?'on':''}" data-njexp="${k}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px;gap:8px"><button class="btn pri primary" data-njst="save">Set status</button>${mine?'<button class="btn" data-njst="clear">Clear</button>':''}</div></div>`; }
+document.addEventListener('click',e=>{ const x=e.target.closest('[data-njexp]'); if(x){ x.parentNode.querySelectorAll('[data-njexp]').forEach(b=>b.classList.toggle('on',b===x)); return; }
+  const b=e.target.closest('[data-njst]'); if(!b) return; const k=b.dataset.njst, exp=document.querySelector('[data-njexp].on')?.dataset.njexp||'4h';
+  if(k==='clear'){ njStSet(null,null); toast('Status cleared'); return NJP.close&&NJP.close(); }
+  if(k==='save'){ const t=(document.getElementById('njStT')?.value||'').trim(); if(!t) return toast('Type a status or tap one','bad'); njStSet((document.getElementById('njStI')?.value||'').trim()||'💬',t,njStUntil(exp)); toast('🟢 Status set'); return NJP.close&&NJP.close(); }
+  const [i,t]=k.split('|'); const ii=document.getElementById('njStI'), tt=document.getElementById('njStT'); if(ii&&tt){ ii.value=i; tt.value=t; } });
+function njStatusOpen(){ NJP.ui('🟢 Status',njStatusHTML()); }
+function njDevicesOpen(){ njCheckLatest().finally(()=>NJP.ui('📱 Devices',`<div class="nj-devs">${njDevHTML()}</div>`)); }
+/* status + version + device id ride along on the live channel */
+{ const _s=lvSet; lvSet=function(pos){ return _s.call(this,{...(pos||{}),st:njStMine()||undefined,ver:String(NJP.ver()),devId:njDevId(),app:NJP.app,where:NJP.where()}); }; }
+function lvBeatPos(){ try{ if(LV.on) lvSet(LV.me?{...LV.me}:{}); }catch(e){} }
+
+/* ---------- ⌨️ KEYBOARD CLACK: hear the other person typing ---------- */
+const CLK={ctx:null,buf:null,prev:{}};
+function njClack(n=1){ if(!NJP.clackOn()||document.visibilityState!=='visible') return; let c; try{ c=CLK.ctx=CLK.ctx||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; } if(c.state==='suspended'){ c.resume().catch(()=>{}); return; }
+  if(!CLK.buf){ const len=Math.floor(c.sampleRate*.035); CLK.buf=c.createBuffer(1,len,c.sampleRate); const d=CLK.buf.getChannelData(0); for(let j=0;j<len;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/len,7); }
+  n=Math.max(1,Math.min(7,n|0)); let t=c.currentTime+.01; for(let i=0;i<n;i++){ const s=c.createBufferSource(); s.buffer=CLK.buf; s.playbackRate.value=.8+Math.random()*.5; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1500+Math.random()*1800; f.Q.value=2.2; const g=c.createGain(); g.gain.value=.05+Math.random()*.05; s.connect(f).connect(g).connect(c.destination); s.start(t); t+=.045+Math.random()*.08; } }
+function njDocLen(b){ return (b||[]).reduce((n,x)=>n+String(x&&x.x||'').length+1,0); }
+LV.msg.push((peer,m)=>{ try{ if(m.k==='doc'){ const d=LWP.doc&&LWP.doc(); const k=peer+'|'+m.id, prev=CLK.prev[k]; CLK.prev[k]=m.b; if(!d||String(d.id)!==String(m.id)||!prev) return; const diff=Math.abs(njDocLen(m.b)-njDocLen(prev))||(JSON.stringify(m.b)!==JSON.stringify(prev)?1:0); if(diff) njClack(Math.ceil(diff/2)); }
+  if(m.k==='ghost'){ const k='g'+peer, prev=CLK.prev[k]||''; CLK.prev[k]=m.text||''; const d=LWP.doc&&LWP.doc(); if(!d||String(d.id)!==String(m.id)) return; const diff=Math.abs((m.text||'').length-prev.length); if(diff&&diff<40) njClack(diff); } }catch(e){} });
+
+/* ---------- 📜 TELEPROMPTER ---------- */
+const PRM={speed:40,size:52,pos:0,play:false,raf:0,last:0,src:'script',sid:null,who:'',text:''};
+try{ Object.assign(PRM,JSON.parse(localStorage.getItem('nenjac.prm')||'{}'),{play:false,pos:0}); }catch(e){}
+const prmSave=()=>{ try{ localStorage.setItem('nenjac.prm',JSON.stringify({speed:PRM.speed,size:PRM.size,src:PRM.src,sid:PRM.sid,who:PRM.who,text:PRM.text})); }catch(e){} };
+function prmCues(s){ const m=new Map(); (s.blocks||[]).forEach(b=>{ if(b.t==='character'){ const n=String(b.x||'').replace(/\(.*?\)/g,'').trim().toUpperCase(); if(n) m.set(n,(m.get(n)||0)+1); } }); return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]); }
+function prmBuild(){ if(PRM.src==='text') return String(PRM.text||'').split(/\n{2,}/).map(p=>`<p class="prm-me">${esc(p).replace(/\n/g,'<br>')}</p>`).join('')||'<p class="prm-cue">Paste something first.</p>';
+  const s=NJP.scripts().find(x=>String(x.id)===String(PRM.sid)); if(!s) return '<p class="prm-cue">Pick a script.</p>'; const out=[]; let who='', lastOther=null; const all=!PRM.who;
+  (s.blocks||[]).forEach(b=>{ const x=String(b.x||'').trim(); if(!x||b.t==='note') return;
+    if(b.t==='scene'){ who=''; out.push(`<p class="prm-sc">${esc(x.toUpperCase())}</p>`); return; }
+    if(b.t==='character'){ who=x.replace(/\(.*?\)/g,'').trim().toUpperCase(); return; }
+    if(b.t==='dialogue'||b.t==='lyric'||b.t==='paren'){ const mine=all||who===PRM.who;
+      if(b.t==='paren'){ if(mine) out.push(`<p class="prm-par">(${esc(x.replace(/^\(|\)$/g,''))})</p>`); return; }
+      if(mine){ if(!all&&lastOther) out.push(`<p class="prm-cue"><b>${esc(lastOther.who)}:</b> …${esc(lastOther.x.slice(-90))}</p>`); lastOther=null; out.push(`<p class="prm-me">${all?`<b class="prm-who">${esc(who)}</b>`:''}${esc(x)}</p>`); } else lastOther={who,x}; return; }
+    if(b.t==='action'&&all) out.push(`<p class="prm-act">${esc(x.replace(/^\[|\]$/g,''))}</p>`); });
+  return out.join('')||`<p class="prm-cue">${esc(PRM.who)} has no lines in this one.</p>`; }
+function prmOpen(o={}){ Object.assign(PRM,o); const S2=NJP.scripts().slice().sort((a,b)=>(b.updated||0)-(a.updated||0)); if(!PRM.sid||!S2.some(s=>String(s.id)===String(PRM.sid))) PRM.sid=S2[0]?.id||null;
+  document.getElementById('prm')?.remove(); document.body.insertAdjacentHTML('beforeend',`<div id="prm" class="prm" role="dialog" aria-label="Teleprompter"><div class="prm-bar">
+    <span class="prm-seg"><button data-prm="src:script" class="${PRM.src==='script'?'on':''}">📄 Script</button><button data-prm="src:text" class="${PRM.src==='text'?'on':''}">📋 Paste text</button></span>
+    <span id="prmPick"></span><span class="grow"></span>
+    <button data-prm="slow" title="Slower (↓)">🐢</button><b id="prmSp"></b><button data-prm="fast" title="Faster (↑)">🐇</button><button data-prm="small" title="Smaller (-)">A−</button><button data-prm="big" title="Bigger (+)">A+</button><button data-prm="top" title="Back to the top (Home)">⏮</button><button data-prm="play" class="prm-play" title="Play / pause (Space)">▶</button><button data-prm="x" title="Close (Esc)">✕</button></div>
+    <div class="prm-view" id="prmView"><div class="prm-line"></div><div class="prm-txt" id="prmTxt"></div></div><div class="prm-hint">Space play/pause · ↑↓ speed · +/− size · tap the text to pause · drag to scrub</div></div>`);
+  prmPick(); prmRender(); }
+function prmPick(){ const el=document.getElementById('prmPick'); if(!el) return; if(PRM.src==='text'){ el.innerHTML=`<button data-prm="edit">✏️ Edit text</button>`; if(!PRM.text) prmEditText(); return; }
+  const S2=NJP.scripts().slice().sort((a,b)=>(b.updated||0)-(a.updated||0)), s=S2.find(x=>String(x.id)===String(PRM.sid)), cues=s?prmCues(s):[]; if(PRM.who&&!cues.includes(PRM.who)) PRM.who='';
+  el.innerHTML=`<select id="prmS">${S2.map(x=>`<option value="${esc(x.id)}" ${String(x.id)===String(PRM.sid)?'selected':''}>${esc((x.code?x.code+' · ':'')+(x.title||'Untitled'))}</option>`).join('')}</select><select id="prmW"><option value="">Everyone (whole script)</option>${cues.map(c=>`<option ${c===PRM.who?'selected':''}>${esc(c)}</option>`).join('')}</select>`;
+  document.getElementById('prmS').onchange=e=>{ PRM.sid=e.target.value; PRM.pos=0; prmSave(); prmPick(); prmRender(); }; document.getElementById('prmW').onchange=e=>{ PRM.who=e.target.value; PRM.pos=0; prmSave(); prmRender(); }; }
+function prmEditText(){ const v=document.getElementById('prmView'); if(!v) return; prmStop(); v.innerHTML=`<div class="prm-paste"><textarea id="prmTa" placeholder="Paste your video script, a monologue, anything. Blank lines split it into chunks.">${esc(PRM.text||'')}</textarea><button class="prm-go" data-prm="usetext">Use this ▶</button></div>`; setTimeout(()=>document.getElementById('prmTa')?.focus(),50); }
+function prmRender(){ const v=document.getElementById('prmView'); if(!v) return; if(!document.getElementById('prmTxt')) v.innerHTML='<div class="prm-line"></div><div class="prm-txt" id="prmTxt"></div>'; const t=document.getElementById('prmTxt'); t.innerHTML=prmBuild(); t.style.fontSize=PRM.size+'px'; prmPaint(); document.getElementById('prmSp').textContent=PRM.speed; }
+function prmPaint(){ const t=document.getElementById('prmTxt'), v=document.getElementById('prmView'); if(!t||!v) return; const max=Math.max(0,t.scrollHeight-v.clientHeight*.3); PRM.pos=Math.max(0,Math.min(PRM.pos,max)); t.style.transform=`translateY(${(v.clientHeight*.32-PRM.pos).toFixed(1)}px)`; if(PRM.play&&PRM.pos>=max) prmStop(); }
+function prmTick(ts){ if(!PRM.play) return; const dt=Math.min(.1,(ts-(PRM.last||ts))/1000); PRM.last=ts; PRM.pos+=PRM.speed*dt*(PRM.size/52); prmPaint(); PRM.raf=requestAnimationFrame(prmTick); }
+function prmStart(){ if(!document.getElementById('prmTxt')) return; PRM.play=true; PRM.last=0; cancelAnimationFrame(PRM.raf); PRM.raf=requestAnimationFrame(prmTick); const b=document.querySelector('#prm .prm-play'); if(b) b.textContent='⏸'; try{ NJP.wake&&NJP.wake(true); }catch(e){} }
+function prmStop(){ PRM.play=false; cancelAnimationFrame(PRM.raf); const b=document.querySelector('#prm .prm-play'); if(b) b.textContent='▶'; }
+function prmClose(){ prmStop(); prmSave(); document.getElementById('prm')?.remove(); try{ NJP.wake&&NJP.wake(false); }catch(e){} }
+document.addEventListener('click',e=>{ if(!e.target.closest('#prm')) return; const b=e.target.closest('[data-prm]'); if(!b){ if(e.target.closest('#prmTxt')&&!PRM.drag) PRM.play?prmStop():prmStart(); return; } const k=b.dataset.prm;
+  if(k.startsWith('src:')){ PRM.src=k.slice(4); PRM.pos=0; prmSave(); document.querySelectorAll('#prm .prm-seg button').forEach(x=>x.classList.toggle('on',x===b)); prmPick(); if(PRM.src==='script'||PRM.text) prmRender(); return; }
+  if(k==='edit') return prmEditText(); if(k==='usetext'){ PRM.text=document.getElementById('prmTa').value; PRM.pos=0; prmSave(); return prmRender(); }
+  if(k==='slow'||k==='fast'){ PRM.speed=Math.max(5,Math.min(240,PRM.speed+(k==='fast'?5:-5))); document.getElementById('prmSp').textContent=PRM.speed; return prmSave(); }
+  if(k==='small'||k==='big'){ PRM.size=Math.max(22,Math.min(120,PRM.size+(k==='big'?6:-6))); const t=document.getElementById('prmTxt'); if(t) t.style.fontSize=PRM.size+'px'; prmPaint(); return prmSave(); }
+  if(k==='top'){ PRM.pos=0; return prmPaint(); } if(k==='play') return PRM.play?prmStop():prmStart(); if(k==='x') return prmClose(); });
+document.addEventListener('keydown',e=>{ if(!document.getElementById('prm')||e.target.closest?.('textarea,select,input')) return; const k=e.key; let hit=true;
+  if(k===' ') PRM.play?prmStop():prmStart(); else if(k==='ArrowUp') document.querySelector('[data-prm="fast"]')?.click(); else if(k==='ArrowDown') document.querySelector('[data-prm="slow"]')?.click();
+  else if(k==='+'||k==='=') document.querySelector('[data-prm="big"]')?.click(); else if(k==='-') document.querySelector('[data-prm="small"]')?.click(); else if(k==='Home'){ PRM.pos=0; prmPaint(); } else if(k==='Escape') prmClose(); else hit=false;
+  if(hit){ e.preventDefault(); e.stopPropagation(); } },true);
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest('#prmTxt')) return; const y0=e.clientY, p0=PRM.pos; PRM.drag=false; const mv=ev=>{ const d=y0-ev.clientY; if(Math.abs(d)>6) PRM.drag=true; if(PRM.drag){ PRM.pos=p0+d; prmPaint(); } }; const up=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); setTimeout(()=>{ PRM.drag=false; },30); }; addEventListener('pointermove',mv); addEventListener('pointerup',up); });
+document.addEventListener('wheel',e=>{ if(!e.target.closest('#prmView')) return; PRM.pos+=e.deltaY; prmPaint(); },{passive:true});
+
+/* ---------- 🃏 BIT BANK (data): one shared bank + a private drawer each ---------- */
+function njBits(){ const B=NJP.bits(); if(!B.shared||typeof B.shared!=='object') B.shared={}; if(!B.mine||typeof B.mine!=='object') B.mine={}; return B; }
+function njBitBox(which){ const B=njBits(); if(which==='shared') return B.shared; const me=njSlug(NJP.me()||'me'); if(!B.mine[me]||typeof B.mine[me]!=='object') B.mine[me]={}; return B.mine[me]; }
+function njBitList(which,q=''){ q=String(q||'').toLowerCase().trim(); return Object.values(njBitBox(which)).filter(b=>b&&b.x&&(!q||b.x.toLowerCase().includes(q)||(b.tags||[]).some(t=>t.toLowerCase().includes(q.replace(/^#/,''))))).sort((a,b)=>(b.at||0)-(a.at||0)); }
+function njBitTags(x){ const t=new Set(); (String(x).match(/#[\w'-]+/g)||[]).forEach(h=>t.add(h.slice(1).toLowerCase())); const up=String(x).toUpperCase(); (NJP.chars?NJP.chars():[]).forEach(c=>{ const n=String(c.name||'').split(' ')[0].toUpperCase(); if(n.length>2&&new RegExp('\\b'+n.replace(/[^A-Z0-9]/g,'')+'\\b').test(up)) t.add(n.toLowerCase()); }); return [...t].slice(0,8); }
+function njBitAdd(which,x){ x=String(x||'').trim(); if(!x) return null; const id=uid(), b={id,x:x.replace(/\s*#[\w'-]+/g,'').trim()||x,tags:njBitTags(x),by:NJP.me()||'',at:Date.now(),used:0}; njBitBox(which)[id]=b; NJP.save(); return b; }
+function njBitDel(which,id){ delete njBitBox(which)[id]; NJP.save(); }
+function njBitMove(which,id){ const from=njBitBox(which), b=from[id]; if(!b) return; const to=njBitBox(which==='shared'?'mine':'shared'); delete from[id]; to[id]=b; NJP.save(); }
+function njBitUsed(which,id){ const b=njBitBox(which)[id]; if(b){ b.used=(b.used||0)+1; NJP.save(); } }
+
+/* ---------- 🎙 VOICE IDEAS: hold to talk, keeps the audio + a rough transcript ---------- */
+const VREC={rec:null,chunks:[],sr:null,text:'',t0:0,stream:null,on:false,timer:0};
+function vrSupported(){ return !!(navigator.mediaDevices&&window.MediaRecorder); }
+async function vrStart(onTick){ if(VREC.on) return true; if(!vrSupported()){ toast('This browser can\'t record audio','bad'); return false; }
+  try{ VREC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); }catch(e){ toast('Mic blocked. Allow the microphone for this site and try again.','bad'); return false; }
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t))||''; VREC.chunks=[]; VREC.text=''; VREC.on=true; VREC.t0=Date.now();
+  VREC.rec=new MediaRecorder(VREC.stream,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000}); VREC.rec.ondataavailable=e=>{ if(e.data&&e.data.size) VREC.chunks.push(e.data); }; VREC.rec.start(250);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(SR){ try{ const r=new SR(); r.lang=navigator.language||'en-US'; r.continuous=true; r.interimResults=true; let fin='';
+      r.onresult=ev=>{ let interim=''; for(let i=ev.resultIndex;i<ev.results.length;i++){ const t=ev.results[i][0].transcript; if(ev.results[i].isFinal) fin+=t+' '; else interim+=t; } VREC.text=(fin+interim).trim(); onTick&&onTick(); };
+      r.onerror=()=>{}; r.onend=()=>{ if(VREC.on){ try{ r.start(); }catch(e){} } }; r.start(); VREC.sr=r; }catch(e){ VREC.sr=null; } }
+  clearInterval(VREC.timer); VREC.timer=setInterval(()=>{ onTick&&onTick(); if(Date.now()-VREC.t0>120e3) vrStop(); },250); return true; }
+function vrStop(){ return new Promise(res=>{ if(!VREC.on) return res(null); VREC.on=false; clearInterval(VREC.timer); const dur=(Date.now()-VREC.t0)/1000; try{ VREC.sr&&VREC.sr.stop(); }catch(e){}
+  const done=()=>{ try{ VREC.stream.getTracks().forEach(t=>t.stop()); }catch(e){} const type=VREC.rec?.mimeType||VREC.chunks[0]?.type||'audio/webm', blob=new Blob(VREC.chunks,{type}); if(dur<.6||!blob.size) return res(null);
+    const fr=new FileReader(); fr.onload=()=>res({aud:fr.result,mime:type,dur:Math.round(dur*10)/10,text:VREC.text.trim()}); fr.onerror=()=>res(null); fr.readAsDataURL(blob); };
+  setTimeout(()=>{ try{ if(VREC.rec.state!=='inactive'){ VREC.rec.onstop=()=>setTimeout(done,350); VREC.rec.stop(); } else done(); }catch(e){ done(); } },150); }); }
+const vrFmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+/* wire a hold-to-talk button; onDone(memo) gets {aud,mime,dur,text} */
+function vrWire(btn,onDone,onTick){ if(!btn||btn._vr) return; btn._vr=true; let down=false;
+  const start=async e=>{ e.preventDefault(); if(down) return; down=true; btn.classList.add('rec'); const ok=await vrStart(()=>{ btn.querySelector('.vr-t')&&(btn.querySelector('.vr-t').textContent=vrFmt((Date.now()-VREC.t0)/1000)); onTick&&onTick(VREC.text); }); if(!ok){ down=false; btn.classList.remove('rec'); return; } if(!down) stop(); };
+  const stop=async()=>{ if(!down) return; down=false; btn.classList.remove('rec'); const m=await vrStop(); if(btn.querySelector('.vr-t')) btn.querySelector('.vr-t').textContent=''; if(m) onDone(m); else toast('Hold the button while you talk'); };
+  btn.addEventListener('pointerdown',start); btn.addEventListener('pointerup',stop); btn.addEventListener('pointercancel',stop); btn.addEventListener('pointerleave',()=>{ if(down&&VREC.on) stop(); }); btn.addEventListener('contextmenu',e=>e.preventDefault()); }
+function vrPlayerHTML(i){ return i&&i.aud?`<div class="vr-play"><audio controls preload="none" src="${i.aud}"></audio><small>🎙 ${vrFmt(i.dur||0)}${i.tx===false?'':''}</small></div>`:''; }
+
+/* ---------- 🚩 @ FLAGS: a note aimed at one person (lands in their inbox + pings them) ---------- */
+function njFlagTargets(){ return njOthers().map(([k,p])=>({slug:k,name:p.name})); }
+function njFlagPings(notes,seen,link,mine){ const me=NJP.me(); if(!me) return; mine=mine||(n=>n.author===me); for(const n of notes||[]){ if(!n||!n.to||seen[n.id]!=null||!mine(n)||Date.now()-(n.at||0)>60e3) continue; seen[n.id]=(n.replies||[]).length;
+  const skip=Object.keys(njLive().people||{}).filter(k=>k!==n.to); njPing('notes',{title:`🚩 ${me} flagged a line for you`,msg:`${n.where?.label||n.where?.snip||''}: ${n.text}`,tags:['triangular_flag_on_post'],click:link?link(n):undefined,key:'f'+n.id,skip,prio:4},'all'); } }
+const njFlagFor=n=>n&&n.to&&n.to===njSlug(NJP.me()||'');
+function njFlagTag(n){ if(!n||!n.to) return ''; return njFlagFor(n)?'<span class="nj-flag me">🚩 for you</span>':`<span class="nj-flag">🚩 for ${esc(n.toName||n.to)}</span>`; }
+
+/* ===================================================================
+   [Writer 2.4] phone side of Nenjac 6.4:
+   🎙 Hold-to-talk ideas · 🚩 @ flags · 🃏 Bit bank · 📜 Teleprompter ·
+   🟢 Status · 📱 Devices · ✨ Update nag · ⌨️ Clack
+   =================================================================== */
+['bits'].forEach(k=>{ if(!MISC.includes(k)) MISC.push(k); });
+Object.assign(NJP,{app:'writer',ver:()=>APP_VER,verUrl:'../version.json',bits:()=>wm('bits',{}),scripts:()=>NW.scripts||[],chars:()=>NW.chars||[],clackOn:()=>PREF.clack!==false,
+  where:()=>{ if(ED.sid){ const s=curScript(); return s?'in '+((s.code?s.code+' · ':'')+(s.title||'Untitled'))+' (phone)':'writing (phone)'; } return 'in '+({scripts:'Scripts',practice:'Practice',wheel:'the Wheel',ideas:'Ideas',bible:'the Bible'}[NAV.tab]||NAV.tab)+' (phone)'; },
+  busy:()=>{ try{ if(VREC.on||$('#prm')) return true; const c=$('#cTa'); if(c&&document.activeElement===c&&c.value.trim()) return true; }catch(e){} return false; },
+  flush:async()=>{ try{ await persistNow(); }catch(e){} },
+  ui:(title,html)=>openSheet(title.replace(/<[^>]+>/g,''),html), close:()=>closeSheet(),
+  wake:async on=>{ try{ if(on&&navigator.wakeLock) NJP._wl=await navigator.wakeLock.request('screen'); else { NJP._wl&&NJP._wl.release(); NJP._wl=null; } }catch(e){} }});
+
+/* ---------- 🟢 status strip on the Scripts tab ---------- */
+function wxStPaint(){ const b=$('#wxSt'); if(!b) return; const O=njOthers(); if(!O.length){ b.style.display='none'; return; } b.style.display=''; const [k,p]=O[0], s=njStatusOf(k); b.innerHTML=`<span>${esc(s.ico)}</span><b>${esc(p.name)}</b><small>${esc(s.custom?s.text:s.live?'online':s.text)}</small>`; b.classList.toggle('live',!!s.live); }
+{ const _p=PAGES.scripts; PAGES.scripts=function(){ const P=_p.apply(this,arguments); try{ P.el.querySelector('.hero')?.insertAdjacentHTML('beforeend','<button class="wx-st" id="wxSt" data-wxst="1" style="display:none"></button>'); setTimeout(wxStPaint,50); }catch(e){} return P; }; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-wxst]')){ tap(); njStatusOpen(); } });
+setInterval(wxStPaint,20e3); LV.listeners.push(()=>{ clearTimeout(wxStPaint.t); wxStPaint.t=setTimeout(wxStPaint,400); }); SYNC.listeners.push(()=>wxStPaint());
+
+/* ---------- 🎙 hold-to-talk on the Ideas tab ---------- */
+const WXV={memo:null};
+{ const _p=PAGES.ideas; PAGES.ideas=function(){ const P=_p.apply(this,arguments), el=P.el, row=el.querySelector('.idea-in .row'), ta=el.querySelector('#iTxt');
+  if(row&&vrSupported()){ row.insertAdjacentHTML('afterbegin','<button class="chip vr-btn" id="iVr" aria-label="Hold to talk">🎙 Hold to talk<span class="vr-t"></span></button>');
+    vrWire(el.querySelector('#iVr'),m=>{ WXV.memo=m; if(m.text) ta.value=m.text; if(!ta.value.trim()) ta.value='🎙 Voice idea'; grow(ta); el.querySelector('#iVrOk')?.remove(); row.insertAdjacentHTML('beforebegin',`<div class="vr-att" id="iVrOk">🎙 ${vrFmt(m.dur)} attached${m.text?'':' · no transcript, type one if you want'} <button class="chip" id="iVrX" style="height:26px">✕</button></div>`); tap(); },txt=>{ if(txt){ ta.value=txt; grow(ta); } }); }
+  const L=el.querySelector('#iList'); if(L){ const dec=()=>L.querySelectorAll('.icard[data-iid]').forEach(c=>{ if(c.querySelector('.vr-play')) return; const i=NW.ideas.find(x=>String(x.id)===c.dataset.iid); if(i&&i.aud) c.querySelector('p')?.insertAdjacentHTML('afterend',vrPlayerHTML(i)); }); new MutationObserver(dec).observe(L,{childList:true}); dec(); }
+  return P; }; }
+document.addEventListener('click',e=>{ if(e.target.closest('#iVrX')){ WXV.memo=null; $('#iVrOk')?.remove(); return; } const s=e.target.closest('[data-a="save"]'); if(!s||!s.closest('.idea-in')||!WXV.memo) return; const i=NW.ideas[0]; if(i&&Date.now()-(i.at||0)<4000&&!i.aud){ Object.assign(i,{aud:WXV.memo.aud,mime:WXV.memo.mime,dur:WXV.memo.dur}); touch(); WXV.memo=null; $('#iVrOk')?.remove(); setTimeout(()=>{ const P=topPage(); P&&P.refresh&&P.refresh(); },50); } });
+
+/* ---------- 🚩 @ flags on notes ---------- */
+const WXF={to:''};
+{ const _s=noteSheet; noteSheet=function(i){ const r=_s.apply(this,arguments); const T=njFlagTargets(), add=$('#nAdd'); if(!add||!T.length) return r; WXF.to='';
+  add.insertAdjacentHTML('beforebegin',`<div class="wx-to"><small>For</small><button class="chip on" data-wxto="">Everyone</button>${T.map(t=>`<button class="chip" data-wxto="${esc(t.slug)}">🚩 @${esc(t.name)}</button>`).join('')}</div>`);
+  const orig=add.onclick; add.onclick=()=>{ const to=WXF.to, tn=T.find(t=>t.slug===to)?.name, arr=NW.notes; if(to) arr.push=function(n){ delete arr.push; if(n){ n.to=to; n.toName=tn; } return Array.prototype.push.apply(arr,arguments); }; try{ orig(); } finally{ delete arr.push; } if(to) toast('🚩 Flagged for '+tn); }; return r; }; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-wxto]'); if(!b) return; tap(); WXF.to=b.dataset.wxto; $$('#sheet [data-wxto]').forEach(x=>x.classList.toggle('on',x===b)); const a=$('#nAdd'); if(a) a.textContent=WXF.to?'🚩 Flag it':'Add note'; });
+{ const _r=rpwNotes; rpwNotes=function(){ try{ njFlagPings(NW.notes,RPW.notes,null,n=>n.author===myName()||(CFG&&n.author===CFG.name)); }catch(e){} return _r.apply(this,arguments); }; }
+{ const _n=notesInbox; notesInbox=function(){ const r=_n.apply(this,arguments); $$('#sheet .wx-note[data-nn]').forEach(card=>{ const n=NW.notes.find(x=>String(x.id)===card.dataset.nn); if(!n||!n.to) return; if(!card.querySelector('.nj-flag')) card.insertAdjacentHTML('afterbegin',njFlagTag(n)); if(njFlagFor(n)){ card.classList.add('wx-forme'); card.parentNode.prepend(card); } }); return r; }; }
+
+/* ---------- 🃏 bit bank ---------- */
+const WXB={tab:'shared',q:''};
+function wxBits(){ const L=njBitList(WXB.tab,WXB.q), inEd=!!$('#cTa');
+  const body=openSheet('🃏 Bit bank',`<div class="seg wx-seg"><button data-wbt="shared" class="${WXB.tab==='shared'?'on':''}">🤝 Shared</button><button data-wbt="mine" class="${WXB.tab==='mine'?'on':''}">🔒 Mine</button></div>
+    <textarea class="inp" id="wbNew" rows="2" placeholder="A one-liner, a punchline… add #tags"></textarea><div class="row" style="gap:8px;margin:8px 0"><input class="inp" id="wbQ" placeholder="🔎 Search or #tag" value="${esc(WXB.q)}" style="flex:1"><button class="btn pri" id="wbAdd" style="width:auto;padding:0 16px">＋ Add</button></div>
+    <div class="wb-list">${L.map(b=>`<div class="wb-bit" data-wb="${esc(b.id)}"><div>${esc(b.x)}</div><div class="wb-meta">${(b.tags||[]).map(t=>`<span>#${esc(t)}</span>`).join('')}<i>${esc(b.by||'')}${b.used?` · used ${b.used}×`:''}</i></div><div class="row" style="gap:6px;margin-top:6px">${inEd?'<button class="chip" data-wba="ins">↳ Use it</button>':''}<button class="chip" data-wba="copy">📋 Copy</button><button class="chip" data-wba="move">${WXB.tab==='shared'?'🔒 Keep private':'🤝 Share'}</button><button class="chip" data-wba="del">🗑</button></div></div>`).join('')||`<div class="empty" style="padding:20px 6px"><b>${WXB.q?'No bits match':'Empty'}</b>${WXB.q?'':'Loose jokes go here. On the computer: Alt+B.'}</div>`}</div>`);
+  $('#wbNew').oninput=e=>grow(e.target); const q=$('#wbQ'); q.oninput=()=>{ WXB.q=q.value; clearTimeout(WXB.t); WXB.t=setTimeout(()=>{ wxBits(); const i=$('#wbQ'); i.focus(); i.setSelectionRange(i.value.length,i.value.length); },300); };
+  body.onclick=e=>{ const t=e.target.closest('[data-wbt]'); if(t){ tap(); WXB.tab=t.dataset.wbt; return wxBits(); }
+    if(e.target.closest('#wbAdd')){ const v=$('#wbNew').value.trim(); if(!v) return; njBitAdd(WXB.tab,v); WXB.q=''; tap(); toast('🃏 In the bank'); return wxBits(); }
+    const a=e.target.closest('[data-wba]'); if(!a) return; tap(); const id=a.closest('[data-wb]').dataset.wb, b=njBitBox(WXB.tab)[id]; if(!b) return; const k=a.dataset.wba;
+    if(k==='ins'){ njBitUsed(WXB.tab,id); closeSheet(); setTimeout(()=>{ const c=$('#cTa'); if(!c) return; c.value=(c.value?c.value.replace(/\s*$/,' '):'')+b.x; c.dispatchEvent(new Event('input',{bubbles:true})); c.focus(); },250); return; }
+    if(k==='copy'){ navigator.clipboard?.writeText(b.x); return toast('📋 Copied'); } if(k==='move'){ njBitMove(WXB.tab,id); return wxBits(); } if(k==='del'){ if(!confirm('Delete this bit?')) return; njBitDel(WXB.tab,id); return wxBits(); } }; }
+
+/* ---------- editor menu + settings ---------- */
+{ const _m=edMore; edMore=function(){ _m.apply(this,arguments); if(!ACTS) return; const items=ACTS.slice(), s=curScript(); items.push({label:'🃏 Bit bank',run:()=>wxBits()},{label:'📜 Teleprompter',run:()=>prmOpen(s&&!ED.pp?{src:'script',sid:s.id}:{})}); actions(null,items); }; }
+{ const _o=openSettings; openSettings=function(){ _o.apply(this,arguments); const b=$('#sheet .body'); if(!b) return;
+  b.insertAdjacentHTML('beforeend',`<div class="sec">Crew</div><div class="list"><button class="w2-it" data-st64="status"><span>🟢</span><b class="grow">Status</b><small>${esc(njStMine()?.text||'')}</small></button><button class="w2-it" data-st64="dev"><span>📱</span><b class="grow">Devices</b><small>who's on what version</small></button><button class="w2-it" data-st64="bits"><span>🃏</span><b class="grow">Bit bank</b></button><button class="w2-it" data-st64="prm"><span>📜</span><b class="grow">Teleprompter</b></button>
+    <label class="tog"><span class="grow"><b>⌨️ Keyboard clack</b><small>Hear the other writer typing when you write live</small></span><span class="sw"><input type="checkbox" id="wxClack" ${PREF.clack!==false?'checked':''}><i></i></span></label><button class="w2-it" data-st64="new"><span>🆕</span><b class="grow">What's new in 2.4</b></button></div>`);
+  $('#wxClack').onchange=e=>{ PREF.clack=e.target.checked; savePrefs(); if(PREF.clack) njClack(3); };
+  b.addEventListener('click',e=>{ const k=e.target.closest('[data-st64]')?.dataset.st64; if(!k) return; tap(); if(k==='status') return njStatusOpen(); if(k==='dev') return njDevicesOpen(); if(k==='bits') return wxBits(); if(k==='prm'){ closeSheet(); return prmOpen(); } if(k==='new') return wn64Sheet(); }); }; }
+function wn64Sheet(){ openSheet('🆕 New in Writer 2.4',`<div class="w2-wn">${[['🎙','Hold to talk','On the Ideas tab: hold 🎙, ramble, let go. It keeps the audio and writes a rough transcript you can fix.'],['🚩','@ flags','When you leave a note on a line, tap 🚩 @Noah and it lands in his "For me" inbox and pings him.'],['🃏','Bit bank','Loose jokes, shared or private. In a script: ⋯ → Bit bank → Use it.'],['📜','Teleprompter','⋯ → Teleprompter: big scrolling lines for recording. Pick a character, or paste anything.'],['🟢','Status','Tap the strip on the Scripts tab to see what Noah is up to and set yours.'],['📱','Devices + auto-update','⚙ → Devices shows every phone and computer and its version. Old versions reload themselves when you are not typing.'],['⌨️','Keyboard clack','Hear the other writer typing when you write together live.']].map(([e,t,d])=>`<div class="w2-wni"><span>${e}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`); }
+setTimeout(()=>{ if(!PREF.seen24&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.4: hold-to-talk ideas, @ flags, bit bank, teleprompter. ⚙ → What\'s new',''); PREF.seen24=PREF.seen24||!CFG; savePrefs(); },3800);
 
 /* ---------- refresh after sync ---------- */
 function refreshAll(changed){ for(const p of NAV.stack){ if(p.kind==='script'){ if(changed.has('scripts')||changed.has('notes')||changed.has('chars')){ if(!byId('scripts',p.arg)){ if(topPage()===p){ toast('This script was deleted on another device','bad'); pop(); } continue; } p.refresh?.(); } continue; } p.refresh?.(); } renderSyncPill(); }
