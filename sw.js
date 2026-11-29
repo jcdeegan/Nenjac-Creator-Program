@@ -3,8 +3,8 @@
    and falls back to the saved copy when you're offline. Art, music, fonts, the kit
    PNGs and the spellcheck dictionary are saved the first time they load.
    [6.7] The app's code (app.js) is saved per version, so it opens fast. */
-const CACHE = 'nenjac-creator-v6-7';
-const APP = './app.js?v=6.7';
+const CACHE = 'nenjac-creator-v6-8';
+const APP = './app.js?v=6.8';
 const CORE = ['./', './index.html', APP, './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).catch(() => {}));

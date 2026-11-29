@@ -7481,7 +7481,7 @@ drawWheel=function(){ whRender(); }; spinWheel=function(){ whSpin(); };
    points, storage safety, one-tab guard, error catcher, offline app,
    help menu, what's new, accessibility.
    =================================================================== */
-const APP_NAME='Nenjac Creator', APP_VER='6.7', BACKUP_FORMAT=2;
+const APP_NAME='Nenjac Creator', APP_VER='6.8', BACKUP_FORMAT=2;
 const showName = () => (S.settings.showName||'').trim() || 'Nenjac';
 S.version = Math.max(S.version||1, 4);
 const ONLINE_APP = /^https?:$/.test(location.protocol);
@@ -7517,6 +7517,17 @@ const CHANGELOG=[
     ['🎚','Mic matcher + 📜 teleprompter','Takes from different mics get nudged toward one shared sound (originals never change). The teleprompter scrolls a character’s lines, or anything you paste, big.'],
     ['🖼','Thumbnail lab','YouTube thumbnails with kit characters (white outline, glow), kit backgrounds or a frame you upload, arrows, circles, emoji and real old-school WordArt: 3D, arch, wave, bulge, rainbow, chrome, fire. Make a B version and compare them at feed size.'],
     ['🟢','Status, devices, clack, offline','Set a status (with presets and an expiry). 📱 Devices shows every phone and computer and its version, and old versions reload themselves when nobody is typing. ⌨️ Hear Noah typing when you write live. 📦 Offline copy: one file with the app, your show and the kit.']]},
+  {v:'6.8',title:'🎵 Radio: songs, voices + holidays',items:[
+    ['🎵','Songs with credits','Add songs to the radio with the title, artist, featuring, album, year, who wrote it and who made the beat (MP3s fill most of it in by themselves, art too). Pick the station, how often it plays, and whether it\'s explicit. Stations play music between shows, and a station with no shows is all music. The radio card shows what\'s playing and what played earlier.'],
+    ['🎤','Pitch + voice changer','In the editor, 🎤 Voice changes a clip\'s pitch (with or without changing the speed) and has 10 voices: chipmunk, deep, giant, demon, old man, robot, walkie-talkie, underwater, alien. The quick recorder has them too, so callers can sound like anybody.'],
+    ['🦆','Auto-ducking','Mark a track "duck under voices" and it gets quieter whenever someone talks. Music beds from ➕ Add do it by themselves.'],
+    ['🎧','DJ bumpers','Record short DJ lines ("you\'re locked in to 98.7…") and the station drops them between shows and songs.'],
+    ['🎄','Holiday programming','Mark shows, songs, ads and IDs as Christmas, Halloween, Thanksgiving, 4/20 and more. On that day they take over, and the station jingles get bells or go spooky. Preview any holiday in ⚙️ Setup.'],
+    ['✍️','Ad maker','12 fill-in-the-blank fake ads (lawyer, prescription drug, monster trucks, dispensary…) with 🎲 for every blank. Record it with music under it.'],
+    ['🎨','Cover art maker','Make show covers and song art right in the app: backgrounds, big titles, stickers, draw with your finger, old-print grain.'],
+    ['🏃','Away message','While the radio\'s on, your AIM away message says what you\'re listening to (unless you set your own).'],
+    ['🔁','Retake any line','In the improv maker, 🔁 on any line re-records just that line, even after you hit Finish. The old take goes in the blooper reel.'],
+    ['🪞','Mirror faces in the kit','🪞 on a left-facing PNG makes the right-facing one (and the other way around), including its _open version. "Fill in missing sides" does every face at once.']]},
   {v:'6.7',title:'📻 Nenjac Radio',items:[
     ['📻','Nenjac Radio','A 1940s tube radio with real knobs. Tune between stations (static in between) and it plays forever: shows, ad breaks, station IDs and listener calls, shuffled like a real station. Live mode is the same for you and Noah at the same second; on demand lets you pick any episode. It keeps playing while you write.'],
     ['🎙','Show maker + 122 show ideas','Shows get a name, cover, Nenjac hosts, a station, how often they air and when. Upload audio or record episodes, record fake ads and station IDs, and hit 🎲 when you need an idea.'],
@@ -41405,7 +41416,7 @@ function impRecStop(){ return new Promise(res=>{ if(!IREC.on) return res(null); 
 async function impPeak(blob){ try{ const b=await impAC().decodeAudioData(await blob.arrayBuffer()); let pk=0; for(let c=0;c<b.numberOfChannels;c++){ const d=b.getChannelData(c); for(let i=0;i<d.length;i+=7){ const v=Math.abs(d[i]); if(v>pk) pk=v; } } return pk; }catch(e){ return -1; } }
 async function impStopSend(){ const m=await impRecStop(); impMicUI(); if(!m){ toast('Too short. Hold the button while you talk (or tap once, talk, tap again).'); return; }
   if(IMP.tx&&m.text){ const pk=await impPeak(m.blob); if(pk>=0&&pk<.003){ IMP.tx=false; njLsS('nenjac.impTx',false); toast('🎙 That line came out silent. This phone can\'t record and transcribe at the same time, so transcribing is off here now. Say it again.','bad'); impMicUI(); return; } }
-  const c={id:uid(),who:IMP.who||'?',name:hgMe(),dk:hgK(),aud:m.aud,mime:m.mime,dur:m.dur,text:m.text,re:IMP.redo?IMP.lastMine:null}; IMP.redo=false; IMP.lastMine=c.id; impPutAud(c.id,m.blob).catch(()=>{});
+  const c={id:uid(),who:IMP.who||'?',name:hgMe(),dk:hgK(),aud:m.aud,mime:m.mime,dur:m.dur,text:m.text,re:IMP.redo?IMP.lastMine:null}; IMP.redo=false; IMP.redoWho=''; IMP.lastMine=c.id; impPutAud(c.id,m.blob).catch(()=>{});
   if(HG.host) await impAddClip(c); else { IMP.pend[c.id]={c,at:Date.now()}; try{ lvSend({k:'hgc',c}); }catch(e){} impMicUI(); } }
 setInterval(()=>{ const now=Date.now(); Object.values(IMP.pend).forEach(p=>{ if(HG.s&&(HG.s.items||[]).concat(HG.s.blo||[]).some(i=>i.id===p.c.id)){ delete IMP.pend[p.c.id]; return; } if(now-p.at>6000){ p.at=now; try{ lvSend({k:'hgc',c:p.c}); }catch(e){} } }); },2000);
 function impAck(m){ if(m&&m.id){ delete IMP.pend[m.id]; impMicUI(); } }
@@ -41504,15 +41515,15 @@ function impTlHTML(s){ const host=HG.host; return (s.items||[]).map(it=>{
     if(it.k==='sfx'){ const x=impSfxName(it.n); return `<div class="im-fx" data-imid="${it.id}">${x[1]} ${esc(x[2])}${host?'<button data-h="play" aria-label="Play">▶</button><button data-h="del" aria-label="Cut">✕</button>':''}</div>`; }
     if(it.k==='tw') return `<div class="im-tw">🃏 ${esc(it.x)}</div>`;
     return `<div class="im-v ${it.star?'star':''}" data-imid="${it.id}">${hgAv(it.who,'im-av')}<div class="im-b"><div class="im-h"><b>${esc(String(it.who).toUpperCase())}</b><small>${esc(it.by||'')} · ${(it.dur||0).toFixed(1)}s</small></div><div class="im-tx" contenteditable="true" spellcheck="true" data-imtx="${it.id}" data-ph="(no transcript, tap to type what was said)">${esc(it.text||'')}</div></div>
-      <div class="im-act">${host?'<button data-h="play" aria-label="Play">▶</button>':''}<button data-h="star" aria-label="Star">${it.star?'⭐':'☆'}</button><button data-h="del" aria-label="Cut">✕</button></div></div>`; }).join(''); }
+      <div class="im-act">${host?'<button data-h="play" aria-label="Play">▶</button>':''}<button data-h="retake" aria-label="Retake this line" title="Retake this line">🔁</button><button data-h="star" aria-label="Star">${it.star?'⭐':'☆'}</button><button data-h="del" aria-label="Cut">✕</button></div></div>`; }).join(''); }
 document.addEventListener('focusout',e=>{ const id=e.target?.dataset?.imtx; if(!id||!HG.s) return; const it=(HG.s.items||[]).find(i=>i.id===id); const t=e.target.textContent.trim(); if(it&&t!==(it.text||'')) hgAct('txt',{id,t}); });
 document.addEventListener('keydown',e=>{ if(e.target?.dataset?.imtx!=null&&e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); e.target.blur(); } });
 function impNextScene(btn){ const s=HG.s; if(document.getElementById('imNext')) return document.getElementById('imNext').remove(); const used=s.items.filter(i=>i.k==='sc').map(i=>i.name); const nm=IMP_ACTS.find(n=>!used.includes(n))||`Scene ${used.length+1}`, prev=s.items.filter(i=>i.k==='sc'), W=HG_WHERE.filter(x=>!prev.some(p=>p.where===x)), H=HG_WHAT.filter(x=>!prev.some(p=>p.what===x));
   btn.closest('.njh-imctl').insertAdjacentHTML('afterbegin',`<div class="njh-next" id="imNext"><b>🎬 Next scene</b><input class="njh-in" data-f="name" value="${esc(nm)}"><div class="njh-row tight"><input class="njh-in grow" data-f="where" value="${esc(hgPick(W.length?W:HG_WHERE))}"><button class="njh-chip" data-h="scroll" data-f="where">🎲</button></div><div class="njh-row tight"><input class="njh-in grow" data-f="what" value="${esc(hgPick(H.length?H:HG_WHAT))}"><button class="njh-chip" data-h="scroll" data-f="what">🎲</button></div><button class="njh-go sm" data-h="scgo">Start the scene</button></div>`); }
 function impMicUI(){ const mic=document.getElementById('imMic'); const tx=document.getElementById('imTx'); if(tx) tx.textContent=IMP.tx?'📝 Transcribe: on':'📝 Transcribe: off';
-  const live=document.getElementById('imLive'); const np=Object.keys(IMP.pend).length; if(live) live.innerHTML=IREC.on?`<b class="rec">● ${hgFmt(Date.now()-IREC.t0)}</b> ${esc(IMP.who)}: <i>${esc(IREC.text||'…')}</i>`:np?`📤 Sending ${np} line${np===1?'':'s'} to ${esc(HG.remote?.hn||'the host')}…`:IMP.redo?'↩️ Next line replaces your last one':'';
+  const live=document.getElementById('imLive'); const np=Object.keys(IMP.pend).length; if(live) live.innerHTML=IREC.on?`<b class="rec">● ${hgFmt(Date.now()-IREC.t0)}</b> ${esc(IMP.who)}: <i>${esc(IREC.text||'…')}</i>`:np?`📤 Sending ${np} line${np===1?'':'s'} to ${esc(HG.remote?.hn||'the host')}…`:IMP.redo?`🔁 Next line replaces ${esc(IMP.redoWho||'your last')} line`:'';
   if(!mic) return; mic.classList.toggle('rec',IREC.on); mic.classList.toggle('latch',IREC.on&&!!IMP.latch); const L=document.getElementById('imMicL'), S2=document.getElementById('imMicS');
-  if(L) L.textContent=IREC.on?(IMP.latch?'Recording… tap to stop':'Recording… let go to send'):IMP.who?`Hold to talk as ${IMP.who}`:'Pick who you\'re playing'; if(S2) S2.textContent=IREC.on?'':(IMP.redo?'↩️ redoing your last line':'or tap once, talk, tap again'); }
+  if(L) L.textContent=IREC.on?(IMP.latch?'Recording… tap to stop':'Recording… let go to send'):IMP.who?`Hold to talk as ${IMP.who}`:'Pick who you\'re playing'; if(S2) S2.textContent=IREC.on?'':(IMP.redo?`🔁 retaking ${esc(IMP.redoWho||'your last')} line`:'or tap once, talk, tap again'); }
 setInterval(()=>{ if(IREC.on) impMicUI(); },500);
 function impWireMic(btn){ let down=false,t0=0; IMP.latch=false;
   btn.addEventListener('pointerdown',async e=>{ e.preventDefault(); impAC(); if(IREC.on){ if(IMP.latch){ IMP.latch=false; impStopSend(); } return; } if(!IMP.who){ toast('Tap who you\'re playing first (top of the screen)'); return; } down=true; t0=Date.now(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
@@ -41953,8 +41964,8 @@ async function rdMakeMp3(blob,{mono=false,fx=null,onP}={}){ if(!fx&&/mpeg|mp3/i.
   const buf=await rdDecode(blob); onP&&onP(.1); const m=mono||buf.numberOfChannels<2||!!fx, sr=44100; const ch=await rdResample(buf,sr,m,fx); onP&&onP(.2);
   const out=await rdEncode(ch,sr,m?96:128,p=>onP&&onP(.2+p*.8)); return {blob:out,dur:Math.round(buf.duration*100)/100,mime:'audio/mpeg'}; }
 /* add a finished recording/upload to the library */
-async function rdAdd(kind,blob,meta,onP){ await rdLoad(); const m=await rdMakeMp3(blob,{mono:!!meta.mono,fx:meta.fx||null,onP}); const id=uid();
-  await rdBlobPut(id,m.blob); const it=rdTouch({id,kind,title:String(meta.title||'Untitled').slice(0,120),show:meta.show||null,station:meta.station||null,dur:m.dur,size:m.blob.size,mime:m.mime,parts:[],at:rdNow(),src:meta.src||'rec',sess:meta.sess||null,who:meta.who||'',by:hgMe()});
+async function rdAdd(kind,blob,meta,onP){ await rdLoad(); const m=await rdMakeMp3(blob,{mono:!!meta.mono,fx:meta.fx||null,onP}); const id=meta.id||uid();
+  await rdBlobPut(id,m.blob); const it=rdTouch({id,kind,title:String(meta.title||'Untitled').slice(0,120),show:meta.show||null,station:meta.station||null,dur:m.dur,size:m.blob.size,mime:m.mime,parts:[],at:rdNow(),src:meta.src||'rec',sess:meta.sess||null,who:meta.who||'',by:hgMe()}); if(meta.extra) Object.assign(it,meta.extra);
   RD.lib.items[id]=it; await rdCommit(); return it; }
 async function rdDel(kind,id){ const o=RD.lib[kind][id]; if(!o) return; o.del=1; rdTouch(o); o.by=o.by||hgMe(); if(kind==='items') rdBlobDel(id);
   if(kind==='shows') rdEps(id).forEach(e=>{ e.del=1; rdTouch(e); rdBlobDel(e.id); }); await rdCommit(); }
@@ -41964,25 +41975,33 @@ function rdHash(s){ let h=2166136261; s=String(s); for(let i=0;i<s.length;i++){ 
 function rdRng(seed){ let a=seed>>>0; return ()=>{ a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function rdShuf(A,r){ const a=A.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function rdPlayable(it){ if(!rdLive(it)||!(it.dur>0.4)) return false; return rdCfg().url?(it.parts||[]).length>0:RD.local.has(it.id); }
-function rdSigCalc(){ if(!RD.lib) return; const L=RD.lib; RD.sig=String(rdHash(rdJSON({s:Object.values(L.shows).filter(rdLive).map(s=>[s.id,s.station,s.weight,s.slot,s.genre]).sort(),i:Object.values(L.items).filter(rdPlayable).map(i=>[i.id,i.kind,i.show,i.station,Math.round(i.dur*100)]).sort(),c:!!rdCfg().url}))); RD.cache={}; }
+function rdSigCalc(){ if(!RD.lib) return; const L=RD.lib; RD.sig=String(rdHash(rdJSON({st:Object.values(L.stations).filter(rdLive).map(s=>[s.id,s.music==null?-1:+s.music]).sort(),s:Object.values(L.shows).filter(rdLive).map(s=>[s.id,s.station,s.weight,s.slot,s.genre,s.hol||'']).sort(),i:Object.values(L.items).filter(rdPlayable).map(i=>[i.id,i.kind,i.show,i.station,Math.round(i.dur*100),i.hol||'',+i.rot||0]).sort(),c:!!rdCfg().url,v:68}))); RD.cache={}; }
 function rdDay(t){ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
 function rdSlot(t){ const h=new Date(t).getHours(); return h<6?'late':h<12?'morning':h<18?'day':'night'; }
-function rdSchedule(st,day){ const ck=st+'|'+day+'|'+RD.sig; if(RD.cache[ck]) return RD.cache[ck];
-  const L=RD.lib, shows=rdShows(st), eps={}; rdItems(i=>i.kind==='ep'&&rdPlayable(i)).forEach(i=>{ if(shows.some(s=>s.id===i.show)) (eps[i.show]=eps[i.show]||[]).push(i); });
+function rdSchedule(st,day){ const H=rdHol(day), ck=st+'|'+day+'|'+RD.sig+'|'+H; if(RD.cache[ck]) return RD.cache[ck];
+  const hok=o=>!o.hol||o.hol===H, S=RD.lib.stations[st]||{};
+  const shows=rdShows(st).filter(hok), eps={}; rdItems(i=>i.kind==='ep'&&rdPlayable(i)).forEach(i=>{ if(shows.some(s=>s.id===i.show)) (eps[i.show]=eps[i.show]||[]).push(i); });
   Object.values(eps).forEach(a=>a.sort((x,y)=>x.id<y.id?-1:1)); const live=shows.filter(s=>eps[s.id]?.length);
-  const pool=k=>rdItems(i=>i.kind===k&&rdPlayable(i)&&(!i.station||i.station===st)).sort((x,y)=>x.id<y.id?-1:1);
-  const r=rdRng(rdHash(ck)), ads=rdShuf(pool('ad'),r), drops=rdShuf(pool('drop'),r), calls=rdShuf(pool('call'),r), order={}, ptr={}; live.forEach(s=>{ order[s.id]=rdShuf(eps[s.id],r); ptr[s.id]=0; });
-  const segs=[], end=rdDay(day+26*36e5); let t=day, prev=null, since=0, ai=0, di=0, ci=0, guard=0;
+  const pool=k=>rdItems(i=>i.kind===k&&rdPlayable(i)&&hok(i)&&(!i.station||i.station===st)).sort((x,y)=>x.id<y.id?-1:1), boost=L=>L.concat(L.filter(i=>H&&i.hol===H));
+  const r=rdRng(rdHash(ck)), ads=rdShuf(boost(pool('ad')),r), drops=rdShuf(boost(pool('drop')),r), calls=rdShuf(pool('call'),r), djs=rdShuf(boost(pool('dj')),r), SG=pool('song'), order={}, ptr={}; live.forEach(s=>{ order[s.id]=rdShuf(eps[s.id],r); ptr[s.id]=0; });
+  const segs=[], end=rdDay(day+26*36e5); let t=day, prev=null, since=0, ai=0, di=0, ci=0, ji=0, guard=0, blocks=0, deck=[], dk=0; const recent=[];
   const push=(k,o,dur)=>{ dur=Math.max(1000,Math.round(dur)); segs.push({k,...o,t0:t,dur}); t+=dur; };
-  const ident=()=>{ if(drops.length&&r()<.55){ const d=drops[di++%drops.length]; push('drop',{id:d.id},d.dur*1000); } else push('jingle',{v:Math.floor(r()*3),st},RD_JD); };
-  if(!live.length&&!ads.length&&!drops.length&&!calls.length){ RD.cache[ck]=segs; return segs; }
-  while(t<end&&guard++<6000){
-    if(!live.length){ const k=r(); if(ads.length&&k<.45){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } else if(calls.length&&k<.7){ const c=calls[ci++%calls.length]; push('ring',{},RD_RING); push('call',{id:c.id},c.dur*1000); } else ident(); continue; }
+  const ident=()=>{ if(djs.length&&r()<.45){ const d=djs[ji++%djs.length]; push('dj',{id:d.id},d.dur*1000); } else if(drops.length&&r()<.55){ const d=drops[di++%drops.length]; push('drop',{id:d.id},d.dur*1000); } else push('jingle',{v:Math.floor(r()*3),st,h:H},RD_JD); };
+  const adBreak=()=>{ const n=1+Math.floor(r()*Math.min(3,ads.length)); for(let k=0;k<n;k++){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } };
+  /* songs: weighted by rotation (light 1, normal 2, heavy 4; holiday songs x3 on their day), and never the same song again too soon */
+  const nextSong=()=>{ for(let tries=0;tries<14;tries++){ if(dk>=deck.length){ deck=rdShuf(SG.flatMap(s=>Array((+s.rot||2)*(H&&s.hol===H?3:1)).fill(s)),r); dk=0; } const s=deck[dk++]; if(!recent.includes(s.id)||tries>12){ recent.push(s.id); while(recent.length>Math.min(8,Math.floor(SG.length/2))) recent.shift(); return s; } } return SG[0]; };
+  const songs=n=>{ for(let k=0;k<n;k++){ const s=nextSong(); push('song',{id:s.id},s.dur*1000); } };
+  if(!live.length&&!ads.length&&!drops.length&&!calls.length&&!SG.length&&!djs.length){ RD.cache[ck]=segs; return segs; }
+  const music=SG.length?(live.length?Math.max(0,Math.min(10,S.music!=null?+S.music:4)):10):0;
+  while(t<end&&guard++<9000){
+    if(!live.length){ if(SG.length){ songs(2+Math.floor(r()*3)); blocks++; if(ads.length&&blocks%2===0) adBreak(); else if(calls.length&&r()<.15){ const c=calls[ci++%calls.length]; push('ring',{},RD_RING); push('call',{id:c.id},c.dur*1000); } ident(); continue; }
+      const k=r(); if(ads.length&&k<.45){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } else if(calls.length&&k<.7){ const c=calls[ci++%calls.length]; push('ring',{},RD_RING); push('call',{id:c.id},c.dur*1000); } else ident(); continue; }
     const slot=rdSlot(t); let cand=live.filter(s=>!s.slot||s.slot==='any'||s.slot===slot); if(!cand.length) cand=live.filter(s=>!s.slot||s.slot==='any'); if(!cand.length) cand=live; if(cand.length>1&&prev) cand=cand.filter(s=>s.id!==prev);
-    let tot=cand.reduce((n,s)=>n+Math.max(1,+s.weight||5),0), x=r()*tot, show=cand[0]; for(const s of cand){ x-=Math.max(1,+s.weight||5); if(x<=0){ show=s; break; } }
+    const wt=s=>Math.max(1,+s.weight||5)*(H&&s.hol===H?4:1); let tot=cand.reduce((n,s)=>n+wt(s),0), x=r()*tot, show=cand[0]; for(const s of cand){ x-=wt(s); if(x<=0){ show=s; break; } }
     if(calls.length&&/talk|call-in|late night|comedy|sports/.test(show.genre||'talk')&&r()<.4){ const c=calls[ci++%calls.length]; push('ring',{show:show.id},RD_RING); push('call',{id:c.id,show:show.id},c.dur*1000); }
     const ep=order[show.id][ptr[show.id]++%order[show.id].length]; push('ep',{id:ep.id,show:show.id},ep.dur*1000); prev=show.id; since++;
-    if(ads.length&&(since>=2||ep.dur>900)){ since=0; const n=1+Math.floor(r()*Math.min(3,ads.length)); for(let k=0;k<n;k++){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } }
+    if(music>0){ const n=Math.round(music/2.5*(.6+r()*.8)); if(n>0){ if(djs.length&&r()<.5){ const d=djs[ji++%djs.length]; push('dj',{id:d.id},d.dur*1000); } songs(n); } }
+    if(ads.length&&(since>=2||ep.dur>900)){ since=0; adBreak(); }
     ident(); }
   RD.cache[ck]=segs; return segs; }
 /* what's on a station right now (or at any time) */
@@ -41992,21 +42011,26 @@ function rdSegKey(s){ return s?s.k+'|'+(s.id||s.v||'')+'|'+s.t0:''; }
 function rdSegTitle(s){ if(!s) return ''; const it=s.id&&RD.lib.items[s.id], sh=s.show&&RD.lib.shows[s.show];
   if(s.k==='ep') return {show:sh?.name||'Show',title:it?.title||'',hosts:sh?.hosts||[]}; if(s.k==='ad') return {show:'📣 A word from our sponsors',title:it?.title||'Ad',hosts:[]};
   if(s.k==='call') return {show:sh?`☎️ Caller on ${sh.name}`:'☎️ Caller on the line',title:it?.title||'',hosts:it?.who?[it.who]:[]}; if(s.k==='ring') return {show:'☎️ We\'ve got a caller…',title:'',hosts:[]};
-  if(s.k==='drop') return {show:'📻 Station ID',title:it?.title||'',hosts:[]}; return {show:'📻 Station ID',title:'',hosts:[]}; }
+  if(s.k==='drop') return {show:'📻 Station ID',title:it?.title||'',hosts:[]};
+  if(s.k==='song') return {show:'🎵 '+(it?rdArtist(it):'Song'),title:it?.title||'',hosts:[],song:it};
+  if(s.k==='dj') return {show:'🎧 The DJ',title:it?.title||'',hosts:it?.who?[it.who]:[]};
+  const hi=s.h&&rdHolInfo(s.h); return {show:'📻 Station ID',title:hi?hi[1]+' '+hi[2]+' on the air':'',hosts:[]}; }
 
 /* ---------- synth station IDs + the phone ring ---------- */
-async function rdJingle(st,v){ const k='j:'+st+':'+v; if(RD.cache2?.[k]) return RD.cache2[k]; RD.cache2=RD.cache2||{};
-  const h=rdHash(st+':'+v), scales=[[0,4,7,12,16],[0,3,7,10,12],[0,5,7,12,14],[0,4,7,11,14]], sc=scales[h%4], root=[196,220,246.94,261.63,293.66][(h>>3)%5], wave=['triangle','sine','square'][(h>>6)%3];
+async function rdJingle(st,v,hol){ const k='j:'+st+':'+v+':'+(hol||''); if(RD.cache2?.[k]) return RD.cache2[k]; RD.cache2=RD.cache2||{};
+  const h=rdHash(st+':'+v), scales=[[0,4,7,12,16],[0,3,7,10,12],[0,5,7,12,14],[0,4,7,11,14]], sc=hol==='hal'?[0,3,6,10,12]:hol==='xmas'?[0,4,7,12,16]:scales[h%4], root=[196,220,246.94,261.63,293.66][(h>>3)%5], wave=['triangle','sine','square'][(h>>6)%3];
   const a=await impRender(RD_JD/1000,function rdJ(oc,D){ const seq=[0,1,2,3,4].map(i=>sc[(i+(h>>9))%sc.length]); seq.sort((x,y)=>(h>>12)&1?y-x:x-y);
     seq.forEach((n,i)=>{ const f=root*Math.pow(2,n/12), t=.25+i*.2; oNote(oc,D,{t,f,d:i===4?1.6:.32,type:wave,g:.16,lp:3200,r:.4}); oNote(oc,D,{t,f:f*2,d:i===4?1.4:.25,type:'sine',g:.07,lp:6000,r:.5}); });
     oKick(oc,D,.25,.7); oKick(oc,D,1.05,.6); const n=impNoise(oc,1.2); n.connect(oF(oc,'bandpass',2400,.6)).connect(oHit(oc,D,.05,.3,.18,.7)); n.start(.05);
-    [0,7,12].forEach(n2=>oNote(oc,D,{t:1.05,f:root/2*Math.pow(2,n2/12),d:2.4,type:'sawtooth',g:.06,lp:900,r:1.2})); });
+    [0,7,12].forEach(n2=>oNote(oc,D,{t:1.05,f:root/2*Math.pow(2,n2/12),d:2.4,type:'sawtooth',g:.06,lp:900,r:1.2}));
+    if(hol==='xmas'){ for(let i=0;i<16;i++){ const n3=impNoise(oc,.08); n3.connect(oF(oc,'highpass',7000,.8)).connect(oHit(oc,D,.25+i*.15,.002,i%2?.07:.11,.07)); n3.start(.25+i*.15); } [0,1,2,3,4].forEach(i=>oNote(oc,D,{t:.25+i*.2,f:root*4*Math.pow(2,sc[i]/12),d:.9,type:'sine',g:.05,lp:9000,r:.9})); }
+    if(hol==='hal'){ const o=oOsc(oc,'sine',root*2,.3,3.6), lfo=oOsc(oc,'sine',6,.3,3.6), lg=oc.createGain(); lg.gain.value=root*.04; lfo.connect(lg); lg.connect(o.frequency); o.frequency.setValueAtTime(root*2,.3); o.frequency.linearRampToValueAtTime(root*3,1.6); o.frequency.linearRampToValueAtTime(root*1.5,3.6); o.connect(oHit(oc,D,.3,.4,.09,3.2)); } });
   const b=new Blob([impWav(a,44100)],{type:'audio/wav'}); RD.cache2[k]=b; return b; }
 async function rdRingBlob(){ RD.cache2=RD.cache2||{}; if(RD.cache2.ring) return RD.cache2.ring;
   const a=await impRender(RD_RING/1000,function rdR(oc,D){ [0,1.5].forEach(t0=>{ [440,480].forEach(f=>{ const o=oOsc(oc,'sine',f,t0,1); const g=oc.createGain(); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.12,t0+.02); g.gain.setValueAtTime(.12,t0+.95); g.gain.linearRampToValueAtTime(0,t0+1); o.connect(g); g.connect(D); }); });
     const n=impNoise(oc,.08); n.connect(oF(oc,'bandpass',900,1)).connect(oHit(oc,D,2.9,.002,.5,.07)); n.start(2.9); });
   const b=new Blob([impWav(a,44100)],{type:'audio/wav'}); RD.cache2.ring=b; return b; }
-async function rdSegBlob(s){ if(!s) return null; if(s.k==='jingle') return rdJingle(s.st||'x',s.v||0); if(s.k==='ring') return rdRingBlob(); return rdBlob(s.id); }
+async function rdSegBlob(s){ if(!s) return null; if(s.k==='jingle') return rdJingle(s.st||'x',s.v||0,s.h||''); if(s.k==='ring') return rdRingBlob(); return rdBlob(s.id); }
 
 /* ---------- other device changed the library / is listening ---------- */
 LV.msg.push((peer,m)=>{ if(!m) return; if(m.k==='rdu'){ clearTimeout(RD.syncT); RD.syncT=setTimeout(()=>rdSync('peer'),600); }
@@ -42049,11 +42073,11 @@ async function rpStart(seg,stId,at){ const a=rpEl(), tok=++RDP.tok; RDP.cur=seg;
   (at?at.segs.slice(at.i+1,at.i+4):[]).forEach(s=>{ if(s.id&&!RD.local.has(s.id)) rdBlob(s.id); }); }
 /* on demand: pick an episode and it plays the rest of the show after it */
 async function rpOd(ids,i){ await rdLoad(); if(!RDP.on){ RDP.mode='od'; await rpPower(true); } RDP.mode='od'; njLsS('nenjac.rdMode','od'); RDP.q=ids; RDP.qi=i; rpOdPlay(); rpPaintMode(); }
-async function rpOdPlay(){ const a=rpEl(), id=RDP.q[RDP.qi], tok=++RDP.tok; if(!id){ a.pause(); RDP.cur=null; rpCard(); return; } RDP.cur={k:'od',id,t0:rdNow(),dur:(RD.lib.items[id]?.dur||0)*1000}; RDP.curKey='od|'+id; rpCard();
+async function rpOdPlay(){ const a=rpEl(), id=RDP.q[RDP.qi], tok=++RDP.tok; if(!id){ a.pause(); RDP.cur=null; rpCard(); return; } RDP.cur={k:'od',id,t0:rdNow(),dur:(RD.lib.items[id]?.dur||0)*1000,song:RD.lib.items[id]?.kind==='song'}; RDP.curKey='od|'+id; rpCard();
   const b=await rdBlob(id); if(tok!==RDP.tok) return; if(!b){ toast('Couldn\'t load that one (offline?)','bad'); return; } a.src=rdUrl('od:'+id,b); a.currentTime=0; a.play().catch(()=>{}); rpMeta(); rpCard(); }
 function rpOdStep(d){ if(!RDP.q.length) return; RDP.qi+=d; if(RDP.qi<0) RDP.qi=0; if(RDP.qi>=RDP.q.length){ RDP.qi=RDP.q.length; try{ RDP.a.pause(); }catch(e){} RDP.cur=null; rpCard(); return; } rpOdPlay(); }
 function rpOdBar(){ const b=document.getElementById('rdSeek'), a=RDP.a; if(b&&a&&isFinite(a.duration)&&!b.matches(':active')){ b.max=a.duration; b.value=a.currentTime; const t=document.getElementById('rdSeekT'); if(t) t.textContent=rdMin(a.currentTime)+' / '+rdMin(a.duration); } }
-function rpMeta(){ try{ if(!('mediaSession' in navigator)) return; const s=RDP.cur; if(!s) return; const it=s.id&&RD.lib.items[s.id], sh=RDP.mode==='od'?(it&&RD.lib.shows[it.show]):(s.show&&RD.lib.shows[s.show]), T=RDP.mode==='od'?{show:sh?.name||'',title:it?.title||''}:rdSegTitle(s);
+function rpMeta(){ try{ if(!('mediaSession' in navigator)) return; const s=RDP.cur; if(!s) return; if(rdSongMeta(s)) return; const it=s.id&&RD.lib.items[s.id], sh=RDP.mode==='od'?(it&&RD.lib.shows[it.show]):(s.show&&RD.lib.shows[s.show]), T=RDP.mode==='od'?{show:sh?.name||'',title:it?.title||''}:rdSegTitle(s);
     navigator.mediaSession.metadata=new MediaMetadata({title:T.title||T.show,artist:RDP.mode==='od'?(sh?.name||'Nenjac Radio'):(T.show+' · '+(RDP.st?rdFreq(RDP.st.freq)+' '+RDP.st.name:'')),album:'Nenjac Radio',artwork:sh&&sh.cover?[{src:sh.cover,sizes:'300x300',type:'image/jpeg'}]:[]});
     navigator.mediaSession.setActionHandler('play',()=>RDP.a.play()); navigator.mediaSession.setActionHandler('pause',()=>RDP.a.pause());
     navigator.mediaSession.setActionHandler('nexttrack',RDP.mode==='od'?()=>rpOdStep(1):null); navigator.mediaSession.setActionHandler('previoustrack',RDP.mode==='od'?()=>rpOdStep(-1):null); }catch(e){} }
@@ -42085,19 +42109,19 @@ function rpKnobs(){ const v=document.querySelector('#rdVol i'), t=document.query
 function rpEye(s){ const e=document.querySelector('#rdEye i'); if(e) e.style.setProperty('--s',(RDP.on?s:0).toFixed(2)); }
 function rpSetFreq(f,snap){ f=Math.max(RD_FMIN,Math.min(RD_FMAX,f)); if(snap){ const S=rdStations(); const n=S.reduce((b,s)=>Math.abs(s.freq-f)<Math.abs((b?.freq??1e9)-f)?s:b,null); if(n&&Math.abs(n.freq-f)<.3) f=n.freq; } RDP.freq=Math.round(f*100)/100; njLsS('nenjac.rdFreq',RDP.freq); rpNeedle(); rpKnobs(); if(RDP.on&&RDP.mode==='live') rdpTick(); }
 function rpPaintMode(){ const m=document.getElementById('rdMode'); if(m) m.classList.toggle('od',RDP.mode==='od'); document.getElementById('rdRadio')?.classList.toggle('odm',RDP.mode==='od'); const O=document.getElementById('rdOD'); if(O) O.innerHTML=RDP.mode==='od'?rdOdHTML():''; }
-function rdOdHTML(){ const S=rdStations(); return `<h3 class="rdo-h">🎧 On demand: pick an episode</h3>${S.map(st=>{ const sh=rdShows(st.id).filter(s=>rdEps(s.id).length); if(!sh.length) return ''; return `<div class="rdo-ods"><b style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b>${sh.map(s=>`<details class="rdo-odsh"><summary>${rdCover(s,'sm')}<span class="grow"><b>${esc(s.name)}</b><small>${rdEps(s.id).length} episode${rdEps(s.id).length===1?'':'s'}</small></span></summary>${rdEps(s.id).map((e,i)=>`<button class="rdo-odep ${RDP.mode==='od'&&RDP.q[RDP.qi]===e.id?'on':''}" data-rdod="${esc(s.id)}" data-i="${i}"><span>▶</span><b class="grow">${esc(e.title)}</b><small>${rdMin(e.dur)}</small></button>`).join('')}</details>`).join('')}</div>`; }).join('')||'<p class="rdo-sub">No episodes yet. Make a show in 🎙 Shows and add something to it.</p>'}`; }
-function rpCard(){ const C=document.getElementById('rdCard'); const T=RDP.cur&&(RDP.mode==='od'?(()=>{ const it=RD.lib.items[RDP.cur.id], sh=it&&RD.lib.shows[it.show]; return {show:sh?.name||'',title:it?.title||'',hosts:sh?.hosts||[],sh}; })():rdSegTitle(RDP.cur));
+function rdOdHTML(){ const S=rdStations(); return `<h3 class="rdo-h">🎧 On demand: pick an episode</h3>${S.map(st=>{ const sh=rdShows(st.id).filter(s=>rdEps(s.id).length); if(!sh.length) return ''; return `<div class="rdo-ods"><b style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b>${sh.map(s=>`<details class="rdo-odsh"><summary>${rdCover(s,'sm')}<span class="grow"><b>${esc(s.name)}</b><small>${rdEps(s.id).length} episode${rdEps(s.id).length===1?'':'s'}</small></span></summary>${rdEps(s.id).map((e,i)=>`<button class="rdo-odep ${RDP.mode==='od'&&RDP.q[RDP.qi]===e.id?'on':''}" data-rdod="${esc(s.id)}" data-i="${i}"><span>▶</span><b class="grow">${esc(e.title)}</b><small>${rdMin(e.dur)}</small></button>`).join('')}</details>`).join('')}</div>`; }).join('')||'<p class="rdo-sub">No episodes yet. Make a show in 🎙 Shows and add something to it.</p>'}${rdOdSongsHTML()}`; }
+function rpCard(){ const C=document.getElementById('rdCard'); const T=RDP.cur&&(RDP.mode==='od'?(()=>{ const it=RD.lib.items[RDP.cur.id], sh=it&&RD.lib.shows[it.show]; if(it&&it.kind==='song') return {show:'🎵 '+rdArtist(it),title:it.title,hosts:[],song:it}; return {show:sh?.name||'',title:it?.title||'',hosts:sh?.hosts||[],sh}; })():rdSegTitle(RDP.cur));
   rpMini(); if(!C) return; const st=RDP.st, ear=Object.entries(RD.listen).filter(([n,l])=>rdNow()-l.at<70e3&&st&&l.st===st.id).map(([n])=>n);
   if(!RDP.on){ C.innerHTML=`<div class="rdo-paper off"><b>The radio's off.</b><small>Turn the <b>volume</b> knob (or tap it) to switch on. Drag the <b>tuning</b> knob or tap a station on the dial.</small></div>`; return; }
-  if(RDP.mode==='od'){ const it=RDP.cur&&RD.lib.items[RDP.cur.id]; C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp od"></span><small>ON DEMAND</small></div>${it?`<div class="rdo-now">${T.sh?rdCover(T.sh,'md'):''}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title)}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>
-      <div class="rdo-seek"><button data-rd="prev">⏮</button><button data-rd="pp">${RDP.a&&!RDP.a.paused?'⏸':'▶'}</button><button data-rd="next">⏭</button><input type="range" id="rdSeek" min="0" max="1" step=".1" value="0" data-rd="seek"><small id="rdSeekT"></small></div>`:'<small>Pick an episode below.</small>'}</div>`; rpOdBar(); return; }
+  if(RDP.mode==='od'){ const it=RDP.cur&&RD.lib.items[RDP.cur.id]; C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp od"></span><small>ON DEMAND</small></div>${it?(T.song?rdSongNowHTML(T.song):`<div class="rdo-now">${T.sh?rdCover(T.sh,'md'):''}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title)}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>`)+`
+      <div class="rdo-seek"><button data-rd="prev">⏮</button><button data-rd="pp">${RDP.a&&!RDP.a.paused?'⏸':'▶'}</button><button data-rd="next">⏭</button><input type="range" id="rdSeek" min="0" max="1" step=".1" value="0" data-rd="seek"><small id="rdSeekT"></small></div>`:'<small>Pick an episode or a song below.</small>'}</div>`; rpOdBar(); return; }
   if(!st){ C.innerHTML=`<div class="rdo-paper static"><b>~ static ~</b><small>Nothing on ${rdFreq(RDP.freq)}. Stations: ${rdStations().map(s=>`<button class="rdo-lnk" data-rdst="${esc(s.id)}">${rdFreq(s.freq)} ${esc(s.name)}</button>`).join(' · ')}</small></div>`; return; }
-  const now=rdNow(), at=rdAt(st.id,now); let nx=''; if(at){ const n=at.segs.slice(at.i+1).find(s=>s.k==='ep'); if(n){ const ti=rdSegTitle(n); nx=`<div class="rdo-next"><small>UP NEXT · ${new Date(n.t0).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><b>${esc(ti.show)}</b>${ti.title?`<span>${esc(ti.title)}</span>`:''}</div>`; } }
+  const now=rdNow(), at=rdAt(st.id,now); let nx=''; if(at){ const n=at.segs.slice(at.i+1).find(s=>s.k==='ep'||s.k==='song'); if(n){ const ti=rdSegTitle(n); nx=`<div class="rdo-next"><small>UP NEXT · ${new Date(n.t0).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><b>${esc(ti.show)}</b>${ti.title?`<span>${esc(ti.title)}</span>`:''}</div>`; } }
   const sh=RDP.cur&&RDP.cur.show&&RD.lib.shows[RDP.cur.show];
-  C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp ${at?'':'dead'}"></span><small>${at?'ON THE AIR':'DEAD AIR'}</small><span class="grow"></span><b style="color:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b></div><small class="rdo-tag">${esc(st.tag||'')}</small>
+  C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp ${at?'':'dead'}"></span><small>${at?'ON THE AIR':'DEAD AIR'}</small><span class="grow"></span><b style="color:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b></div><small class="rdo-tag">${esc(st.tag||'')}</small>${rdHolBanner(now)}
     ${!at?`<p class="rdo-sub">Nothing on ${esc(st.name)} yet. Go to 🎙 Shows, make a show for this station and add an episode. Ad breaks and station IDs fill the gaps.</p>`:RDP.miss?`<p class="rdo-sub">⚠️ Couldn't load this part (offline, or it's still uploading). It'll pick back up on the next one.</p>`:
-    `<div class="rdo-now">${sh?rdCover(sh,'md'):'<div class="rdo-cv md id">📻</div>'}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title||'')}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>
-    <div class="rdo-prog"><i id="rdProg"></i></div><div class="rdo-row"><small id="rdLeft"></small><span class="grow"></span>${ear.length?`<small>👂 ${esc(ear.join(', '))} ${ear.length>1?'are':'is'} tuned in too</small>`:''}</div>${RDP.blocked?'<button class="rdo-btn" data-rd="unblock">▶ Tap to start the sound</button>':''}`}${nx}</div>`; rpProg(); }
+    `${T.song?rdSongNowHTML(T.song):`<div class="rdo-now">${sh?rdCover(sh,'md'):'<div class="rdo-cv md id">📻</div>'}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title||'')}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>`}
+    <div class="rdo-prog"><i id="rdProg"></i></div><div class="rdo-row"><small id="rdLeft"></small><span class="grow"></span>${ear.length?`<small>👂 ${esc(ear.join(', '))} ${ear.length>1?'are':'is'} tuned in too</small>`:''}</div>${RDP.blocked?'<button class="rdo-btn" data-rd="unblock">▶ Tap to start the sound</button>':''}${at?rdEarlierHTML(at):''}`}${nx}</div>`; rpProg(); }
 function rpProg(){ const p=document.getElementById('rdProg'); if(!p||!RDP.cur||RDP.mode==='od') return; const now=rdNow(), f=Math.min(1,(now-RDP.cur.t0)/RDP.cur.dur); p.style.width=(f*100)+'%'; const l=document.getElementById('rdLeft'); if(l) l.textContent=rdMin((RDP.cur.t0+RDP.cur.dur-now)/1000)+' left'; }
 setInterval(()=>{ if(RDP.on&&rdOpenNow()) rpProg(); },1000);
 function rpMini(){ let M=document.getElementById('rdMini'); const show=RDP.on&&!rdOpenNow(); if(!show){ M&&M.remove(); return; }
@@ -42120,13 +42144,15 @@ function rdKey(e){ const k=e.target.closest('[data-knob],[data-rd="dial"]'); if(
 function rdCover(s,sz){ if(s&&s.cover) return `<img class="rdo-cv ${sz}" src="${esc(s.cover)}" alt="">`; const c=rdCol({id:s&&s.id}), h=(s&&s.hosts||[])[0]; return `<div class="rdo-cv ${sz}" style="--c:${c}">${h?hgAv(h):'<span>📻</span>'}<b>${esc((s&&s.name||'').slice(0,28))}</b></div>`; }
 
 /* ---------- 🎙 show maker ---------- */
-function rdShowsHTML(){ const S=rdStations(), ads=rdItems(i=>i.kind==='ad'), drops=rdItems(i=>i.kind==='drop'), calls=rdItems(i=>i.kind==='call').sort((a,b)=>(b.at||0)-(a.at||0));
-  const row=(it,extra='')=>`<div class="rds-it"><button class="rds-pl" data-rdplay="${esc(it.id)}">▶</button><span class="grow"><b>${esc(it.title)}</b><small>${rdMin(it.dur)}${it.station?' · '+esc(RD.lib.stations[it.station]?.name||''):' · every station'}${it.who?' · '+esc(it.who):''} · ${rdUpTxt(it)}</small></span>${extra}<button class="rds-x" data-rddel="${esc(it.id)}" aria-label="Delete">🗑</button></div>`;
+function rdShowsHTML(){ const S=rdStations(), ads=rdItems(i=>i.kind==='ad'), drops=rdItems(i=>i.kind==='drop'), djs=rdItems(i=>i.kind==='dj'), calls=rdItems(i=>i.kind==='call').sort((a,b)=>(b.at||0)-(a.at||0));
+  const row=(it,extra='')=>`<div class="rds-it"><button class="rds-pl" data-rdplay="${esc(it.id)}">▶</button><span class="grow"><b>${esc(it.title)}</b><small>${rdMin(it.dur)}${it.station?' · '+esc(RD.lib.stations[it.station]?.name||''):' · every station'}${it.who?' · '+esc(it.who):''}${it.hol?' · '+rdHolTag(it.hol):''} · ${rdUpTxt(it)}</small></span>${extra}<button class="rds-x" data-rditem="${esc(it.id)}" aria-label="Edit">✏️</button><button class="rds-x" data-rddel="${esc(it.id)}" aria-label="Delete">🗑</button></div>`;
   return `<div class="rds"><div class="rds-top"><button class="rdo-btn go" data-rd="newshow">➕ New show</button><button class="rdo-btn" data-rd="ideas">🎲 Need an idea?</button><button class="rdo-btn" data-rd="newproj">🎚 Open the editor</button><span class="grow"></span><button class="rdo-btn" data-rd="newst">📡 Add a station</button></div>
   ${S.map(st=>`<section class="rds-st" style="--c:${rdCol(st)}"><div class="rds-sth"><b>${rdFreq(st.freq)}</b><div class="grow"><h3>${esc(st.name)}</h3><small>${esc(st.tag||'')}</small></div><button class="rdo-btn sm" data-rdste="${esc(st.id)}">✏️ Edit</button></div>
     <div class="rds-grid">${rdShows(st.id).map(s=>`<button class="rds-card" data-rdshow="${esc(s.id)}">${rdCover(s,'lg')}<b>${esc(s.name)}</b><small>${esc((RD_GENRES.find(g=>g[0]===s.genre)||['',''])[1])} · ${rdEps(s.id).length} ep${rdEps(s.id).length===1?'':'s'}</small></button>`).join('')}<button class="rds-card rdadd" data-rd="newshow" data-st="${esc(st.id)}"><span>➕</span><b>New show on ${esc(st.name)}</b></button></div></section>`).join('')}
-  <section class="rds-sec"><div class="rds-sth"><span>📣</span><div class="grow"><h3>Ad breaks</h3><small>Fake Nenjac City ads. The station drops 1–3 of them between shows.</small></div><button class="rdo-btn sm" data-rdrec="ad">🎙 Record an ad</button><button class="rdo-btn sm" data-rdup="ad">⬆ Upload</button></div>${ads.map(a=>row(a)).join('')||'<p class="rdo-sub">No ads yet. Hit record and it\'ll give you an ad idea.</p>'}</section>
+  ${rdSongsSecHTML()}
+  <section class="rds-sec"><div class="rds-sth"><span>📣</span><div class="grow"><h3>Ad breaks</h3><small>Fake Nenjac City ads. The station drops 1–3 of them between shows.</small></div><button class="rdo-btn sm go" data-rd="admaker">✍️ Ad maker</button><button class="rdo-btn sm" data-rdrec="ad">🎙 Record an ad</button><button class="rdo-btn sm" data-rdup="ad">⬆ Upload</button></div>${ads.map(a=>row(a)).join('')||'<p class="rdo-sub">No ads yet. Hit record and it\'ll give you an ad idea.</p>'}</section>
   <section class="rds-sec"><div class="rds-sth"><span>📻</span><div class="grow"><h3>Station IDs</h3><small>"You're listening to WNJC…" drops. Without any, the station plays its own jingle.</small></div><button class="rdo-btn sm" data-rdrec="drop">🎙 Record one</button><button class="rdo-btn sm" data-rdup="drop">⬆ Upload</button></div>${drops.map(a=>row(a)).join('')||''}</section>
+  <section class="rds-sec"><div class="rds-sth"><span>🎧</span><div class="grow"><h3>DJ bumpers</h3><small>Quick DJ talk between shows and songs: "That was… you're locked in to 98.7…" They play instead of some station IDs.</small></div><button class="rdo-btn sm" data-rdrec="dj">🎙 Record one</button><button class="rdo-btn sm" data-rdup="dj">⬆ Upload</button></div>${djs.map(a=>row(a)).join('')||'<p class="rdo-sub">None yet. Record a few short ones (5–15 seconds) so they don\'t repeat much.</p>'}</section>
   <section class="rds-sec"><div class="rds-sth"><span>☎️</span><div class="grow"><h3>Calls</h3><small>Listener calls from the ☎️ Call in tab. They get mixed into talk shows.</small></div><button class="rdo-btn sm" data-rt="call">☎️ Call in</button></div>${calls.map(a=>row(a)).join('')||''}</section>
   <section class="rds-sec"><div class="rds-sth"><span>🎚</span><div class="grow"><h3>Editor projects</h3><small>Multitrack projects on this device.</small></div><button class="rdo-btn sm" data-rd="newproj">➕ New project</button></div><div id="rdProjs"></div></section></div>`; }
 function rdUpTxt(it){ if(RD.up[it.id]!=null) return '⏳ uploading'; if((it.parts||[]).length) return '☁️ in Drive'; return rdCfg().url?'⏳ waiting to upload':'📱 this device only'; }
@@ -42134,11 +42160,12 @@ async function rdProjList(){ const P=document.getElementById('rdProjs'); if(!P) 
   P.innerHTML=L.map(p=>`<div class="rds-it"><button class="rds-pl" data-rdproj="${esc(p.id)}">🎚</button><span class="grow"><b>${esc(p.name||'Untitled project')}</b><small>${(p.tracks||[]).length} track${(p.tracks||[]).length===1?'':'s'} · ${new Date(p.upd||Date.now()).toLocaleDateString()}${p.show&&RD.lib.shows[p.show]?' · for '+esc(RD.lib.shows[p.show].name):''}</small></span><button class="rds-x" data-rdprojdel="${esc(p.id)}" aria-label="Delete">🗑</button></div>`).join('')||'<p class="rdo-sub">Nothing yet.</p>'; }
 function rdShowHTML(id){ const s=RD.lib.shows[id]; if(!s||s.del){ RDP.view=null; return rdShowsHTML(); } const E=rdEps(id), S=rdStations(), hosts=s.hosts||[];
   return `<div class="rds rds-one"><div class="rds-top"><button class="rdo-btn" data-rd="back">← All shows</button><span class="grow"></span><button class="rdo-btn" data-rd="delshow">🗑 Delete show</button></div>
-  <div class="rds-head"><label class="rds-cov">${rdCover(s,'xl')}<input type="file" accept="image/*" data-rdf="cover" hidden><small>📷 Change cover</small>${s.cover?'<button class="rdo-lnk" data-rd="nocover">Remove</button>':''}</label>
+  <div class="rds-head"><label class="rds-cov">${rdCover(s,'xl')}<input type="file" accept="image/*" data-rdf="cover" hidden><small>📷 Upload a cover</small><button class="rdo-lnk" data-rd="covmake">🎨 Make one</button>${s.cover?'<button class="rdo-lnk" data-rd="nocover">Remove</button>':''}</label>
     <div class="grow rds-form"><input class="rds-in big" data-rdf="name" value="${esc(s.name)}" placeholder="Show name" maxlength="80"><textarea class="rds-in" data-rdf="desc" placeholder="What's the show? (optional)" rows="2" maxlength="500">${esc(s.desc||'')}</textarea>
       <label>Station</label><div class="rds-chips">${S.map(st=>`<button class="${s.station===st.id?'on':''}" data-rdset="station" data-v="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>
       <label>Genre</label><div class="rds-chips">${RD_GENRES.map(g=>`<button class="${s.genre===g[0]?'on':''}" data-rdset="genre" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
       <label>When it airs</label><div class="rds-chips">${RD_SLOTS.map(g=>`<button class="${(s.slot||'any')===g[0]?'on':''}" data-rdset="slot" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
+      <label>Special day <small>(holiday shows only air on that day, and air a lot)</small></label><div class="rds-chips">${rdHolChips(s.hol||'','data-rdset="hol"')}</div>
       <label>How often <small>(${s.weight||5}/10)</small></label><input type="range" min="1" max="10" step="1" value="${s.weight||5}" data-rdf="weight" class="rds-rng"><div class="rds-rl"><small>Once in a while</small><small>All the time</small></div>
       <label>Hosts</label><div class="rds-hosts">${hosts.map(h=>`<span class="rds-host">${hgAv(h)}${esc(h)}<button data-rdhost="${esc(h)}" aria-label="Remove">✕</button></span>`).join('')}<button class="rds-host rdadd" data-rd="addhost">➕ Add a host</button></div><div id="rdHostPick"></div></div></div>
   <div class="rds-sth"><span>🎧</span><div class="grow"><h3>Episodes</h3><small>${E.length} episode${E.length===1?'':'s'} · ${rdMin(E.reduce((n,e)=>n+e.dur,0))} total</small></div></div>
@@ -42163,16 +42190,18 @@ function rdModal(html){ let M=document.getElementById('rdModal'); if(!M){ docume
 function rdModalClose(){ rdRecKill(); document.getElementById('rdModal')?.remove(); rdPaint(); }
 const RR={rec:null,stream:null,chunks:[],t0:0,timer:0,an:null,blob:null,kind:'ep'};
 function rdRecKill(){ try{ RR.rec&&RR.rec.state!=='inactive'&&RR.rec.stop(); }catch(e){} try{ RR.stream&&RR.stream.getTracks().forEach(t=>t.stop()); }catch(e){} clearInterval(RR.timer); RR.rec=null; RR.stream=null; }
-const RD_REC_TXT={ep:['🎙 Record an episode','Episode title'],ad:['📣 Record an ad','Ad name (like "Gianni\'s Sweets")'],drop:['📻 Record a station ID','What it says'],call:['☎️ Call the station','Caller name (who are you playing?)']};
-function rdRecOpen(kind,o={}){ RR.kind=kind; RR.blob=null; RR.o=o; const [h,ph]=RD_REC_TXT[kind]; const S=rdStations();
-  const idea=kind==='ad'?RD_ADS[Math.floor(Math.random()*RD_ADS.length)]:null;
+const RD_REC_TXT={ep:['🎙 Record an episode','Episode title'],ad:['📣 Record an ad','Ad name (like "Gianni\'s Sweets")'],drop:['📻 Record a station ID','What it says'],call:['☎️ Call the station','Caller name (who are you playing?)'],dj:['🎧 Record a DJ bumper','What it says (short)']};
+function rdRecOpen(kind,o={}){ RR.kind=kind; RR.blob=null; RR.o=o; RR.vx=o.vx||''; RR.pt=o.pt||0; RR.hol=o.hol||''; RR.bed=o.bed||''; const [h,ph]=RD_REC_TXT[kind]; const S=rdStations();
+  const idea=kind==='ad'&&!o.script?RD_ADS[Math.floor(Math.random()*RD_ADS.length)]:null;
   rdModal(`<div class="rdm-h"><h2>${h}</h2><button class="rdx-x" data-rx="modal">✕</button></div>
-    ${kind==='ad'?`<div class="rdi-card sm"><small>AD IDEA</small><b id="rdAdN">${esc(idea[0])}</b><p id="rdAdT">${esc(idea[1])}</p><button class="rdo-lnk" data-rd="adroll">🎲 Another</button></div>`:''}
+    ${o.script?`<div class="rdi-card sm rdr-script"><small>📜 READ THIS</small><p>${esc(o.script)}</p></div>`:''}${kind==='dj'?`<div class="rdi-card sm"><small>SAY SOMETHING LIKE</small><p id="rdDjT">${esc(rdDjLine())}</p><button class="rdo-lnk" data-rd="djroll">🎲 Another</button></div>`:''}
+    ${idea?`<div class="rdi-card sm"><small>AD IDEA</small><b id="rdAdN">${esc(idea[0])}</b><p id="rdAdT">${esc(idea[1])}</p><button class="rdo-lnk" data-rd="adroll">🎲 Another</button> · <button class="rdo-lnk" data-rd="admaker">✍️ Use the ad maker</button></div>`:''}
     ${kind==='drop'?`<div class="rdi-card sm"><small>SAY SOMETHING LIKE</small><p>"You're listening to ${esc((S.find(s=>s.id===o.station)||S[0])?.name||'WNJC')}, ${esc((S.find(s=>s.id===o.station)||S[0])?.tag||'')}…"</p></div>`:''}
     ${kind==='call'?'<p class="rdo-sub">Your call gets the phone-line sound and drops into talk shows between segments.</p>':''}
     <input class="rds-in" id="rdRecT" placeholder="${esc(ph)}" maxlength="120" value="${esc(o.title||(idea?idea[0]:''))}">
     ${kind!=='ep'?`<label class="rdm-l">Which station?</label><div class="rds-chips" id="rdRecSt"><button class="${!o.station&&kind!=='call'?'on':''}" data-rdrst="">Every station</button>${S.map(st=>`<button class="${o.station===st.id||(kind==='call'&&!o.station&&st===S[0])?'on':''}" data-rdrst="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>`:''}
     <div class="rdr"><button class="rdr-btn" id="rdRecB" data-rd="recgo"><span>⏺</span><b>Tap to record</b></button><div class="rdr-meter"><i id="rdRecM"></i></div><b class="rdr-t" id="rdRecTm">0:00</b></div>
+    ${rdRecExtrasHTML(kind)}
     <div id="rdRecPrev"></div><div class="rds-top"><span class="grow"></span><label class="rdo-btn">⬆ Upload a file instead<input type="file" accept="audio/*" data-rdf="recup" hidden></label><button class="rdo-btn go" data-rd="recsave" id="rdRecS" disabled>💾 Save</button></div><p class="rdo-sub" id="rdRecMsg"></p>`);
   if(kind==='call'&&!o.station) RR.o.station=S[0]?.id; }
 async function rdRecGo(){ const B=document.getElementById('rdRecB'); if(RR.rec){ RR.rec.stop(); return; }
@@ -42185,8 +42214,8 @@ async function rdRecGo(){ const B=document.getElementById('rdRecB'); if(RR.rec){
   RR.timer=setInterval(()=>{ const t=document.getElementById('rdRecTm'), m=document.getElementById('rdRecM'); if(t) t.textContent=rdMin((Date.now()-RR.t0)/1000); if(m&&RR.an){ RR.an.getByteTimeDomainData(buf); let pk=0; for(const v of buf) pk=Math.max(pk,Math.abs(v-128)); m.style.width=Math.min(100,pk/1.1)+'%'; } if(RR.kind==='call'&&Date.now()-RR.t0>180e3) RR.rec&&RR.rec.stop(); },80); }
 function rdRecPrev(){ const P=document.getElementById('rdRecPrev'); if(!P||!RR.blob) return; P.innerHTML=`<audio controls src="${URL.createObjectURL(RR.blob)}"></audio>`; const s=document.getElementById('rdRecS'); if(s) s.disabled=false; }
 async function rdRecSave(){ if(!RR.blob) return; const btn=document.getElementById('rdRecS'), msg=document.getElementById('rdRecMsg'); btn.disabled=true; const title=(document.getElementById('rdRecT')?.value||'').trim();
-  const k=RR.kind, o=RR.o||{}; const meta={title:title||(k==='ep'?'Episode '+(rdEps(o.show).length+1):k==='call'?'A caller':k==='ad'?'An ad':'Station ID'),show:o.show||null,station:k==='ep'?null:(o.station||null),fx:k==='call'?'phone':null,mono:k!=='ep',who:k==='call'?title:'',src:'rec'};
-  try{ await rdAdd(k,RR.blob,meta,p=>{ if(msg) msg.textContent=`Saving… ${Math.round(p*100)}%`; }); toast(k==='call'?'☎️ Your call is in the queue':'💾 Saved'+(rdCfg().url?'. Uploading to Drive…':''),'good'); RR.blob=null; rdModalClose(); }
+  const k=RR.kind, o=RR.o||{}; const meta={title:title||(k==='ep'?'Episode '+(rdEps(o.show).length+1):k==='call'?'A caller':k==='ad'?'An ad':k==='dj'?'DJ bumper':'Station ID'),show:o.show||null,station:k==='ep'?null:(o.station||null),fx:k==='call'?'phone':null,mono:k!=='ep',who:k==='call'?title:'',src:'rec',extra:RR.hol?{hol:RR.hol}:null};
+  try{ const blob=await rdRecProcess(RR.blob,msg); await rdAdd(k,blob,meta,p=>{ if(msg) msg.textContent=`Saving… ${Math.round(p*100)}%`; }); toast(k==='call'?'☎️ Your call is in the queue':'💾 Saved'+(rdCfg().url?'. Uploading to Drive…':''),'good'); RR.blob=null; rdModalClose(); }
   catch(e){ if(msg) msg.textContent='⚠️ '+(e.message||e); btn.disabled=false; } }
 async function rdUploadFiles(files,kind,o={}){ const L=[...files]; let n=0; for(const f of L){ rdStat(`Adding ${f.name}… (${++n}/${L.length})`);
     try{ await rdAdd(kind,f,{title:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[_]+/g,' ').slice(0,120),show:o.show||null,station:o.station||null,src:'up'},p=>rdStat(`Adding ${f.name}… ${Math.round(p*100)}%`)); }
@@ -42233,7 +42262,7 @@ function rdSetupHTML(){ const c=rdCfg(), on=!!c.url; let key=njLsG('nenjac.rdKey
       <li><b>Allow it.</b> Google asks for permission: pick your account. It'll say "Google hasn't verified this app" because it's your own script: click <b>Advanced → Go to Nenjac Radio (unsafe) → Allow</b>.</li>
       <li><b>Paste the link here.</b> Copy the <b>Web app URL</b> (ends in <code>/exec</code>).<div class="rds-top"><input class="rds-in grow" id="rdGasUrl" placeholder="https://script.google.com/macros/s/…/exec"><button class="rdo-btn go" data-rd="connect">🔌 Connect</button></div><p class="rdo-sub" id="rdConnMsg"></p></li></ol>
     <p class="rdo-sub">Noah doesn't do any of this. The link syncs to his app by itself, and his recordings save into your Drive.</p></details>
-    ${on?'<p class="rdo-sub"><button class="rdo-lnk" data-rd="disconnect">Disconnect Drive</button> (nothing gets deleted; this just stops syncing)</p>':''}</div>`; }
+    ${on?'<p class="rdo-sub"><button class="rdo-lnk" data-rd="disconnect">Disconnect Drive</button> (nothing gets deleted; this just stops syncing)</p>':''}${rdSetup99HTML()}</div>`; }
 async function rdConnect(){ const u=(document.getElementById('rdGasUrl')?.value||'').trim(), msg=document.getElementById('rdConnMsg'), key=njLsG('nenjac.rdKeyNew','');
   if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)){ msg.textContent='⚠️ That doesn\'t look like the Web app URL. It starts with https://script.google.com/macros/s/ and ends in /exec.'; return; }
   msg.textContent='Checking…'; try{ const j=await rdGas('ping',{},u,key); const c=NJP.radio(); Object.assign(c,{url:u,key,at:rdNow()}); NJP.save(); njLsS('nenjac.rdKeyNew',''); rdSigCalc(); msg.textContent=`✅ Connected to "${j.folder}". Syncing…`; toast('☁️ Nenjac Radio is connected to Google Drive','good'); await rdSync('connect'); rdPaint(); }
@@ -42259,6 +42288,7 @@ async function rdClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttrib
   const up=g('data-rdup'); if(up){ const i=document.createElement('input'); i.type='file'; i.accept='audio/*'; i.multiple=true; i.onchange=()=>rdUploadFiles(i.files,up,{}); i.click(); return; }
   const call=g('data-rdcall'); if(call) return rdRecOpen('call',{station:call});
   const rrs=g('data-rdrst'); if(rrs!=null){ RR.o.station=rrs||null; document.querySelectorAll('#rdRecSt button').forEach(b=>b.classList.toggle('on',b.dataset.rdrst===rrs)); return; }
+  if(await rdClick99(e,t,g)) return;
   const pj=g('data-rdproj'); if(pj) return edOpen(pj);
   const pjd=g('data-rdprojdel'); if(pjd){ if(confirm('Delete this editor project from this device? (Episodes you already bounced stay on the air.)')){ await edDelProj(pjd); rdProjList(); } return; }
   const a=g('data-rd'); if(!a) return;
@@ -42273,6 +42303,7 @@ async function rdClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttrib
   if(a==='newst'){ const name=(prompt('Station name? (like "Morelli FM")')||'').trim(); if(!name) return; const used=rdStations().map(s=>s.freq); let f=88.5; while(used.some(u=>Math.abs(u-f)<1)&&f<107.5) f+=1.2; const id=uid(); RD.lib.stations[id]=rdTouch({id,name:name.slice(0,30),freq:Math.round(f*10)/10,tag:'',color:''}); await rdCommit(); rdPaint(); return rdStEdit(id); }
   if(a==='newproj') return edOpen(null,{show:t.closest('[data-show]')?.dataset.show||RDP.view||null});
   if(a==='recgo') return rdRecGo(); if(a==='recsave') return rdRecSave();
+  if(a==='djroll'){ const el=document.getElementById('rdDjT'); if(el) el.textContent=rdDjLine(); return; }
   if(a==='adroll'){ const i=RD_ADS[Math.floor(Math.random()*RD_ADS.length)]; document.getElementById('rdAdN').textContent=i[0]; document.getElementById('rdAdT').textContent=i[1]; const T=document.getElementById('rdRecT'); if(T) T.value=i[0]; return; }
   if(a==='copygas'){ const v=document.getElementById('rdGas').value; try{ await navigator.clipboard.writeText(v); toast('📋 Copied. Paste it into Apps Script.','good'); }catch(x){ document.getElementById('rdGas').hidden=false; document.getElementById('rdGas').select(); toast('Select all and copy it from the box'); } return; }
   if(a==='showgas'){ const G=document.getElementById('rdGas'); G.hidden=!G.hidden; return; }
@@ -42286,6 +42317,7 @@ async function rdInput(e){ const t=e.target, f=t.dataset.rdf, s=RDP.view&&RD.lib
   if(f==='ideaq'&&e.type==='input'){ RDP.ideaQ=t.value; const pos=t.selectionStart; rdModal(rdIdeasHTML()); const n=document.querySelector('[data-rdf="ideaq"]'); n.focus(); n.setSelectionRange(pos,pos); return; }
   if(f==='upload'&&e.type==='change'){ await rdUploadFiles(t.files,'ep',{show:RDP.view}); return rdPaint(); }
   if(f==='recup'&&e.type==='change'){ RR.blob=t.files[0]; return rdRecPrev(); }
+  if(await rdInput99(e,t,f)) return;
   if(!s) return;
   if((f==='name'||f==='desc')&&e.type==='change'){ s[f]=t.value.slice(0,f==='name'?80:500); rdTouch(s); await rdCommit(); return; }
   if(f==='weight'){ s.weight=+t.value; const lb=t.previousElementSibling?.querySelector('small'); if(lb) lb.textContent=`(${s.weight}/10)`; if(e.type==='change'){ rdTouch(s); await rdCommit(); } return; }
@@ -42298,7 +42330,7 @@ async function rdStEdit(id){ const s=RD.lib.stations[id]; if(!s) return;
   document.getElementById('rdStDel').onclick=async()=>{ if(rdStations().length<2) return toast('Keep at least one station','bad'); if(!confirm(`Delete ${s.name}? Its shows stay in the library but go off the air until you move them to another station.`)) return; s.del=1; rdTouch(s); await rdCommit(); rdModalClose(); }; }
 
 /* ---------- 🎙 improv episodes go on the air by themselves ---------- */
-async function rdAirImprov(s,force){ if(!s||!HG.host) return; const L=impLines(s); if(!L.length) return; const done=JSON.parse(njLsG('nenjac.rdAired','{}')||'{}'); const sig=L.length+'|'+s.pace+'|'+s.music+'|'+s.stings;
+async function rdAirImprov(s,force){ if(!s||!HG.host) return; const L=impLines(s); if(!L.length) return; const done=JSON.parse(njLsG('nenjac.rdAired','{}')||'{}'); const sig=L.length+'|'+s.pace+'|'+s.music+'|'+s.stings+'|'+rdHash(L.map(l=>l.id).join(','));
   if(!force&&done[s.id]===sig) return rdAirMsg(s); const el=()=>document.getElementById('imAir');
   try{ await rdLoad(); const set=t=>{ const x=el(); if(x) x.innerHTML=t; }; set('📻 Getting it ready for Nenjac Radio…');
     const m=await impMix(s,{pace:s.pace,music:s.music,stings:s.stings}); const mp3=await rdEncode([m.master],m.sr,96,p=>set(`📻 Getting it ready for Nenjac Radio… ${Math.round(p*100)}%`));
@@ -42317,7 +42349,7 @@ setInterval(()=>{ if(HG.host&&HG.g==='im'&&HG.s&&HG.s.phase==='done'&&!IMP.busy)
    volume + pan, reverb, 3-band EQ and an old-radio filter per track,
    undo/redo. Bounce it straight onto a show.
    =================================================================== */
-const EDX={p:null,A:new Map(),sel:null,zoom:60,ph:0,playing:false,run:null,rec:null,undo:[],redo:[],lat:+njLsG('nenjac.edLat',.12)||0,svT:0,raf:0,ir:null};
+const EDX={P:new Map(),p:null,A:new Map(),sel:null,zoom:60,ph:0,playing:false,run:null,rec:null,undo:[],redo:[],lat:+njLsG('nenjac.edLat',.12)||0,svT:0,raf:0,ir:null};
 const ED_COLS=['#f0a23a','#5ab0f0','#e2574c','#7ed36b','#c48af0','#f0d04a','#4ad0c0','#f07ab0'];
 const edOpenNow=()=>!!document.getElementById('njEd');
 const edPut=p=>rdTx('proj','readwrite',st=>st.put(JSON.parse(JSON.stringify(p))));
@@ -42326,50 +42358,52 @@ const edAssetGet=id=>rdTx('asset','readonly',st=>st.get(id));
 async function edDelProj(id){ let p; try{ p=await rdTx('proj','readonly',st=>st.get(id)); }catch(e){} if(p){ const ids=new Set(p.tracks.flatMap(t=>t.clips.map(c=>c.a))); await rdTx('asset','readwrite',st=>{ ids.forEach(a=>st.delete(a)); }); } await rdTx('proj','readwrite',st=>st.delete(id)); }
 function edNewTrack(name){ const p=EDX.p; const t={id:uid(),name:name||('Track '+(p.tracks.length+1)),color:ED_COLS[p.tracks.length%ED_COLS.length],vol:1,pan:0,mute:0,solo:0,fx:{rev:0,lo:0,mid:0,hi:0,radio:0},clips:[]}; p.tracks.push(t); return t; }
 const edDurA=a=>EDX.A.get(a)?.buf.duration||0;
+const edDurC=c=>edBuf(c)?.buf.duration||0;
 const edEnd=()=>Math.max(0,...EDX.p.tracks.flatMap(t=>t.clips.map(c=>c.t+c.len)));
 const edClip=id=>{ for(const t of EDX.p.tracks){ const c=t.clips.find(c=>c.id===id); if(c) return {t,c}; } return null; };
 
 /* ---------- assets: decode + waveform peaks ---------- */
-async function edLoadAsset(id,blob){ if(EDX.A.has(id)) return EDX.A.get(id); blob=blob||await edAssetGet(id); if(!blob) return null; const buf=await rdDecode(blob); const per=Math.max(1,Math.floor(buf.sampleRate/200)), n=Math.ceil(buf.length/per), pk=new Float32Array(n);
+async function edLoadAsset(id,blob){ if(EDX.A.has(id)) return EDX.A.get(id); blob=blob||await edAssetGet(id); if(!blob) return null; const buf=await rdDecode(blob); const o=edPeaks(buf); EDX.A.set(id,o); return o; }
+function edPeaks(buf){ const per=Math.max(1,Math.floor(buf.sampleRate/200)), n=Math.ceil(buf.length/per), pk=new Float32Array(n);
   const chs=Array.from({length:buf.numberOfChannels},(_,c)=>buf.getChannelData(c)); for(let i=0;i<n;i++){ let m=0; const a=i*per, b=Math.min(buf.length,a+per); for(const d of chs) for(let j=a;j<b;j+=2){ const v=Math.abs(d[j]); if(v>m) m=v; } pk[i]=m; }
-  const o={buf,pk,pps:buf.sampleRate/per}; EDX.A.set(id,o); return o; }
+  return {buf,pk,pps:buf.sampleRate/per}; }
 async function edAddBlob(blob,o={}){ const id=uid(); await edAssetPut(id,blob); const A=await edLoadAsset(id,blob); edSnap(); const t=o.track||edNewTrack(o.name); t.clips.push({id:uid(),a:id,t:o.at!=null?o.at:EDX.ph,off:o.off||0,len:Math.max(.05,A.buf.duration-(o.off||0)),fi:0,fo:0,g:1}); edSave(); edPaint(); return t; }
 
 /* ---------- open / save ---------- */
 async function edOpen(id,o={}){ await rdLoad(); let p=null; if(id){ try{ p=await rdTx('proj','readonly',st=>st.get(id)); }catch(e){} }
   if(!p){ p={id:uid(),name:o.show&&RD.lib.shows[o.show]?RD.lib.shows[o.show].name+' · new episode':'Untitled project',show:o.show||null,tracks:[],upd:Date.now()}; EDX.p=p; edNewTrack('Voice'); await edPut(p); } EDX.p=p;
   EDX.sel=null; EDX.ph=0; EDX.undo=[]; EDX.redo=[]; document.getElementById('njEd')?.remove();
-  document.body.insertAdjacentHTML('beforeend',`<div id="njEd" class="edx"><div class="edx-bar"><button class="edx-b" data-ed="close">← Back</button><input class="edx-name" id="edName" value="${esc(p.name)}" maxlength="80"><select class="edx-sel" id="edShow"><option value="">(pick a show to bounce to)</option>${rdShows().map(s=>`<option value="${esc(s.id)}" ${s.id===p.show?'selected':''}>${esc(s.name)}</option>`).join('')}</select><span class="grow"></span><button class="edx-b" data-ed="undo" title="Undo (Ctrl+Z)">↶</button><button class="edx-b" data-ed="redo" title="Redo (Ctrl+Shift+Z)">↷</button><button class="edx-b" data-ed="wav">⬇ WAV</button><button class="edx-b go" data-ed="bounce">📻 Put it on the show</button></div>
+  document.body.insertAdjacentHTML('beforeend',`<div id="njEd" class="edx"><div class="edx-bar"><button class="edx-b" data-ed="close">← Back</button><input class="edx-name" id="edName" value="${esc(p.name)}" maxlength="80"><select class="edx-sel" id="edShow"><option value="">(pick a show to bounce to)</option><option value="__song" ${p.show==='__song'?'selected':''}>🎵 It's a song (goes in the song library)</option>${rdShows().map(s=>`<option value="${esc(s.id)}" ${s.id===p.show?'selected':''}>${esc(s.name)}</option>`).join('')}</select><span class="grow"></span><button class="edx-b" data-ed="undo" title="Undo (Ctrl+Z)">↶</button><button class="edx-b" data-ed="redo" title="Redo (Ctrl+Shift+Z)">↷</button><button class="edx-b" data-ed="wav">⬇ WAV</button><button class="edx-b go" data-ed="bounce">📻 Put it on the show</button></div>
     <div class="edx-tr"><button class="edx-b" data-ed="home" title="Back to the start">⏮</button><button class="edx-b big" data-ed="play" id="edPlay" title="Play (space)">▶</button><button class="edx-b big rec" data-ed="rec" id="edRec" title="Record a new track over what's playing">⏺</button><b class="edx-time" id="edTime">0:00.0</b><span class="edx-vu"><i id="edVu"></i></span>
-      <span class="grow"></span><button class="edx-b" data-ed="split" title="Split at the playhead (S)">✂ Split</button><button class="edx-b" data-ed="dup" title="Duplicate (Ctrl+D)">⧉</button><button class="edx-b" data-ed="del" title="Delete (Del)">🗑</button>
+      <span class="grow"></span><button class="edx-b" data-ed="split" title="Split at the playhead (S)">✂ Split</button><button class="edx-b" data-ed="dup" title="Duplicate (Ctrl+D)">⧉</button><button class="edx-b" data-ed="voice" title="Pitch and voice changer for the selected clip (V)">🎤 Voice</button><button class="edx-b" data-ed="del" title="Delete (Del)">🗑</button>
       <label class="edx-zoom">🔍<input type="range" min="8" max="400" value="${EDX.zoom}" id="edZoom"></label><button class="edx-b" data-ed="add">➕ Add ▾</button><button class="edx-b" data-ed="set" title="Settings">⚙️</button></div>
     <div class="edx-main" id="edMain"><div class="edx-grid" id="edGrid"></div></div><div class="edx-pop" id="edPop" hidden></div><div class="edx-msg" id="edMsg"></div></div>`);
   const E=document.getElementById('njEd'); E.addEventListener('click',edClick); E.addEventListener('input',edInput); E.addEventListener('change',edInput); E.addEventListener('pointerdown',edDown);
-  document.addEventListener('keydown',edKey); edMsg('Loading audio…'); for(const t of p.tracks) for(const c of t.clips){ try{ await edLoadAsset(c.a); }catch(e){} } edMsg(''); edPaint(); }
-function edClose(){ edStop(); edRecStop(true); document.removeEventListener('keydown',edKey); edSave(true); document.getElementById('njEd')?.remove(); EDX.A.clear(); if(rdOpenNow()) rdPaint(); }
+  document.addEventListener('keydown',edKey); edMsg('Loading audio…'); for(const t of p.tracks) for(const c of t.clips){ try{ await edLoadAsset(c.a); }catch(e){} } await edEnsureAll(); edMsg(''); edPaint(); }
+function edClose(){ edStop(); edRecStop(true); document.removeEventListener('keydown',edKey); edSave(true); document.getElementById('njEd')?.remove(); EDX.A.clear(); EDX.P.clear(); if(rdOpenNow()) rdPaint(); }
 function edSave(now){ if(!EDX.p) return; EDX.p.upd=Date.now(); clearTimeout(EDX.svT); const go=()=>edPut(EDX.p).catch(()=>{}); if(now) go(); else EDX.svT=setTimeout(go,700); }
 function edSnap(){ EDX.undo.push(JSON.stringify(EDX.p.tracks)); if(EDX.undo.length>80) EDX.undo.shift(); EDX.redo=[]; }
-function edUndo(r){ const from=r?EDX.redo:EDX.undo, to=r?EDX.undo:EDX.redo; if(!from.length) return; to.push(JSON.stringify(EDX.p.tracks)); EDX.p.tracks=JSON.parse(from.pop()); if(EDX.playing) edPlay(true); edSave(); edPaint(); }
+async function edUndo(r){ const from=r?EDX.redo:EDX.undo, to=r?EDX.undo:EDX.redo; if(!from.length) return; to.push(JSON.stringify(EDX.p.tracks)); EDX.p.tracks=JSON.parse(from.pop()); await edEnsureAll(); if(EDX.playing) edPlay(true); edSave(); edPaint(); }
 function edMsg(t){ const m=document.getElementById('edMsg'); if(m){ m.textContent=t; m.hidden=!t; } }
 
 /* ---------- drawing ---------- */
 const edHW=()=>innerWidth<700?118:196;
 function edPaint(){ const G=document.getElementById('edGrid'); if(!G) return; const p=EDX.p, z=EDX.zoom, W=Math.max(innerWidth,(edEnd()+30)*z), hw=edHW(); G.style.setProperty('--hw',hw+'px'); G.style.width=(W+hw)+'px';
   let ruler=''; const step=z>=120?1:z>=40?5:z>=15?10:30; for(let s=0;s*z<W;s+=step) ruler+=`<span style="left:${s*z}px">${rdMin(s)}</span>`;
-  G.innerHTML=`<div class="edx-row ruler"><div class="edx-head"></div><div class="edx-lane" data-lane="ruler">${ruler}</div></div>`+p.tracks.map((t,i)=>`<div class="edx-row" data-tr="${esc(t.id)}" style="--c:${t.color}"><div class="edx-head"><input class="edx-tn" data-tn="${esc(t.id)}" value="${esc(t.name)}" maxlength="30"><div class="edx-hb"><button class="${t.mute?'on':''}" data-edm="${esc(t.id)}" title="Mute">M</button><button class="${t.solo?'on s':''}" data-eds="${esc(t.id)}" title="Solo">S</button><button class="${Object.entries(t.fx).some(([k,v])=>v)?'on f':''}" data-edfx="${esc(t.id)}" title="Effects">FX</button><button data-edx="${esc(t.id)}" title="Delete track">✕</button></div>
+  G.innerHTML=`<div class="edx-row ruler"><div class="edx-head"></div><div class="edx-lane" data-lane="ruler">${ruler}</div></div>`+p.tracks.map((t,i)=>`<div class="edx-row" data-tr="${esc(t.id)}" style="--c:${t.color}"><div class="edx-head"><input class="edx-tn" data-tn="${esc(t.id)}" value="${esc(t.name)}" maxlength="30"><div class="edx-hb"><button class="${t.mute?'on':''}" data-edm="${esc(t.id)}" title="Mute">M</button><button class="${t.solo?'on s':''}" data-eds="${esc(t.id)}" title="Solo">S</button><button class="${Object.entries(t.fx).some(([k,v])=>v&&k!=='dkd')?'on f':''}" data-edfx="${esc(t.id)}" title="Effects">FX</button><button data-edx="${esc(t.id)}" title="Delete track">✕</button></div>
       <label class="edx-sl">🔊<input type="range" min="0" max="1.5" step=".01" value="${t.vol}" data-edv="${esc(t.id)}"></label><label class="edx-sl">↔<input type="range" min="-1" max="1" step=".05" value="${t.pan}" data-edp="${esc(t.id)}"></label></div>
       <div class="edx-lane" data-lane="${esc(t.id)}">${t.clips.map(c=>edClipHTML(c,t)).join('')}</div></div>`).join('')+`<div class="edx-row rdadd"><div class="edx-head"><button class="edx-b" data-ed="addtrack">➕ Track</button></div><div class="edx-lane"><small class="edx-hint">${p.tracks.some(t=>t.clips.length)?'Drag clips to move them, drag the edges to trim, drag the little squares for fades. Tap empty space to move the playhead.':'Hit ⏺ to record, ➕ Add for sound effects and music, or drop audio files here.'}</small></div></div><div class="edx-ph" id="edPh"></div>`;
   G.querySelectorAll('canvas[data-cv]').forEach(cv=>edDrawWave(cv)); edPh(); }
 function edClipHTML(c,t){ const z=EDX.zoom, w=Math.max(4,c.len*z); return `<div class="edx-clip ${EDX.sel===c.id?'sel':''}" data-clip="${esc(c.id)}" style="left:${c.t*z}px;width:${w}px"><canvas data-cv="${esc(c.id)}" width="${Math.min(4000,Math.ceil(w))}" height="60"></canvas>
-  <i class="edx-fi" style="width:${c.fi*z}px"></i><i class="edx-fo" style="width:${c.fo*z}px"></i><b class="edx-h l" data-h="l"></b><b class="edx-h r" data-h="r"></b><b class="edx-f fi" data-h="fi" style="left:${c.fi*z}px"></b><b class="edx-f fo" data-h="fo" style="right:${c.fo*z}px"></b><small>${c.g!==1?`${Math.round(20*Math.log10(c.g))}dB`:''}</small></div>`; }
-function edDrawWave(cv){ const x=edClip(cv.dataset.cv); if(!x) return; const {c,t}=x, A=EDX.A.get(c.a); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.clearRect(0,0,W,H); if(!A){ g.fillStyle='#fff4'; g.fillText('missing audio',6,34); return; }
+  <i class="edx-fi" style="width:${c.fi*z}px"></i><i class="edx-fo" style="width:${c.fo*z}px"></i><b class="edx-h l" data-h="l"></b><b class="edx-h r" data-h="r"></b><b class="edx-f fi" data-h="fi" style="left:${c.fi*z}px"></b><b class="edx-f fo" data-h="fo" style="right:${c.fo*z}px"></b><small>${c.g!==1?`${Math.round(20*Math.log10(c.g))}dB`:''}${edVoiceTag(c)}</small></div>`; }
+function edDrawWave(cv){ const x=edClip(cv.dataset.cv); if(!x) return; const {c,t}=x, A=edBuf(c); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.clearRect(0,0,W,H); if(!A){ g.fillStyle='#fff4'; g.fillText('missing audio',6,34); return; }
   g.fillStyle='rgba(255,255,255,.85)'; const a0=c.off*A.pps, span=c.len*A.pps; for(let i=0;i<W;i++){ const j0=Math.floor(a0+i/W*span), j1=Math.max(j0+1,Math.floor(a0+(i+1)/W*span)); let m=0; for(let j=j0;j<j1&&j<A.pk.length;j++) if(A.pk[j]>m) m=A.pk[j]; m=Math.min(1,m*c.g); const h=Math.max(1,m*(H-6)); g.fillRect(i,(H-h)/2,1,h); } }
 function edPh(){ const el=document.getElementById('edPh'); if(el) el.style.left=(edHW()+EDX.ph*EDX.zoom)+'px'; const t=document.getElementById('edTime'); if(t){ const s=EDX.ph; t.textContent=rdMin(Math.floor(s))+'.'+Math.floor(s*10%10); } }
 
 /* ---------- mouse/touch: move, trim, fade, playhead ---------- */
 function edDown(e){ if(e.button>0) return; const lane=e.target.closest('[data-lane]'); if(!lane) return; const ce=e.target.closest('[data-clip]'), z=EDX.zoom;
   if(!ce){ const sx=e.clientX, sy=e.clientY; const up=ev=>{ document.removeEventListener('pointerup',up); if(Math.abs(ev.clientX-sx)<6&&Math.abs(ev.clientY-sy)<6){ const r=lane.getBoundingClientRect(); EDX.ph=Math.max(0,(ev.clientX-r.left)/z); EDX.sel=null; document.querySelectorAll('.edx-clip.sel').forEach(x=>x.classList.remove('sel')); edPh(); if(EDX.playing) edPlay(true); } }; document.addEventListener('pointerup',up); return; }
-  e.preventDefault(); const x=edClip(ce.dataset.clip); if(!x) return; const {c}=x, h=e.target.dataset.h||'move', sx=e.clientX, sy=e.clientY, o={...c}, maxLen=edDurA(c.a); let moved=false, tr=x.t;
+  e.preventDefault(); const x=edClip(ce.dataset.clip); if(!x) return; const {c}=x, h=e.target.dataset.h||'move', sx=e.clientX, sy=e.clientY, o={...c}, maxLen=edDurC(c); let moved=false, tr=x.t;
   EDX.sel=c.id; document.querySelectorAll('.edx-clip').forEach(el=>el.classList.toggle('sel',el===ce)); const snapshot=JSON.stringify(EDX.p.tracks);
   const edges=EDX.p.tracks.flatMap(t=>t.clips.filter(k=>k.id!==c.id).flatMap(k=>[k.t,k.t+k.len])).concat([EDX.ph,0]); const snap=v=>{ for(const s of edges) if(Math.abs(s-v)*z<7) return s; return v; };
   try{ ce.setPointerCapture(e.pointerId); }catch(x){}
@@ -42384,7 +42418,7 @@ function edDown(e){ if(e.button>0) return; const lane=e.target.closest('[data-la
   ce.addEventListener('pointermove',mv); ce.addEventListener('pointerup',up); ce.addEventListener('pointercancel',up); }
 function edKey(e){ if(!edOpenNow()||e.target.closest('input,textarea,select,[contenteditable]')) return; const k=e.key.toLowerCase(), mod=e.ctrlKey||e.metaKey;
   if(k===' '){ e.preventDefault(); return EDX.playing?edStop():edPlay(); } if(mod&&k==='z'){ e.preventDefault(); return edUndo(e.shiftKey); } if(mod&&k==='y'){ e.preventDefault(); return edUndo(true); }
-  if(mod&&k==='d'){ e.preventDefault(); return edDup(); } if(!mod&&k==='s'){ e.preventDefault(); return edSplit(); } if(k==='delete'||k==='backspace'){ e.preventDefault(); return edDelSel(); } if(k==='home'){ EDX.ph=0; edPh(); } }
+  if(mod&&k==='d'){ e.preventDefault(); return edDup(); } if(!mod&&k==='v'){ e.preventDefault(); return edVoicePop(); } if(!mod&&k==='s'){ e.preventDefault(); return edSplit(); } if(k==='delete'||k==='backspace'){ e.preventDefault(); return edDelSel(); } if(k==='home'){ EDX.ph=0; edPh(); } }
 function edSplit(){ const x=EDX.sel&&edClip(EDX.sel); const tgt=x?[x]:EDX.p.tracks.flatMap(t=>t.clips.filter(c=>EDX.ph>c.t+.02&&EDX.ph<c.t+c.len-.02).map(c=>({t,c}))); const ok=tgt.filter(({c})=>EDX.ph>c.t+.02&&EDX.ph<c.t+c.len-.02); if(!ok.length) return toast('Put the playhead over a clip to split it');
   edSnap(); ok.forEach(({t,c})=>{ const cut=EDX.ph-c.t, b={...c,id:uid(),t:EDX.ph,off:c.off+cut,len:c.len-cut,fi:0}; c.len=cut; c.fo=0; t.clips.push(b); EDX.sel=b.id; }); edSave(); edPaint(); }
 function edDup(){ const x=EDX.sel&&edClip(EDX.sel); if(!x) return; edSnap(); const n={...x.c,id:uid(),t:x.c.t+x.c.len}; x.t.clips.push(n); EDX.sel=n.id; edSave(); edPaint(); }
@@ -42392,13 +42426,14 @@ function edDelSel(){ const x=EDX.sel&&edClip(EDX.sel); if(!x) return; edSnap(); 
 
 /* ---------- the sound: one graph for playing and bouncing ---------- */
 function edIR(ctx){ const sr=ctx.sampleRate, n=Math.round(sr*2.4), b=ctx.createBuffer(2,n,sr); for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)*(i<sr*.012?i/(sr*.012):1); } return b; }
-function edGraph(ctx,dst,from,when){ const p=EDX.p, anySolo=p.tracks.some(t=>t.solo), rev=ctx.createConvolver(); rev.buffer=edIR(ctx); const rg=ctx.createGain(); rg.gain.value=.9; rev.connect(rg); rg.connect(dst); const T={}, src=[];
+function edGraph(ctx,dst,from,when){ const p=EDX.p, anySolo=p.tracks.some(t=>t.solo), rev=ctx.createConvolver(); rev.buffer=edIR(ctx); const rg=ctx.createGain(); rg.gain.value=.9; rev.connect(rg); rg.connect(dst); const T={}, src=[], runs=edDuckPlan();
   p.tracks.forEach(t=>{ const inp=ctx.createGain(), lo=ctx.createBiquadFilter(), mid=ctx.createBiquadFilter(), hi=ctx.createBiquadFilter(); lo.type='lowshelf'; lo.frequency.value=250; mid.type='peaking'; mid.frequency.value=1200; mid.Q.value=.8; hi.type='highshelf'; hi.frequency.value=4500;
     const hp=ctx.createBiquadFilter(), lp=ctx.createBiquadFilter(), ws=ctx.createWaveShaper(); hp.type='highpass'; lp.type='lowpass'; const cv=new Float32Array(512); for(let i=0;i<512;i++){ const x=i/255.5-1; cv[i]=Math.tanh(x*1.8)/Math.tanh(1.8); } ws.curve=cv;
-    const pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain(), vol=ctx.createGain(), send=ctx.createGain();
-    inp.connect(lo); lo.connect(mid); mid.connect(hi); hi.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(pan); pan.connect(vol); vol.connect(dst); vol.connect(send); send.connect(rev);
+    const pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain(), vol=ctx.createGain(), send=ctx.createGain(), dk=ctx.createGain();
+    inp.connect(lo); lo.connect(mid); mid.connect(hi); hi.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(pan); pan.connect(vol); vol.connect(dk); dk.connect(dst); dk.connect(send); send.connect(rev);
+    if(t.fx.duck&&runs) edDuckApply(dk.gain,runs,from,when,t.fx.dkd);
     T[t.id]={lo,mid,hi,hp,lp,pan,vol,send}; edMixSet(t,T[t.id],anySolo);
-    t.clips.forEach(c=>{ const A=EDX.A.get(c.a); if(!A) return; const end=c.t+c.len; if(end<=from) return; const skip=Math.max(0,from-c.t), at=when+Math.max(0,c.t-from), dur=c.len-skip; if(dur<=0) return;
+    t.clips.forEach(c=>{ const A=edBuf(c); if(!A) return; const end=c.t+c.len; if(end<=from) return; const skip=Math.max(0,from-c.t), at=when+Math.max(0,c.t-from), dur=c.len-skip; if(dur<=0) return;
       const s=ctx.createBufferSource(); s.buffer=A.buf; const g=ctx.createGain(); s.connect(g); g.connect(inp); const G=g.gain, gv=c.g||1;
       const fiEnd=at+Math.max(0,c.fi-skip), foStart=at+dur-Math.min(c.fo,dur); G.setValueAtTime(c.fi>skip?gv*(skip/c.fi):gv,at); if(c.fi>skip) G.linearRampToValueAtTime(gv,fiEnd); if(c.fo>0){ G.setValueAtTime(gv,Math.max(at,foStart)); G.linearRampToValueAtTime(0,at+dur); }
       s.start(at,c.off+skip,dur); src.push(s); }); });
@@ -42421,12 +42456,13 @@ async function edRec(){ if(EDX.rec) return edRecStop(); let stream; try{ stream=
 function edRecStop(quiet){ if(!EDX.rec) return; const r=EDX.rec; EDX.rec=null; try{ r.rec.state!=='inactive'&&r.rec.stop(); }catch(e){} document.getElementById('edRec')?.classList.remove('on'); if(EDX.playing) edStop(true); }
 
 /* ---------- bounce ---------- */
-async function edRender(){ const len=edEnd()+.4; if(len<.5) throw new Error('Nothing to bounce yet'); const sr=44100, oc=new OfflineAudioContext(2,Math.ceil(len*sr),sr); const m=oc.createGain(); m.connect(oc.destination); edGraph(oc,m,0,0); const r=await oc.startRendering();
+async function edRender(){ await edEnsureAll(); const len=edEnd()+.4; if(len<.5) throw new Error('Nothing to bounce yet'); const sr=44100, oc=new OfflineAudioContext(2,Math.ceil(len*sr),sr); const m=oc.createGain(); m.connect(oc.destination); edGraph(oc,m,0,0); const r=await oc.startRendering();
   const L=r.getChannelData(0), R=r.getChannelData(1); let pk=0; for(let i=0;i<L.length;i++) pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i])); if(pk>.98){ const g=.98/pk; for(let i=0;i<L.length;i++){ L[i]*=g; R[i]*=g; } } return {L,R,sr}; }
 function edWav(L,R,sr){ const n=L.length, b=new ArrayBuffer(44+n*4), v=new DataView(b), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); }; w(0,'RIFF'); v.setUint32(4,36+n*4,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true); v.setUint32(28,sr*4,true); v.setUint16(32,4,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*4,true);
   let o=44; for(let i=0;i<n;i++){ for(const a of [L,R]){ const x=Math.max(-1,Math.min(1,a[i])); v.setInt16(o,x<0?x*32768:x*32767,true); o+=2; } } return new Blob([b],{type:'audio/wav'}); }
 async function edBounce(kind){ edStop(); try{ edMsg('Mixing…'); const {L,R,sr}=await edRender(); const name=(EDX.p.name||'Episode').trim();
     if(kind==='wav'){ hgDl(name.replace(/[^\w .'-]/g,'').slice(0,60)+'.wav',edWav(L,R,sr)); edMsg(''); return; }
+    if(EDX.p.show==='__song'){ const mp3=await rdEncode([L,R],sr,160,p=>edMsg(`Making the MP3… ${Math.round(p*100)}%`)); const it=await rdAdd('song',mp3,{title:name,src:'edit',station:rdSongDefSt(),extra:{artist:'JC & Noah',rot:2}}); edMsg(''); edClose(); await rdOpen('shows'); toast(`🎵 "${name}" is in the song library. Fill in the details.`,'good'); return rdSongEdit(it.id); }
     const show=EDX.p.show&&RD.lib.shows[EDX.p.show]; if(!show||show.del){ edMsg(''); toast('Pick which show it goes on (top bar) first','bad'); document.getElementById('edShow')?.focus(); return; }
     const mp3=await rdEncode([L,R],sr,128,p=>edMsg(`Making the MP3… ${Math.round(p*100)}%`)); await rdAdd('ep',mp3,{title:name,show:show.id,src:'edit'}); edMsg(''); toast(`📻 "${name}" is on ${show.name} now`,'good'); }
   catch(e){ edMsg(''); toast('⚠️ '+(e.message||e),'bad'); } }
@@ -42439,8 +42475,11 @@ async function edClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttrib
   const xx=g('data-edx'); if(xx){ const x=tr(xx); if(x.clips.length&&!confirm(`Delete "${x.name}" and its clips?`)) return; edSnap(); EDX.p.tracks=EDX.p.tracks.filter(k=>k.id!==xx); edSave(); if(EDX.playing) edPlay(true); return edPaint(); }
   const fx=g('data-edfx'); if(fx){ const x=tr(fx), f=x.fx, r=t.getBoundingClientRect(); P.hidden=false; P.style.left=Math.min(innerWidth-270,r.left)+'px'; P.style.top=(r.bottom+6)+'px';
     P.innerHTML=`<b>✨ ${esc(x.name)}</b>${[['rev','Reverb',0,1,.01],['lo','Bass',-12,12,.5],['mid','Mids',-12,12,.5],['hi','Treble',-12,12,.5]].map(([k,l,a,b,st])=>`<label>${l}<input type="range" min="${a}" max="${b}" step="${st}" value="${f[k]||0}" data-edfxk="${k}" data-tr="${esc(x.id)}"><small>${k==='rev'?Math.round((f[k]||0)*100)+'%':(f[k]>0?'+':'')+(f[k]||0)+' dB'}</small></label>`).join('')}
-      <label class="ck"><input type="checkbox" data-edfxk="radio" data-tr="${esc(x.id)}" ${f.radio?'checked':''}> 📻 Old radio / phone sound</label><button class="edx-b" data-ed="popx">Done</button>`; return; }
+      <label class="ck"><input type="checkbox" data-edfxk="radio" data-tr="${esc(x.id)}" ${f.radio?'checked':''}> 📻 Old radio / phone sound</label>
+      <label class="ck"><input type="checkbox" data-edfxk="duck" data-tr="${esc(x.id)}" ${f.duck?'checked':''}> 🦆 Duck under voices (gets quieter whenever another track is talking)</label>
+      <label>How much quieter<input type="range" min="4" max="24" step="1" value="${f.dkd||12}" data-edfxk="dkd" data-tr="${esc(x.id)}"><small>-${f.dkd||12} dB</small></label><button class="edx-b" data-ed="popx">Done</button>`; return; }
   const sfx=g('data-edsfx'); if(sfx){ P.hidden=true; return edAddSound(sfx); }
+  if(await edClick99(e,t,g,P)) return;
   const a=g('data-ed'); if(!a) return;
   if(a==='close') return edClose(); if(a==='play') return EDX.playing?edStop():edPlay(); if(a==='home'){ EDX.ph=0; edPh(); if(EDX.playing) edPlay(true); return; } if(a==='rec') return edRec();
   if(a==='undo') return edUndo(false); if(a==='redo') return edUndo(true); if(a==='split') return edSplit(); if(a==='dup') return edDup(); if(a==='del') return edDelSel();
@@ -42455,13 +42494,14 @@ async function edClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttrib
 async function edAddSound(k){ edMsg('Making the sound…'); try{ let a; const [type,n]=k.split(':');
     if(type==='fx') a=await impSfx(n); else if(type==='mus') a=await impLoop(n); else if(type==='jin') a=await impJingle(n==='out'); else if(type==='ring'){ const b=await rdRingBlob(); edMsg(''); return edToTrack(b,'Sound effects'); } else if(type==='sid'){ const b=await rdJingle(n,0); edMsg(''); return edToTrack(b,'Station IDs'); }
     const blob=new Blob([impWav(a,44100)],{type:'audio/wav'}); await edToTrack(blob,type==='mus'||type==='jin'?'Music':'Sound effects'); }catch(e){ toast('⚠️ '+(e.message||e),'bad'); } edMsg(''); }
-async function edToTrack(blob,name){ let t=EDX.p.tracks.find(x=>x.name===name); const at=EDX.ph; if(t&&t.clips.some(c=>at<c.t+c.len&&at+.1>c.t)) t=null; await edAddBlob(blob,{track:t||undefined,name,at}); }
+async function edToTrack(blob,name){ let t=EDX.p.tracks.find(x=>x.name===name); const at=EDX.ph; if(t&&t.clips.some(c=>at<c.t+c.len&&at+.1>c.t)) t=null; const nt=await edAddBlob(blob,{track:t||undefined,name,at}); if(name==='Music'&&nt&&nt.fx&&nt.fx.duck==null){ nt.fx.duck=1; edSave(); edPaint(); } }
 async function edInput(e){ const t=e.target, tr=id=>EDX.p.tracks.find(x=>x.id===id);
   if(t.id==='edName'){ EDX.p.name=t.value.slice(0,80); return edSave(); } if(t.id==='edShow'){ EDX.p.show=t.value||null; return edSave(); }
   if(t.id==='edZoom'){ const M=document.getElementById('edMain'), mid=(M.scrollLeft+M.clientWidth/2-edHW())/EDX.zoom; EDX.zoom=+t.value; edPaint(); M.scrollLeft=mid*EDX.zoom-M.clientWidth/2+edHW(); return; }
   if(t.dataset.tn&&e.type==='change'){ tr(t.dataset.tn).name=t.value.slice(0,30)||'Track'; return edSave(); }
   if(t.dataset.edv){ tr(t.dataset.edv).vol=+t.value; edMixLive(); return edSave(); } if(t.dataset.edp){ tr(t.dataset.edp).pan=+t.value; edMixLive(); return edSave(); }
-  if(t.dataset.edfxk){ const x=tr(t.dataset.tr), k=t.dataset.edfxk; x.fx[k]=t.type==='checkbox'?(t.checked?1:0):+t.value; const sm=t.nextElementSibling; if(sm&&sm.tagName==='SMALL') sm.textContent=k==='rev'?Math.round(x.fx[k]*100)+'%':(x.fx[k]>0?'+':'')+x.fx[k]+' dB'; edMixLive(); return edSave(); }
+  if(t.dataset.edfxk){ const x=tr(t.dataset.tr), k=t.dataset.edfxk; x.fx[k]=t.type==='checkbox'?(t.checked?1:0):+t.value; const sm=t.nextElementSibling; if(sm&&sm.tagName==='SMALL') sm.textContent=k==='rev'?Math.round(x.fx[k]*100)+'%':k==='dkd'?'-'+x.fx[k]+' dB':(x.fx[k]>0?'+':'')+x.fx[k]+' dB'; edMixLive(); if((k==='duck'||k==='dkd')&&EDX.playing&&e.type==='change') edPlay(true); return edSave(); }
+  if(await edInput99(e,t)) return;
   if(t.dataset.edlat!=null){ EDX.lat=+t.value; njLsS('nenjac.edLat',EDX.lat); t.nextElementSibling.textContent=Math.round(EDX.lat*1000)+' ms'; return; }
   if(t.hasAttribute('data-edup')&&e.type==='change'){ document.getElementById('edPop').hidden=true; for(const f of t.files){ edMsg('Adding '+f.name+'…'); try{ await edAddBlob(f,{name:f.name.replace(/\.[a-z0-9]+$/i,'').slice(0,30)}); }catch(x){ toast(`Couldn't read ${f.name}`,'bad'); } } edMsg(''); } }
 document.addEventListener('dragover',e=>{ if(edOpenNow()&&e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
@@ -42529,6 +42569,365 @@ const WN670=[['📻','Nenjac Radio','A 1940s tube radio with real knobs: turn it
 function wn670Open(){ openModal(`<div class="wnp"><div class="row"><h2 class="grow">🆕 New in 6.7</h2><button class="btn sm" onclick="closeModal()">✕</button></div><div class="wn-list">${WN670.map((w,i)=>`<div class="wn-it"><span class="wn-e">${w[0]}</span><div class="grow"><b>${w[1]}</b><small>${w[2]}</small></div>${i<6?`<button class="btn sm primary" data-wn="${i}">Show me</button>`:''}</div>`).join('')}</div></div>`);
   $('#modal .wnp').onclick=e=>{ const i=e.target.closest('[data-wn]')?.dataset.wn; if(i==null) return; closeModal(); WN670[+i][3](); }; }
 
+/* ===================================================================
+   [6.8] 📻 RADIO UPGRADES: songs (with credits), DJ bumpers, holiday
+   programming, the ad maker, the cover art maker, and the away message
+   that says what you're listening to. Plus 🎤 pitch + voice changer and
+   🦆 auto-ducking in the editor, and 🔁 retakes in the improv maker.
+   =================================================================== */
+
+/* ---------- 🎄 holidays ---------- */
+function rdThanks(y){ const w=new Date(y,10,1).getDay(); return 1+((4-w+7)%7)+21; }
+const RD_HOL=[['xmas','🎄','Christmas',(m,d)=>m===12&&d<=25],['hal','🎃','Halloween',(m,d)=>m===10&&d>=24],['tg','🦃','Thanksgiving',(m,d,y)=>m===11&&d===rdThanks(y)],['ny','🎆','New Year\'s',(m,d)=>(m===12&&d===31)||(m===1&&d===1)],['val','💘','Valentine\'s Day',(m,d)=>m===2&&d===14],['stp','☘️','St. Patrick\'s Day',(m,d)=>m===3&&d===17],['apr1','🃏','April Fools',(m,d)=>m===4&&d===1],['420','🍃','4/20',(m,d)=>m===4&&d===20],['jul4','🎇','4th of July',(m,d)=>m===7&&d===4]];
+const RD_HOL_WHEN={xmas:'Dec 1–25',hal:'Oct 24–31',tg:'Thanksgiving Day',ny:'Dec 31–Jan 1',val:'Feb 14',stp:'Mar 17',apr1:'Apr 1','420':'Apr 20',jul4:'Jul 4'};
+function rdHol(day){ if(RD.fakeHol!=null) return RD.fakeHol; const d=new Date(day), m=d.getMonth()+1, dd=d.getDate(), y=d.getFullYear(); const h=RD_HOL.find(h=>h[3](m,dd,y)); return h?h[0]:''; }
+const rdHolInfo=k=>RD_HOL.find(h=>h[0]===k);
+const rdHolTag=k=>{ const h=rdHolInfo(k); return h?esc(h[1]+' '+h[2]+' only'):''; };
+function rdHolChips(cur,attr){ return `<button class="${!cur?'on':''}" ${attr} data-v="">Every day</button>`+RD_HOL.map(h=>`<button class="${cur===h[0]?'on':''}" ${attr} data-v="${h[0]}" title="${esc(RD_HOL_WHEN[h[0]]||'')}">${h[1]} ${esc(h[2])}</button>`).join(''); }
+function rdHolBanner(now){ const H=rdHol(rdDay(now)), h=H&&rdHolInfo(H); return h?`<div class="rdo-hol">${h[1]} ${esc(h[2])} programming${RD.fakeHol!=null?' <small>(preview on this device)</small>':''}</div>`:''; }
+
+/* ---------- 🎵 songs ---------- */
+const rdArtist=it=>(it.artist||'Unknown artist')+(it.feat?' feat. '+it.feat:'');
+const RD_ROT=[[1,'🧊 Light'],[2,'🎵 Normal'],[4,'🔥 Heavy rotation']];
+function rdSongDefSt(){ const S=rdStations(); return (S.find(s=>s.id==='st_vault')||S.find(s=>/music|vault/i.test(s.name+' '+(s.tag||'')))||S[0])?.id||null; }
+function rdSongArt(it,sz){ if(it&&it.art) return `<img class="rdo-cv ${sz} sq" src="${esc(it.art)}" alt="">`; const c=rdCol({id:(it&&it.artist)||(it&&it.id)||''}); return `<div class="rdo-cv ${sz} sq" style="--c:${c}"><span>🎵</span><b>${esc(((it&&it.artist)||'').slice(0,22))}</b></div>`; }
+const rdSongs=()=>rdItems(i=>i.kind==='song').sort((a,b)=>(a.artist||'~').localeCompare(b.artist||'~')||(a.album||'').localeCompare(b.album||'')||(a.title||'').localeCompare(b.title||''));
+function rdSongNowHTML(it){ const cred=[it.wrote?'✍️ Written by '+esc(it.wrote):'',it.prod?'🎛 Produced by '+esc(it.prod):''].filter(Boolean).join(' · ');
+  return `<div class="rdo-now rdo-song">${rdSongArt(it,'md')}<div class="grow"><small>🎵 NOW PLAYING</small><b>${esc(it.title||'Untitled')}${it.exp?' <span class="rdo-e" title="Explicit">E</span>':''}</b><span class="rdo-art">${esc(it.artist||'Unknown artist')}${it.feat?` <i>feat. ${esc(it.feat)}</i>`:''}</span>${it.album||it.year?`<small>💿 ${esc(it.album||'Single')}${it.year?' ('+esc(it.year)+')':''}</small>`:''}${cred?`<small class="rdo-cred">${cred}</small>`:''}${it.notes?`<small class="rdo-cred">${esc(it.notes)}</small>`:''}</div></div>`; }
+function rdEarlierHTML(at){ const L=at.segs.slice(0,at.i).filter(s=>s.k==='song').slice(-3).reverse().map(s=>RD.lib.items[s.id]).filter(Boolean); if(!L.length) return '';
+  return `<div class="rdo-earlier"><small>EARLIER</small>${L.map(it=>`<span>${esc(it.title)} <i>· ${esc(it.artist||'')}</i></span>`).join('')}</div>`; }
+function rdSongMeta(s){ const it=s&&s.id&&RD.lib.items[s.id]; if(!it||it.kind!=='song') return false;
+  navigator.mediaSession.metadata=new MediaMetadata({title:it.title||'Song',artist:rdArtist(it),album:it.album||(RDP.st&&RDP.mode!=='od'?rdFreq(RDP.st.freq)+' '+RDP.st.name:'Nenjac Radio'),artwork:it.art?[{src:it.art,sizes:'400x400',type:'image/jpeg'}]:[]});
+  navigator.mediaSession.setActionHandler('play',()=>RDP.a.play()); navigator.mediaSession.setActionHandler('pause',()=>RDP.a.pause());
+  navigator.mediaSession.setActionHandler('nexttrack',RDP.mode==='od'?()=>rpOdStep(1):null); navigator.mediaSession.setActionHandler('previoustrack',RDP.mode==='od'?()=>rpOdStep(-1):null); return true; }
+function rdOdSongsHTML(){ const L=rdSongs(); if(!L.length) return ''; const by={}; L.forEach(s=>{ (by[s.artist||'Unknown artist']=by[s.artist||'Unknown artist']||[]).push(s); });
+  return `<div class="rdo-ods"><b style="--c:#e2574c">🎵 Songs</b><button class="rdo-odep" data-rdsongpl="__all"><span>🔀</span><b class="grow">Shuffle all ${L.length} songs</b></button>${Object.entries(by).map(([a,S])=>`<details class="rdo-odsh"><summary>${rdSongArt(S[0],'sm')}<span class="grow"><b>${esc(a)}</b><small>${S.length} song${S.length===1?'':'s'}</small></span></summary>${S.map(s=>`<button class="rdo-odep ${RDP.mode==='od'&&RDP.q[RDP.qi]===s.id?'on':''}" data-rdsongpl="${esc(s.id)}" data-art="${esc(a)}"><span>▶</span><b class="grow">${esc(s.title)}${s.feat?` <small>feat. ${esc(s.feat)}</small>`:''}</b><small>${rdMin(s.dur)}</small></button>`).join('')}</details>`).join('')}</div>`; }
+function rdSongsSecHTML(){ const L=rdSongs(), q=(RDP.songQ||'').toLowerCase(), F=q?L.filter(s=>[s.title,s.artist,s.feat,s.album,s.year,s.wrote,s.prod].join(' ').toLowerCase().includes(q)):L; const by={}; F.forEach(s=>{ (by[s.artist||'Unknown artist']=by[s.artist||'Unknown artist']||[]).push(s); });
+  return `<section class="rds-sec rds-songs"><div class="rds-sth"><span>🎵</span><div class="grow"><h3>Songs</h3><small>Your songs and who made them. Stations play them between shows, and a station with no shows plays nothing but music. MP3s fill in the title, artist, album and art by themselves.</small></div><label class="rdo-btn sm go">⬆ Add songs<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" multiple data-rdf="songup" hidden></label><button class="rdo-btn sm" data-rd="songrec">🎚 Make one in the editor</button></div>
+    ${L.length>6?`<input class="rds-in" data-rdf="songq" placeholder="Search ${L.length} songs, artists, albums, credits…" value="${esc(RDP.songQ||'')}">`:''}
+    ${Object.entries(by).map(([a,S])=>`<div class="rdsg-a"><b>${esc(a)}</b><small>${S.length} song${S.length===1?'':'s'}</small></div>${S.map(s=>`<div class="rds-it rdsg"><button class="rds-pl" data-rdsongpl="${esc(s.id)}" data-art="${esc(a)}">▶</button>${rdSongArt(s,'sm')}<span class="grow"><b>${esc(s.title)}${s.exp?' <span class="rdo-e">E</span>':''}</b><small>${[s.feat?'feat. '+esc(s.feat):'',s.album?esc(s.album):'',s.year?esc(s.year):'',rdMin(s.dur),s.station?esc(RD.lib.stations[s.station]?.name||''):'every station',(RD_ROT.find(r=>r[0]===(+s.rot||2))||RD_ROT[1])[1],s.hol?rdHolTag(s.hol):'',rdUpTxt(s)].filter(Boolean).join(' · ')}</small></span><button class="rds-x" data-rditem="${esc(s.id)}" aria-label="Edit">✏️</button><button class="rds-x" data-rddel="${esc(s.id)}" aria-label="Delete">🗑</button></div>`).join('')}`).join('')||(q?'<p class="rdo-sub">No songs match.</p>':'<p class="rdo-sub">No songs yet. Add MP3s (or any audio) and fill in who made them.</p>')}</section>`; }
+function rdSongEdit(id){ const s=RD.lib.items[id]; if(!s||s.del) return; RDP.songEd=id; const S=rdStations(), f=(k,l,ph,max=120)=>`<label class="rdm-l">${l}</label><input class="rds-in" data-rdsf="${k}" value="${esc(s[k]||'')}" placeholder="${esc(ph)}" maxlength="${max}">`;
+  rdModal(`<div class="rdm-h"><h2>🎵 Song details</h2><button class="rdx-x" data-rx="modal">✕</button></div>
+    <div class="rdsg-ed"><div class="rdsg-cov">${rdSongArt(s,'xl')}<label class="rdo-lnk">📷 Upload art<input type="file" accept="image/*" data-rdsf="art" hidden></label><button class="rdo-lnk" data-rd="songcov">🎨 Make art</button>${s.art?'<button class="rdo-lnk" data-rd="songnoart">Remove</button>':''}<button class="rdo-btn sm" data-rdsongpl="${esc(id)}">▶ Play</button></div>
+      <div class="grow rds-form">${f('title','Song title','Song title')}${f('artist','Artist','Who\'s it by?',80)}${f('feat','Featuring','(optional)',80)}<div class="rdsg-2"><div>${f('album','Album / mixtape','(optional)',80)}</div><div>${f('year','Year','2026',10)}</div></div>${f('wrote','Written by','Who wrote it',120)}${f('prod','Produced by','Who made the beat',120)}${f('notes','Anything else','Recorded in…, samples…, shout outs',200)}
+        <label class="ck rdsg-ck"><input type="checkbox" data-rdsf="exp" ${s.exp?'checked':''}> 🅴 Explicit</label>
+        <label class="rdm-l">Which station plays it?</label><div class="rds-chips"><button class="${!s.station?'on':''}" data-rdsst="">Every station</button>${S.map(st=>`<button class="${s.station===st.id?'on':''}" data-rdsst="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>
+        <label class="rdm-l">How often</label><div class="rds-chips">${RD_ROT.map(r=>`<button class="${(+s.rot||2)===r[0]?'on':''}" data-rdsrot="${r[0]}">${r[1]}</button>`).join('')}</div>
+        <label class="rdm-l">Holiday song?</label><div class="rds-chips">${rdHolChips(s.hol||'','data-rdshol')}</div></div></div>
+    <div class="rds-top"><button class="rdo-btn" data-rddel="${esc(id)}">🗑 Delete</button><span class="grow"></span><button class="rdo-btn go" data-rx="modal">✅ Done</button></div>`); }
+/* read title/artist/album/year/art out of an MP3 (ID3v2) */
+async function rdId3(file){ try{ const b=new Uint8Array(await file.slice(0,Math.min(file.size,3*1048576)).arrayBuffer()); if(b[0]!==73||b[1]!==68||b[2]!==51) return {}; const ver=b[3], fl=b[5], ss=i=>(b[i]<<21)|(b[i+1]<<14)|(b[i+2]<<7)|b[i+3], size=ss(6)+10, out={}; let p=10;
+    if(fl&0x40){ p+=ver===4?ss(10):((b[10]<<24)|(b[11]<<16)|(b[12]<<8)|b[13])+4; }
+    const txt=(d)=>{ const e=d[0], body=d.subarray(1); let s=''; if(e===1||e===2){ const le=e===1?!(body[0]===0xFE&&body[1]===0xFF):false; let st=e===1&&((body[0]===0xFF&&body[1]===0xFE)||(body[0]===0xFE&&body[1]===0xFF))?2:0; for(let i=st;i+1<body.length;i+=2){ const c=le?body[i]|(body[i+1]<<8):(body[i]<<8)|body[i+1]; if(!c) break; s+=String.fromCharCode(c); } } else if(e===3){ s=new TextDecoder('utf-8').decode(body).split('\0')[0]; } else { for(const c of body){ if(!c) break; s+=String.fromCharCode(c); } } return s.trim(); };
+    while(p+10<Math.min(size,b.length)){ const id=String.fromCharCode(b[p],b[p+1],b[p+2],b[p+3]); if(!/^[A-Z0-9]{4}$/.test(id)) break; const n=ver===4?ss(p+4):((b[p+4]<<24)|(b[p+5]<<16)|(b[p+6]<<8)|b[p+7]); const d=b.subarray(p+10,p+10+n); p+=10+n; if(n<=0||p>b.length+1) break;
+      const map={TIT2:'title',TPE1:'artist',TALB:'album',TYER:'year',TDRC:'year',TCOM:'wrote',TEXT:'wrote',TPE2:'albumArtist'}; if(map[id]&&!out[map[id]]) out[map[id]]=txt(d);
+      if(id==='APIC'&&!out.art){ const e=d[0]; let i=1; let mime=''; while(i<d.length&&d[i]) mime+=String.fromCharCode(d[i++]); i+=2; if(e===1||e===2){ while(i+1<d.length&&!(d[i]===0&&d[i+1]===0)) i+=2; i+=2; } else { while(i<d.length&&d[i]) i++; i++; } const img=new Blob([d.subarray(i)],{type:mime.includes('/')?mime:'image/jpeg'}); try{ out.art=await rdThumb(img,400); }catch(x){} } }
+    if(out.year) out.year=String(out.year).slice(0,4); if(!out.artist&&out.albumArtist) out.artist=out.albumArtist; delete out.albumArtist; return out; }catch(e){ return {}; } }
+async function rdSongUpload(files){ const L=[...files]; let n=0, last=null; for(const f of L){ rdStat(`🎵 Adding ${f.name}… (${++n}/${L.length})`);
+    try{ const tag=/mpeg|mp3/i.test(f.type)||/\.mp3$/i.test(f.name)?await rdId3(f):{}; let title=tag.title, artist=tag.artist; const nm=f.name.replace(/\.[a-z0-9]+$/i,'').replace(/_+/g,' ').trim();
+      if(!title){ const m=nm.match(/^(.+?)\s+-\s+(.+)$/); if(m){ artist=artist||m[1]; title=m[2]; } else title=nm; }
+      last=await rdAdd('song',f,{title:title.slice(0,120),station:rdSongDefSt(),src:'up',extra:{artist:(artist||'').slice(0,80),album:(tag.album||'').slice(0,80),year:tag.year||'',wrote:(tag.wrote||'').slice(0,120),art:tag.art||'',rot:2}},p=>rdStat(`🎵 Adding ${f.name}… ${Math.round(p*100)}%`)); }
+    catch(e){ toast(`Couldn't add ${f.name}: ${e.message||e}`,'bad'); } }
+  rdStat(''); rdPaint(); if(L.length===1&&last&&rdOpenNow()) rdSongEdit(last.id); else if(n) toast(`🎵 Added ${L.length} song${L.length===1?'':'s'}. Tap ✏️ on any of them to fill in the credits.`,'good'); }
+/* other things (ads, IDs, DJ bumpers, calls): rename, move stations, holiday */
+function rdItemEdit(id){ const it=RD.lib.items[id]; if(!it||it.del) return; if(it.kind==='song') return rdSongEdit(id); RDP.itEd=id; const S=rdStations(), nm={ad:'📣 Ad',drop:'📻 Station ID',dj:'🎧 DJ bumper',call:'☎️ Call',ep:'🎧 Episode'}[it.kind]||'Edit';
+  rdModal(`<div class="rdm-h"><h2>${nm}</h2><button class="rdx-x" data-rx="modal">✕</button></div><label class="rdm-l">Name</label><input class="rds-in" data-rdif="title" value="${esc(it.title||'')}" maxlength="120">${it.kind==='call'?`<label class="rdm-l">Caller</label><input class="rds-in" data-rdif="who" value="${esc(it.who||'')}" maxlength="60">`:''}
+    ${it.kind!=='ep'?`<label class="rdm-l">Which station?</label><div class="rds-chips"><button class="${!it.station?'on':''}" data-rdist="">Every station</button>${S.map(st=>`<button class="${it.station===st.id?'on':''}" data-rdist="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>
+    <label class="rdm-l">Only on a holiday?</label><div class="rds-chips">${rdHolChips(it.hol||'','data-rdihol')}</div>`:''}
+    <div class="rds-top"><button class="rdo-btn" data-rdplay="${esc(id)}">▶ Play</button><span class="grow"></span><button class="rdo-btn go" data-rx="modal">✅ Done</button></div>`); }
+
+/* ---------- 🎧 DJ lines ---------- */
+function rdDjLine(){ const S=rdStations(), st=hgPick(S)||{name:'WNJC',freq:98.7,tag:''}, sh=hgPick(rdShows().filter(s=>!s.hol))||{name:'the morning show'}, f=rdFreq(st.freq);
+  return hgPick([`That was ${sh.name}. You're locked in to ${f} ${st.name}${st.tag?', '+st.tag:''}.`,`Keep it right here. More ${st.name} after this.`,`If you're just tuning in, welcome to the best ${f} on your dial. I'm your host, and I have no idea what's going on.`,`It's another beautiful day in Nenjac City, and you're listening to ${st.name}.`,`Phone lines are open. Call in and tell us what's on your mind. Please. Anyone.`,`This one goes out to everybody on the night shift. We see you.`,`${f} ${st.name}. We play what we want.`,`Shout out to everybody listening at work. Your boss can't hear this. Probably.`,`Don't touch that dial. Seriously, it's sticky.`,`You're listening to ${st.name}. If you're not, how are you hearing this?`]); }
+
+/* ---------- recorder extras: voice changer, music bed, holiday ---------- */
+function rdRecExtrasHTML(kind){ const ad=kind==='ad', hol=ad||kind==='drop'||kind==='dj';
+  return `<details class="rdr-more" ${RR.vx||RR.pt||RR.hol||RR.bed?'open':''}><summary>🎤 Voice changer${ad?' · 🎵 music bed':''}${hol?' · 🎄 holiday':''}</summary>
+    <label class="rdm-l">Voice</label><div class="rds-chips" id="rdRecVx">${ED_VX.map(v=>`<button class="${RR.vx===v[0]?'on':''}" data-rdvx="${v[0]}" data-pt="${v[3]}">${v[1]} ${esc(v[2])}</button>`).join('')}</div>
+    <label class="rdm-l">Pitch <small id="rdRecPtL">${RR.pt>0?'+':''}${RR.pt} semitones</small></label><input type="range" class="rds-rng" min="-12" max="12" step="1" value="${RR.pt}" data-rdf="recpt">
+    ${ad?`<label class="rdm-l">Music under it <small>(it gets quieter while you talk)</small></label><div class="rds-chips" id="rdRecBed"><button class="${!RR.bed?'on':''}" data-rdbed="">🔇 None</button>${IMP_MUSIC.filter(m=>m[0]!=='none').map(m=>`<button class="${RR.bed===m[0]?'on':''}" data-rdbed="${m[0]}">${esc(m[1])}</button>`).join('')}</div>`:''}
+    ${hol?`<label class="rdm-l">Only on a holiday?</label><div class="rds-chips" id="rdRecHol">${rdHolChips(RR.hol,'data-rdhol')}</div>`:''}
+    <button class="rdo-btn sm" data-rd="vxhear">🔊 Hear it with these settings</button></details>`; }
+async function rdRecProcess(blob,msg){ if(!RR.vx&&!RR.pt&&!RR.bed) return blob; if(msg) msg.textContent='🎤 Working on it…'; let buf=await rdDecode(blob);
+  if(RR.vx||RR.pt) buf=await edProc(buf,RR.pt||0,0,RR.vx||''); if(RR.bed) buf=await rdBedMix(buf,RR.bed);
+  const L=buf.getChannelData(0), R=buf.numberOfChannels>1?buf.getChannelData(1):L; return edWav(L,R,buf.sampleRate); }
+async function rdBedMix(buf,style){ const sr=44100, lead=.9, tail=2.2, vd=buf.duration, oc=new OfflineAudioContext(1,Math.ceil((lead+vd+tail)*sr),sr);
+  const v=oc.createBufferSource(); v.buffer=buf; v.connect(oc.destination); v.start(lead);
+  const a=await impLoop(style), bb=oc.createBuffer(1,a.length,44100); bb.copyToChannel(a,0); const m=oc.createBufferSource(); m.buffer=bb; m.loop=true; const g=oc.createGain(), G=g.gain, e=lead+vd;
+  G.setValueAtTime(0,0); G.linearRampToValueAtTime(.5,.3); G.setValueAtTime(.5,lead-.15); G.linearRampToValueAtTime(.13,lead+.15); G.setValueAtTime(.13,e); G.linearRampToValueAtTime(.45,e+.4); G.setValueAtTime(.45,e+1.2); G.linearRampToValueAtTime(0,e+tail);
+  m.connect(g); g.connect(oc.destination); m.start(0); const r=await oc.startRendering(); const d=r.getChannelData(0); let pk=0; for(let i=0;i<d.length;i++) pk=Math.max(pk,Math.abs(d[i])); if(pk>.98) for(let i=0;i<d.length;i++) d[i]*=.98/pk; return r; }
+
+/* ---------- ✍️ the ad maker ---------- */
+const RD_ADT=[['🧴','Miracle product','Are you tired of {problem}? Introducing {product}! It\'s {adj}, it\'s {adj2}, and it\'s only {price}. {product}: {slogan}. Side effects may include {side}.'],
+  ['⚖️','Injury lawyer','Were you or a loved one hurt by {thing}? You may be entitled to {reward}. Call {lawyer} at {phone}. {lawyer}: {slogan}.'],
+  ['🍝','Restaurant','Come on down to {place} on {street}, where the {food} is {adj} and the {food2} is free! The {food2} is not free. Open {hours}. {place}: {slogan}.'],
+  ['🚗','Car dealership','{dealer} is having a {event} SALE! Every car must go, even the one that {carprob}. Zero down, zero percent, zero questions asked. {dealer}, right off {street}.'],
+  ['💊','Prescription drug','Ask your doctor about {drug}. {drug} may help with {cond}. Do not take {drug} if you are {cond2}. Side effects include {side}, {side2}, and {side3}. {drug}: {slogan}.'],
+  ['🛏','Mattress store','Hey Nenjac City! {place} is practically giving mattresses away! Our mattresses are so {adj}, you\'ll {comfy}. Hurry, the sale ends {when}!'],
+  ['🔮','Psychic hotline','Is your future {adj}? Call {psychic} at {phone}. {psychic} knows {know}. The first minute is free. Every minute after that is {price}.'],
+  ['🗳','Campaign ad','{candidate} wants to be your {office}. {opponent} {accuse}. {candidate} will {promise}. I\'m {candidate}, and I approved this message.'],
+  ['⚡','Energy drink','{drink}! Now with {ingred}! Taste the {noun}. {drink}: {slogan}. Not for {notfor}.'],
+  ['📢','Public service announcement','This is a message from the Nenjac City {dept}. Please stop {behav}. We are begging you. Thank you.'],
+  ['🍃','Dispensary','{shop}: Nenjac City\'s most {adj} dispensary. This week only: {strain}, {deal}. Must be 21 or older. {shop}: {slogan}.'],
+  ['🛻','Monster truck rally','SUNDAY! SUNDAY! SUNDAY! At the {place}, watch {truck} take on {truck2}! Kids get in for {price}! Bring the whole family and {threat}!']];
+const RD_ADL={product:'Product',problem:'A problem',adj:'Describing word',adj2:'Another one',price:'Price',slogan:'Slogan',side:'Side effect',side2:'Side effect 2',side3:'Side effect 3',thing:'What hurt them',reward:'What they get',lawyer:'Law firm',phone:'Phone number',place:'Place',street:'Street',food:'Food',food2:'Free food',hours:'Hours',dealer:'Dealership',event:'Sale name',carprob:'What\'s wrong with that car',drug:'Drug name',cond:'What it helps',cond2:'Who can\'t take it',comfy:'So comfy you\'ll…',when:'Sale ends',psychic:'Psychic',know:'What they know',candidate:'Candidate',office:'Office',opponent:'Opponent',accuse:'What the opponent did',promise:'Promise',drink:'Drink name',ingred:'New ingredient',noun:'Taste the…',notfor:'Not for',dept:'Department',behav:'Stop doing what',shop:'Shop name',strain:'Strain',deal:'The deal',truck:'Truck',truck2:'Other truck',threat:'And…'};
+const RD_ADW={product:['the Snack Vacuum 3000','Pocket Lasagna','the Sad Lamp Deluxe','Bluetooth Socks','Canned Air (Premium)','the Ab-Destroyer','Liquid Nap'],problem:['being tired all the time','your own thoughts','soggy cereal','neighbors who say hi','getting out of bed','remembering things'],adj:['revolutionary','moist','legally distinct','haunted','gluten-adjacent','extremely loud','barely legal','100% real'],price:['$19.99','three easy payments of $49.99','your firstborn','a firm handshake','$4 and a gum wrapper','free* (*not free)'],slogan:['It just works. Sometimes.','Because you deserve it, probably.','Accept no substitutes. Or do.','It\'s what\'s for dinner.','We\'re not allowed to say "best."','Ask for it by name. Please.'],side:['mild screaming','seeing sounds','a sudden love of jazz','growing a second, smaller head','speaking only in questions','forgetting your own name','loose teeth','being really into crypto'],thing:['a vending machine','an aggressive goose','a wet floor with no sign','a group chat','a self-checkout machine','a guy named Kevin'],reward:['financial compensation','a coupon','a really long hug','a free soda','up to eleven dollars'],lawyer:()=>hgPick(HG_CAST)+' & '+hgPick(HG_CAST),phone:['1-800-555-0199','1-800-NENJAC-1','1-888-SUE-THEM','555-0123 (ask for Gary)','1-800-OOPSIE'],place:()=>hgPick(HG_CAST)+'\'s '+hgPick(['Pizzeria','Mattress Kingdom','Bait & Tackle','Arena','Discount Barn','Sports Bar']),street:['Route 1','Main Street','the old highway','Exit 4','behind the Walgreens'],food:['pizza','meatballs','soup of the day','breadsticks','mystery chowder','tacos'],hours:['24/7','whenever we feel like it','dawn till slightly after dawn','most days'],dealer:()=>hgPick(HG_CAST)+'\'s Used Cars',event:['MIDNIGHT MADNESS','LIQUIDATION','EVERYTHING MUST GO','WE\'RE SO SORRY','PRESIDENTS\' DAY (IN JULY)'],carprob:['is technically a boat','only goes in reverse','has a raccoon in it','was in a music video','smells like feet'],drug:['Snoozeify','Calmexa','Zentrafin','Brainsoft XR','Okayex'],cond:['Mondays','feeling things','being too awake','looking at your phone too much','vibes'],cond2:['pregnant','a Pisces','allergic to drugs','from Connecticut','reading this'],comfy:['forget your own address','sleep through your wedding','never leave the store','cry a little'],when:['Sunday!','never!','when we say so!','five minutes ago!'],psychic:['Madame Zoltara','Psychic Steve','The Great Mystico','Aunt Linda'],know:['what you did','where your keys are','your Wi-Fi password','how this ends'],candidate:()=>hgPick(HG_CAST),office:['mayor','dog catcher','city council','supreme snack commissioner','neighborhood watch captain'],opponent:()=>hgPick(HG_CAST),accuse:['wants to ban fun','has never seen a cloud','double-dips','still uses Internet Explorer','claps when the plane lands'],promise:['fill every pothole with cheese','make Fridays longer','bring back the McRib forever','do absolutely nothing, but loudly'],drink:['SKULL FUEL','Thunder Juice','Nenjac Blast','Vortex Max'],ingred:['real lightning','more caffeine than is legal','electrolytes and regret','a secret 13th herb'],noun:['chaos','noise','future','danger','color blue'],notfor:['children, pregnant women, or anyone with a heart','people who want to sleep','use as a cleaning product'],dept:['Department of Public Works','Parks Department','Bureau of Vibes','Health Department'],behav:['feeding the pigeons energy drinks','parking on the sidewalk','yelling at the fountain','taking the good shopping carts','licking the statue'],shop:()=>hgPick(['Green Dreams','The Sticky Icky Shoppe','High Times Nenjac','Blaze Station','The Dank Depot']),strain:['Purple Thunder','Nenjac Kush','Grandpa\'s Couch','Sour Diesel','Wedding Cake'],deal:['buy one get one','20% off pre-rolls','free munchies with every eighth','an ounce for the price of a slightly smaller ounce'],truck:['GRAVE DIGGER JR.','BONECRUSHER','THE DESTROYER','MOM\'S MINIVAN'],threat:['bring earplugs','sign this waiver','don\'t ask questions','prepare for the end']};
+RD_ADW.adj2=RD_ADW.adj; RD_ADW.side2=RD_ADW.side; RD_ADW.side3=RD_ADW.side; RD_ADW.food2=RD_ADW.food; RD_ADW.cond2=RD_ADW.cond2; RD_ADW.truck2=RD_ADW.truck;
+const rdAdKeys=tpl=>[...new Set((tpl.match(/\{(\w+)\}/g)||[]).map(x=>x.slice(1,-1)))];
+function rdAdRand(k){ const w=RD_ADW[k]; return typeof w==='function'?w():hgPick(w||['something']); }
+function rdAdScript(){ const A=RDP.adm, T=RD_ADT[A.t][2]; return T.replace(/\{(\w+)\}/g,(m,k)=>A.v[k]||'____').replace(/([.!?])[.!]/g,'$1'); }
+function rdAdMaker(t){ RDP.adm=RDP.adm||{t:0,v:{}}; if(t!=null){ RDP.adm.t=t; } const keys=rdAdKeys(RD_ADT[RDP.adm.t][2]); keys.forEach(k=>{ if(!RDP.adm.v[k]) RDP.adm.v[k]=rdAdRand(k); }); rdModal(rdAdMakerHTML()); }
+function rdAdMakerHTML(){ const A=RDP.adm, T=RD_ADT[A.t], keys=rdAdKeys(T[2]);
+  return `<div class="rdm-h"><h2>✍️ Ad maker</h2><button class="rdx-x" data-rx="modal">✕</button></div><p class="rdo-sub">Pick a kind of ad, fill in the blanks (or 🎲 them), then record it. You can put music under it.</p>
+    <div class="rds-chips">${RD_ADT.map((x,i)=>`<button class="${A.t===i?'on':''}" data-admt="${i}">${x[0]} ${esc(x[1])}</button>`).join('')}</div>
+    <div class="adm-grid">${keys.map(k=>`<label class="adm-f"><small>${esc(RD_ADL[k]||k)}</small><span><input class="rds-in" data-adb="${k}" value="${esc(A.v[k]||'')}" maxlength="80"><button class="rdo-btn sm" data-adr="${k}" aria-label="Random">🎲</button></span></label>`).join('')}</div>
+    <div class="rds-top"><button class="rdo-btn" data-rd="admall">🎲 Fill everything</button></div>
+    <div class="rdi-card adm-prev"><small>📜 THE SCRIPT</small><p id="admScript">${esc(rdAdScript())}</p></div>
+    <div class="rds-top"><span class="grow"></span><button class="rdo-btn go" data-rd="admrec">🎙 Record it</button></div>`; }
+
+/* ---------- 🎨 the cover art maker ---------- */
+const RD_CV_BG=[['grad','🌅 Gradient'],['sun','☀️ Sunburst'],['stripes','📼 Retro stripes'],['dots','🔴 Halftone'],['check','🏁 Checker'],['stars','✨ Stars'],['solid','⬛ Solid'],['photo','📷 Photo']];
+const RD_CV_FONT=[['Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif','Impact'],['Georgia,"Times New Roman",serif','Classy'],['"Courier New",Courier,monospace','Typewriter'],['"Comic Sans MS","Comic Sans",cursive','Comic'],['"Arial Black","Helvetica Neue",Arial,sans-serif','Chunky'],['"Brush Script MT","Segoe Script",cursive','Script'],['"Trebuchet MS",Verdana,sans-serif','Clean']];
+const RD_CV_PAL=[['#ff6b35','#2b2d42'],['#f7c548','#d7263d'],['#06d6a0','#073b4c'],['#ef476f','#ffd166'],['#8338ec','#ff006e'],['#3a86ff','#ffbe0b'],['#1b1b1b','#e9e9e9'],['#f0a23a','#5a2e0e'],['#7a6ff0','#0d0b26'],['#e2574c','#f3e9d2']];
+const RD_CV_STK=['📻','🎙','🎧','🎵','🔥','💀','👽','🍃','⭐','💥','👑','🎃','🎄','❤️','😂','🤡','🛸','🚗','🍕','📞','🌙','☢️','🦆','💿','🎸','🥁','👁','🕶'];
+function rdCovMaker(o){ const key='nenjac.cov.'+(o.id||'x'); let spec=null; try{ spec=JSON.parse(njLsG(key,'')||'null'); }catch(e){}
+  const p=RD_CV_PAL[Math.floor(Math.random()*RD_CV_PAL.length)];
+  RDP.cov=Object.assign({bg:'grad',c1:p[0],c2:p[1],title:o.title||'',sub:o.sub||'',font:0,size:1,tcol:'#ffffff',outline:true,pos:'mid',stk:[],strokes:[],brush:false,bcol:'#ffffff',bw:10,grain:true,vig:true,frame:false},spec||{},{title:spec?.title||o.title||'',sub:spec?.sub??(o.sub||'')},{o,key,photo:null});
+  rdModal(`<div class="rdm-h"><h2>🎨 Cover maker</h2><button class="rdx-x" data-rx="modal">✕</button></div>
+    <div class="rcv"><div class="rcv-l"><canvas id="rcvC" width="600" height="600"></canvas><small class="rdo-sub">Drag stickers around. Turn on ✏️ Draw to draw with your finger.</small></div>
+      <div class="rcv-r" id="rcvR"></div></div>
+    <div class="rds-top"><button class="rdo-btn" data-rcv="rand">🎲 Surprise me</button><span class="grow"></span><button class="rdo-btn" data-rx="modal">Cancel</button><button class="rdo-btn go" data-rcv="save">💾 Use this cover</button></div>`);
+  rdCovPanel(); rdCovDraw(); rdCovWire(); }
+function rdCovPanel(){ const C=RDP.cov, R=document.getElementById('rcvR'); if(!R) return;
+  R.innerHTML=`<label class="rdm-l">Background</label><div class="rds-chips">${RD_CV_BG.map(b=>b[0]==='photo'?`<label class="rdo-btn sm ${C.bg==='photo'?'on':''}">${b[1]}<input type="file" accept="image/*" data-rcvf="photo" hidden></label>`:`<button class="${C.bg===b[0]?'on':''}" data-rcvbg="${b[0]}">${b[1]}</button>`).join('')}</div>
+    <div class="rcv-row"><label>Color 1 <input type="color" data-rcvf="c1" value="${C.c1}"></label><label>Color 2 <input type="color" data-rcvf="c2" value="${C.c2}"></label><button class="rdo-btn sm" data-rcv="pal">🎨 New colors</button></div>
+    <label class="rdm-l">Title</label><input class="rds-in" data-rcvf="title" value="${esc(C.title)}" maxlength="60"><input class="rds-in" data-rcvf="sub" value="${esc(C.sub)}" maxlength="60" placeholder="Small text (like 98.7 WNJC)">
+    <div class="rds-chips">${RD_CV_FONT.map((f,i)=>`<button class="${C.font===i?'on':''}" data-rcvfont="${i}" style="font-family:${esc(f[0])}">${f[1]}</button>`).join('')}</div>
+    <div class="rcv-row"><label>Size <input type="range" min=".5" max="1.6" step=".05" value="${C.size}" data-rcvf="size"></label><label>Text <input type="color" data-rcvf="tcol" value="${C.tcol}"></label><label class="ck"><input type="checkbox" data-rcvf="outline" ${C.outline?'checked':''}> Outline</label></div>
+    <div class="rds-chips">${[['top','⬆ Top'],['mid','⏺ Middle'],['bot','⬇ Bottom']].map(([k,l])=>`<button class="${C.pos===k?'on':''}" data-rcvpos="${k}">${l}</button>`).join('')}</div>
+    <label class="rdm-l">Stickers <small>(tap to add, drag to move, tap ✕ to clear)</small></label><div class="rcv-stk">${RD_CV_STK.map(e=>`<button data-rcvstk="${e}">${e}</button>`).join('')}<button data-rcv="stkx">✕</button></div>
+    <div class="rcv-row"><button class="rdo-btn sm ${C.brush?'on go':''}" data-rcv="brush">✏️ Draw</button><input type="color" data-rcvf="bcol" value="${C.bcol}"><label>Brush <input type="range" min="2" max="40" step="1" value="${C.bw}" data-rcvf="bw"></label><button class="rdo-btn sm" data-rcv="undraw">↶ Undo line</button></div>
+    <div class="rcv-row"><label class="ck"><input type="checkbox" data-rcvf="grain" ${C.grain?'checked':''}> 📼 Old-print grain</label><label class="ck"><input type="checkbox" data-rcvf="vig" ${C.vig?'checked':''}> Dark edges</label><label class="ck"><input type="checkbox" data-rcvf="frame" ${C.frame?'checked':''}> 📻 Radio badge frame</label></div>`; }
+function rdCovDraw(cv){ cv=cv||document.getElementById('rcvC'); if(!cv) return; const C=RDP.cov, g=cv.getContext('2d'), W=cv.width, H=cv.height, rnd=rdRng(rdHash(C.c1+C.c2+C.bg));
+  g.save(); g.fillStyle=C.c2; g.fillRect(0,0,W,H);
+  if(C.bg==='grad'){ const gr=g.createLinearGradient(0,0,W*.3,H); gr.addColorStop(0,C.c1); gr.addColorStop(1,C.c2); g.fillStyle=gr; g.fillRect(0,0,W,H); }
+  if(C.bg==='solid'){ g.fillStyle=C.c1; g.fillRect(0,0,W,H); }
+  if(C.bg==='sun'){ g.translate(W/2,H*.62); for(let i=0;i<24;i++){ g.fillStyle=i%2?C.c1:C.c2; g.beginPath(); g.moveTo(0,0); g.arc(0,0,W*1.2,i*Math.PI/12,(i+1)*Math.PI/12); g.fill(); } g.setTransform(1,0,0,1,0,0); }
+  if(C.bg==='stripes'){ const gr=g.createLinearGradient(0,0,0,H); gr.addColorStop(0,C.c2); gr.addColorStop(1,C.c1); g.fillStyle=gr; g.fillRect(0,0,W,H); g.fillStyle=C.c1; for(let i=0;i<7;i++){ const y=H*.55+i*i*6+i*18; g.globalAlpha=.85; g.fillRect(0,y,W,8+i*3); } g.globalAlpha=1; g.fillStyle=C.c1; g.beginPath(); g.arc(W/2,H*.55,W*.28,Math.PI,0); g.fill(); }
+  if(C.bg==='dots'){ g.fillStyle=C.c2; g.fillRect(0,0,W,H); g.fillStyle=C.c1; for(let y=0;y<H+20;y+=20) for(let x=(y/20)%2?10:0;x<W+20;x+=20){ const r=2+8*(x/W)*(1-y/H*.5); g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } }
+  if(C.bg==='check'){ const s=60; for(let y=0;y<H;y+=s) for(let x=0;x<W;x+=s){ g.fillStyle=((x+y)/s)%2?C.c1:C.c2; g.fillRect(x,y,s,s); } }
+  if(C.bg==='stars'){ const gr=g.createRadialGradient(W/2,H/2,10,W/2,H/2,W*.8); gr.addColorStop(0,C.c1); gr.addColorStop(1,C.c2); g.fillStyle=gr; g.fillRect(0,0,W,H); g.fillStyle='#fff'; for(let i=0;i<140;i++){ g.globalAlpha=.3+rnd()*.7; g.beginPath(); g.arc(rnd()*W,rnd()*H,rnd()*2.2+.3,0,7); g.fill(); } g.globalAlpha=1; }
+  if(C.bg==='photo'&&C.photo){ const im=C.photo, s=Math.max(W/im.width,H/im.height); g.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s); }
+  /* drawing */
+  C.strokes.forEach(st=>{ g.strokeStyle=st.c; g.lineWidth=st.w; g.lineCap='round'; g.lineJoin='round'; g.beginPath(); st.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); if(st.pts.length===1) g.lineTo(st.pts[0][0]+.1,st.pts[0][1]); g.stroke(); });
+  /* stickers */
+  C.stk.forEach(s=>{ g.font=`${s.s}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText(s.e,s.x,s.y); });
+  /* title */
+  const F=RD_CV_FONT[C.font]||RD_CV_FONT[0], words=String(C.title||'').toUpperCase().split(/\s+/).filter(Boolean); let fs=Math.round(96*C.size), lines=[];
+  for(let tries=0;tries<12;tries++){ g.font=`900 ${fs}px ${F[0]}`; lines=[]; let cur=''; words.forEach(w=>{ const t=cur?cur+' '+w:w; if(g.measureText(t).width>W*.86&&cur){ lines.push(cur); cur=w; } else cur=t; }); if(cur) lines.push(cur); if(lines.length<=3&&lines.every(l=>g.measureText(l).width<=W*.9)) break; fs=Math.round(fs*.88); }
+  const lh=fs*1.02, total=lines.length*lh, y0=C.pos==='top'?70+lh/2:C.pos==='bot'?H-70-total+lh/2-(C.sub?34:0):H/2-total/2+lh/2;
+  g.textAlign='center'; g.textBaseline='middle'; lines.forEach((l,i)=>{ const y=y0+i*lh; if(C.outline){ g.lineWidth=Math.max(4,fs*.12); g.strokeStyle='rgba(0,0,0,.85)'; g.lineJoin='round'; g.strokeText(l,W/2,y); } g.fillStyle=C.tcol; g.fillText(l,W/2,y); });
+  if(C.sub){ g.font=`700 ${Math.round(30*Math.min(1.2,C.size))}px ${F[0]}`; const y=y0+lines.length*lh-lh/2+30; if(C.outline){ g.lineWidth=6; g.strokeStyle='rgba(0,0,0,.8)'; g.strokeText(C.sub,W/2,y); } g.fillStyle=C.tcol; g.fillText(C.sub,W/2,y); }
+  /* finish */
+  if(C.vig){ const gr=g.createRadialGradient(W/2,H/2,W*.35,W/2,H/2,W*.75); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(0,0,0,.55)'); g.fillStyle=gr; g.fillRect(0,0,W,H); }
+  if(C.grain){ const id=g.getImageData(0,0,W,H), d=id.data, r2=rdRng(7); for(let i=0;i<d.length;i+=4){ const n=(r2()-.5)*34; d[i]+=n; d[i+1]+=n; d[i+2]+=n; } g.putImageData(id,0,0); }
+  if(C.frame){ g.lineWidth=18; g.strokeStyle='#c8a24a'; g.strokeRect(9,9,W-18,H-18); g.lineWidth=3; g.strokeStyle='#5a3b12'; g.strokeRect(24,24,W-48,H-48); g.fillStyle='#c8a24a'; g.font='700 22px Georgia,serif'; g.textAlign='center'; g.fillText('★ NENJAC RADIO ★',W/2,H-34); }
+  g.restore(); }
+function rdCovWire(){ const cv=document.getElementById('rcvC'); if(!cv) return; const P=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]; };
+  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); const C=RDP.cov, [x,y]=P(e); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    if(C.brush){ const st={c:C.bcol,w:C.bw,pts:[[x,y]]}; C.strokes.push(st); rdCovDraw(); const mv=ev=>{ st.pts.push(P(ev)); rdCovDraw(); }, up=()=>{ cv.removeEventListener('pointermove',mv); cv.removeEventListener('pointerup',up); }; cv.addEventListener('pointermove',mv); cv.addEventListener('pointerup',up); return; }
+    const s=[...C.stk].reverse().find(s=>Math.hypot(s.x-x,s.y-y)<s.s*.6); if(!s) return; const dx=s.x-x, dy=s.y-y; const mv=ev=>{ const [a,b]=P(ev); s.x=a+dx; s.y=b+dy; rdCovDraw(); }, up=()=>{ cv.removeEventListener('pointermove',mv); cv.removeEventListener('pointerup',up); }; cv.addEventListener('pointermove',mv); cv.addEventListener('pointerup',up); });
+  cv.addEventListener('wheel',e=>{ const C=RDP.cov, [x,y]=P(e), s=[...C.stk].reverse().find(s=>Math.hypot(s.x-x,s.y-y)<s.s*.6); if(!s) return; e.preventDefault(); s.s=Math.max(30,Math.min(400,s.s*(e.deltaY<0?1.1:.9))); rdCovDraw(); },{passive:false}); }
+async function rdCovSave(){ const C=RDP.cov, cv=document.createElement('canvas'); cv.width=cv.height=600; rdCovDraw(cv); const sm=document.createElement('canvas'); sm.width=sm.height=400; sm.getContext('2d').drawImage(cv,0,0,400,400); const url=sm.toDataURL('image/jpeg',.86);
+  try{ const {o,key,photo,...spec}=C; njLsS(key,JSON.stringify({...spec,strokes:spec.strokes.slice(-60)})); }catch(e){}
+  const o=C.o; if(o.kind==='show'){ const s=RD.lib.shows[o.id]; if(s){ s.cover=url; rdTouch(s); await rdCommit(); } rdModalClose(); toast('🎨 New cover','good'); return; }
+  if(o.kind==='song'){ const it=RD.lib.items[o.id]; if(it){ it.art=url; rdTouch(it); await rdCommit(); } return rdSongEdit(o.id); } }
+
+/* ---------- clicks + inputs for all of the above ---------- */
+async function rdClick99(e,t,g){
+  const ri=g('data-rditem'); if(ri){ rdItemEdit(ri); return true; }
+  const sp=g('data-rdsongpl'); if(sp){ let ids; if(sp==='__all') ids=rdShuf(rdSongs().map(s=>s.id),rdRng(Date.now())); else { const art=t.closest('[data-art]')?.dataset.art; ids=rdSongs().filter(s=>!art||(s.artist||'Unknown artist')===art).map(s=>s.id); if(!ids.includes(sp)) ids=[sp]; } document.getElementById('rdModal')?.remove(); if(RDP.tab!=='listen'){ RDP.tab='listen'; rdPaint(); } await rpOd(ids,Math.max(0,ids.indexOf(sp))); return true; }
+  const vx=g('data-rdvx'); if(vx!=null){ RR.vx=vx; RR.pt=+(t.closest('[data-pt]')?.dataset.pt||0); document.querySelectorAll('#rdRecVx button').forEach(b=>b.classList.toggle('on',b.dataset.rdvx===vx)); const r=document.querySelector('[data-rdf="recpt"]'); if(r) r.value=RR.pt; const l=document.getElementById('rdRecPtL'); if(l) l.textContent=(RR.pt>0?'+':'')+RR.pt+' semitones'; return true; }
+  const bed=g('data-rdbed'); if(bed!=null){ RR.bed=bed; document.querySelectorAll('#rdRecBed button').forEach(b=>b.classList.toggle('on',b.dataset.rdbed===bed)); return true; }
+  const hol=g('data-rdhol'); if(hol!=null){ RR.hol=t.closest('[data-v]').dataset.v; document.querySelectorAll('#rdRecHol button').forEach(b=>b.classList.toggle('on',b.dataset.v===RR.hol)); return true; }
+  const so=RDP.songEd&&RD.lib.items[RDP.songEd]; const sst=g('data-rdsst'), srot=g('data-rdsrot'), shol=g('data-rdshol');
+  if(so&&(sst!=null||srot||shol!=null)){ if(sst!=null) so.station=sst||null; if(srot) so.rot=+srot; if(shol!=null) so.hol=t.closest('[data-v]').dataset.v||''; rdTouch(so); await rdCommit(); rdSongEdit(so.id); return true; }
+  const ie=RDP.itEd&&RD.lib.items[RDP.itEd]; const ist=g('data-rdist'), ihol=g('data-rdihol');
+  if(ie&&(ist!=null||ihol!=null)){ if(ist!=null) ie.station=ist||null; if(ihol!=null) ie.hol=t.closest('[data-v]').dataset.v||''; rdTouch(ie); await rdCommit(); rdItemEdit(ie.id); return true; }
+  const admt=g('data-admt'); if(admt!=null){ rdAdMaker(+admt); return true; }
+  const adr=g('data-adr'); if(adr){ RDP.adm.v[adr]=rdAdRand(adr); const i=document.querySelector(`[data-adb="${adr}"]`); if(i) i.value=RDP.adm.v[adr]; const p=document.getElementById('admScript'); if(p) p.textContent=rdAdScript(); return true; }
+  const bg=g('data-rcvbg'); if(bg){ RDP.cov.bg=bg; rdCovPanel(); rdCovDraw(); return true; }
+  const fo=g('data-rcvfont'); if(fo!=null){ RDP.cov.font=+fo; rdCovPanel(); rdCovDraw(); return true; }
+  const po=g('data-rcvpos'); if(po){ RDP.cov.pos=po; rdCovPanel(); rdCovDraw(); return true; }
+  const stk=g('data-rcvstk'); if(stk){ const C=RDP.cov; C.stk.push({e:stk,x:120+Math.random()*360,y:120+Math.random()*360,s:110}); if(C.stk.length>12) C.stk.shift(); rdCovDraw(); return true; }
+  const cv=g('data-rcv'); if(cv){ const C=RDP.cov;
+    if(cv==='save'){ await rdCovSave(); return true; } if(cv==='stkx'){ C.stk=[]; rdCovDraw(); return true; } if(cv==='brush'){ C.brush=!C.brush; rdCovPanel(); return true; } if(cv==='undraw'){ C.strokes.pop(); rdCovDraw(); return true; }
+    if(cv==='pal'){ const p=hgPick(RD_CV_PAL); C.c1=p[0]; C.c2=p[1]; rdCovPanel(); rdCovDraw(); return true; }
+    if(cv==='rand'){ const p=hgPick(RD_CV_PAL); Object.assign(C,{c1:p[0],c2:p[1],bg:hgPick(RD_CV_BG.filter(b=>b[0]!=='photo'))[0],font:Math.floor(Math.random()*RD_CV_FONT.length),pos:hgPick(['top','mid','bot']),tcol:hgPick(['#ffffff','#ffe066','#111111',p[0]]),outline:Math.random()<.7,grain:Math.random()<.7,vig:Math.random()<.6,frame:Math.random()<.2,stk:[]}); const n=Math.floor(Math.random()*3); for(let i=0;i<n;i++) C.stk.push({e:hgPick(RD_CV_STK),x:100+Math.random()*400,y:100+Math.random()*400,s:80+Math.random()*90}); rdCovPanel(); rdCovDraw(); return true; } }
+  const a=g('data-rd'); if(!a) return false;
+  if(a==='admaker'){ rdAdMaker(); return true; } if(a==='admall'){ RDP.adm.v={}; rdAdMaker(); return true; }
+  if(a==='admrec'){ const A=RDP.adm, k=['product','lawyer','place','dealer','drug','psychic','candidate','drink','dept','shop','truck'].find(k=>A.v[k]&&rdAdKeys(RD_ADT[A.t][2]).includes(k)); rdRecOpen('ad',{title:(A.v[k]||RD_ADT[A.t][1]).slice(0,120),script:rdAdScript(),bed:RD_ADT[A.t][1]==='Public service announcement'?'':'sitcom'}); return true; }
+  if(a==='covmake'){ e.preventDefault(); const s=RD.lib.shows[RDP.view]; if(!s) return true; const st=RD.lib.stations[s.station]; rdCovMaker({kind:'show',id:s.id,title:s.name,sub:st?rdFreq(st.freq)+' '+st.name:''}); return true; }
+  if(a==='songcov'){ const s=RD.lib.items[RDP.songEd]; if(!s) return true; rdCovMaker({kind:'song',id:s.id,title:s.title,sub:s.artist||''}); return true; }
+  if(a==='songnoart'){ const s=RD.lib.items[RDP.songEd]; if(s){ s.art=''; rdTouch(s); await rdCommit(); rdSongEdit(s.id); } return true; }
+  if(a==='songrec'){ edOpen(null,{}).then(()=>{ EDX.p.show='__song'; EDX.p.name='New song'; const n=document.getElementById('edName'); if(n) n.value='New song'; const sel=document.getElementById('edShow'); if(sel) sel.value='__song'; edSave(); }); return true; }
+  if(a==='vxhear'){ if(!RR.blob) return toast('Record something first'),true; const msg=document.getElementById('rdRecMsg'); try{ const b=await rdRecProcess(RR.blob,msg); if(msg) msg.textContent=''; const P=document.getElementById('rdRecPrev'); if(P){ P.innerHTML=`<audio controls autoplay src="${URL.createObjectURL(b)}"></audio>`; } }catch(x){ if(msg) msg.textContent='⚠️ '+(x.message||x); } return true; }
+  return false; }
+async function rdInput99(e,t,f){
+  if(f==='songup'&&e.type==='change'){ await rdSongUpload(t.files); return true; }
+  if(f==='songq'&&e.type==='input'){ RDP.songQ=t.value; const pos=t.selectionStart; rdPaint(); const n=document.querySelector('[data-rdf="songq"]'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } return true; }
+  if(f==='recpt'){ RR.pt=+t.value; const l=document.getElementById('rdRecPtL'); if(l) l.textContent=(RR.pt>0?'+':'')+RR.pt+' semitones'; return true; }
+  if(f==='aimon'&&e.type==='change'){ njLsS('nenjac.rdAim',t.checked); if(!t.checked) rdAimClear(); return true; }
+  if(f==='fakehol'&&e.type==='change'){ RD.fakeHol=t.value?t.value:null; RD.cache={}; rdChanged(); toast(t.value?'🎄 Holiday preview on (this device only, until you reload)':'Holiday preview off'); return true; }
+  const sf=t.dataset.rdsf, so=RDP.songEd&&RD.lib.items[RDP.songEd];
+  if(sf&&so){ if(sf==='art'&&e.type==='change'){ const file=t.files[0]; if(!file) return true; try{ so.art=await rdThumb(file,400); rdTouch(so); await rdCommit(); rdSongEdit(so.id); }catch(x){ toast('Couldn\'t read that picture','bad'); } return true; }
+    if(sf==='exp'){ so.exp=t.checked?1:0; rdTouch(so); await rdCommit(); return true; }
+    if(e.type==='change'){ so[sf]=t.value.trim().slice(0,sf==='notes'?200:120); if(sf==='title'&&!so.title) so.title='Untitled'; rdTouch(so); await rdCommit(); } return true; }
+  const iff=t.dataset.rdif, ie=RDP.itEd&&RD.lib.items[RDP.itEd]; if(iff&&ie){ if(e.type==='change'){ ie[iff]=t.value.trim().slice(0,120)||(iff==='title'?'Untitled':''); rdTouch(ie); await rdCommit(); } return true; }
+  const ab=t.dataset.adb; if(ab&&RDP.adm){ RDP.adm.v[ab]=t.value; const p=document.getElementById('admScript'); if(p) p.textContent=rdAdScript(); return true; }
+  const cf=t.dataset.rcvf; if(cf&&RDP.cov){ const C=RDP.cov; if(cf==='photo'){ if(e.type!=='change') return true; const file=t.files[0]; if(!file) return true; const im=new Image(); im.onload=()=>{ C.photo=im; C.bg='photo'; rdCovPanel(); rdCovDraw(); }; im.src=URL.createObjectURL(file); return true; }
+    C[cf]=t.type==='checkbox'?t.checked:(cf==='size'||cf==='bw')?+t.value:t.value; rdCovDraw(); return true; }
+  return false; }
+function rdSetup99HTML(){ return `<div class="rdset-more"><h3 class="rdo-h">More settings</h3>
+  <label class="ck"><input type="checkbox" data-rdf="aimon" ${njLsG('nenjac.rdAim',true)!==false?'checked':''}> 🏃 My away message shows what I'm listening to <small>(only when you haven't set your own status)</small></label>
+  <label class="rdm-l">🎄 Holiday preview <small>(this device only; see what a holiday sounds like)</small></label><select class="rds-in" data-rdf="fakehol"><option value="">Off: use today's real date</option>${RD_HOL.map(h=>`<option value="${h[0]}" ${RD.fakeHol===h[0]?'selected':''}>${h[1]} ${esc(h[2])} (${esc(RD_HOL_WHEN[h[0]])})</option>`).join('')}</select></div>`; }
+
+/* ---------- 🏃 away message: what you're listening to ---------- */
+const RDAIM={last:'',at:0};
+function rdAimText(){ if(!RDP.on||!RDP.cur||!RDP.a||RDP.a.paused) return ''; const it=RDP.cur.id&&RD.lib.items[RDP.cur.id];
+  if(RDP.mode==='od'){ if(!it) return ''; if(it.kind==='song') return `"${it.title}" by ${it.artist||'someone'}`; const sh=RD.lib.shows[it.show]; return sh?`${sh.name}: ${it.title}`:it.title; }
+  if(!RDP.st) return ''; const st=rdFreq(RDP.st.freq)+' '+RDP.st.name, T=rdSegTitle(RDP.cur);
+  if(T.song) return `"${T.song.title}" by ${T.song.artist||'someone'} on ${st}`; if(RDP.cur.k==='ep') return `${T.show} on ${st}`; return st; }
+function rdAimClear(){ try{ const p=njMeReg(); if(p&&p.status&&p.status.auto){ p.status=null; NJP.save(); try{ lvBeatPos(); }catch(e){} } }catch(e){} RDAIM.last=''; }
+function rdAimTick(){ try{ if(typeof njMeReg!=='function') return; if(njLsG('nenjac.rdAim',true)===false) return; const p=njMeReg(); if(!p) return; const mine=p.status&&p.status.text&&(!p.status.until||Date.now()<p.status.until)?p.status:null;
+    if(mine&&!mine.auto) return; const t=rdAimText(); if(!t){ if(mine&&mine.auto) rdAimClear(); return; }
+    const text=('Listening to '+t).slice(0,60); if(text===RDAIM.last&&Date.now()-RDAIM.at<5*60e3) return; RDAIM.last=text; RDAIM.at=Date.now();
+    p.status={ico:'📻',text,until:Date.now()+9*60e3,at:Date.now(),auto:1}; NJP.save(); try{ lvBeatPos(); }catch(e){} }catch(e){} }
+setInterval(rdAimTick,20e3); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') setTimeout(rdAimTick,100); });
+
+/* ===================================================================
+   🎤 EDITOR: pitch + voice changer per clip, 🦆 auto-ducking per track
+   =================================================================== */
+const ED_VX=[['','🙂','Normal',0],['chip','🐿','Chipmunk',8],['deep','🗿','Deep',-5],['giant','🦍','Giant',-12],['demon','😈','Demon',-7],['old','👴','Old man',-2],['robot','🤖','Robot',0],['walkie','📟','Walkie-talkie',0],['water','🌊','Underwater',0],['alien','👽','Alien',4]];
+const edRate=c=>c.sp&&c.pt?Math.pow(2,c.pt/12):1;
+const edPKey=c=>`${c.a}|${c.pt||0}|${c.sp?1:0}|${c.vx||''}`;
+function edBuf(c){ if(!c.pt&&!c.vx) return EDX.A.get(c.a)||null; return EDX.P.get(edPKey(c))||EDX.A.get(c.a)||null; }
+async function edEnsure(c){ if(!c.pt&&!c.vx) return; const k=edPKey(c); if(EDX.P.has(k)) return; EDX.Pp=EDX.Pp||new Map(); if(!EDX.Pp.has(k)) EDX.Pp.set(k,(async()=>{ const A=EDX.A.get(c.a)||await edLoadAsset(c.a); if(!A) return; const b=await edProc(A.buf,c.pt||0,c.sp,c.vx||''); EDX.P.set(k,edPeaks(b)); })().finally(()=>EDX.Pp.delete(k))); return EDX.Pp.get(k); }
+async function edEnsureAll(){ if(!EDX.p) return; const L=EDX.p.tracks.flatMap(t=>t.clips).filter(c=>(c.pt||c.vx)&&!EDX.P.has(edPKey(c))); if(!L.length) return; edMsg('🎤 Working on the voices…'); for(const c of L){ try{ await edEnsure(c); }catch(e){ console.warn('voice',e); } } edMsg(''); }
+function edVoiceTag(c){ if(!c.pt&&!c.vx) return ''; const v=ED_VX.find(x=>x[0]===(c.vx||'')); return ` 🎤${c.vx&&v?v[1]:''}${c.pt?(c.pt>0?' +':' ')+c.pt:''}`; }
+function edVoicePop(){ const x=EDX.sel&&edClip(EDX.sel); const P=document.getElementById('edPop'); if(!P) return; if(!x){ toast('Tap a clip first, then 🎤 Voice'); return; } const c=x.c, b=document.querySelector('[data-ed="voice"]')?.getBoundingClientRect()||{left:100,bottom:120};
+  P.hidden=false; P.style.left=Math.max(8,Math.min(innerWidth-290,b.left-60))+'px'; P.style.top=(b.bottom+6)+'px';
+  P.innerHTML=`<b>🎤 Voice · ${esc(x.t.name)}</b><div class="edx-pg vx">${ED_VX.map(v=>`<button class="${(c.vx||'')===v[0]?'on':''}" data-edvx="${v[0]}" data-pt="${v[3]}">${v[1]} ${esc(v[2])}</button>`).join('')}</div>
+    <label>Pitch<input type="range" min="-12" max="12" step="1" value="${c.pt||0}" data-edvp><small>${(c.pt||0)>0?'+':''}${c.pt||0} semitones</small></label>
+    <label class="ck"><input type="checkbox" data-edvs ${c.sp?'checked':''}> 📼 Speed changes too (tape-style: higher = faster)</label>
+    <div class="edx-pg"><button data-ed="vxall">Use on the whole track</button><button data-ed="vxreset">Reset</button></div><button class="edx-b" data-ed="popx">Done</button>`; }
+async function edApplyVoice(list,n){ edSnap(); edMsg('🎤 Changing the voice…'); for(const c of list){ const r0=edRate(c); Object.assign(c,n); if(!c.pt) delete c.pt; if(!c.vx) delete c.vx; if(!c.sp) delete c.sp; const k=r0/edRate(c); if(k!==1){ c.off*=k; c.len*=k; c.fi*=k; c.fo*=k; }
+    try{ await edEnsure(c); }catch(e){ toast('⚠️ '+(e.message||e),'bad'); } const d=edDurC(c); if(d&&c.off+c.len>d) c.len=Math.max(.05,d-c.off); }
+  edMsg(''); edSave(); edPaint(); if(EDX.playing) edPlay(true); }
+async function edClick99(e,t,g,P){ const vx=g('data-edvx'); const x=EDX.sel&&edClip(EDX.sel);
+  if(vx!=null&&x){ await edApplyVoice([x.c],{vx,pt:+(t.closest('[data-pt]')?.dataset.pt||0)}); edVoicePop(); return true; }
+  const a=g('data-ed'); if(a==='voice'){ edVoicePop(); return true; }
+  if(a==='vxall'&&x){ await edApplyVoice(x.t.clips,{vx:x.c.vx||'',pt:x.c.pt||0,sp:x.c.sp||0}); toast('🎤 Whole track changed','good'); edVoicePop(); return true; }
+  if(a==='vxreset'&&x){ await edApplyVoice([x.c],{vx:'',pt:0,sp:0}); edVoicePop(); return true; }
+  return false; }
+async function edInput99(e,t){ const x=EDX.sel&&edClip(EDX.sel);
+  if(t.hasAttribute('data-edvp')){ const sm=t.nextElementSibling; if(sm) sm.textContent=(+t.value>0?'+':'')+t.value+' semitones'; if(e.type==='change'&&x) await edApplyVoice([x.c],{pt:+t.value}); return true; }
+  if(t.hasAttribute('data-edvs')){ if(x) await edApplyVoice([x.c],{sp:t.checked?1:0}); return true; }
+  return false; }
+/* pitch: resample, then stretch back to the same length (WSOLA) so the speed stays put */
+async function edPitch(buf,pt,sp){ if(!pt) return buf; const r=Math.pow(2,pt/12), sr=buf.sampleRate, ch=buf.numberOfChannels, n1=Math.max(1,Math.ceil(buf.length/r));
+  const oc=new OfflineAudioContext(ch,n1,sr), s=oc.createBufferSource(); s.buffer=buf; s.playbackRate.value=r; s.connect(oc.destination); s.start(0); const R=await oc.startRendering(); if(sp) return R;
+  await new Promise(res=>setTimeout(res,0)); const out=edStretch(Array.from({length:ch},(_,c)=>R.getChannelData(c)),buf.length,sr);
+  const B=new AudioBuffer({length:buf.length,numberOfChannels:ch,sampleRate:sr}); out.forEach((d,c)=>B.copyToChannel(d,c)); return B; }
+function edStretch(chs,outLen,sr){ const inLen=chs[0].length, N=Math.max(64,Math.round(sr*.04)&~1), Hs=N>>1, tol=Math.round(sr*.012), alpha=inLen/outLen;
+  const win=new Float32Array(N); for(let i=0;i<N;i++) win[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  let mono=chs[0]; if(chs.length>1){ mono=new Float32Array(inLen); chs.forEach(d=>{ for(let i=0;i<inLen;i++) mono[i]+=d[i]/chs.length; }); }
+  const out=chs.map(()=>new Float32Array(outLen+N)), norm=new Float32Array(outLen+N); let prev=0;
+  const corr=(a,b,step)=>{ let v=0; for(let i=0;i<Hs;i+=step){ const x=a+i, y=b+i; if(x>=inLen||y>=inLen) break; v+=mono[x]*mono[y]; } return v; };
+  for(let so=0,k=0;so<outLen;so+=Hs,k++){ const nominal=Math.round(k*Hs*alpha); let best=nominal;
+    if(k>0){ const nat=prev+Hs, lo=Math.max(0,nominal-tol), hi=Math.min(inLen-N,nominal+tol);
+      if(hi>lo&&nat<inLen){ let bv=-Infinity; for(let c=lo;c<=hi;c+=4){ const v=corr(nat,c,4); if(v>bv){ bv=v; best=c; } } const c0=best; bv=-Infinity; for(let c=Math.max(lo,c0-3);c<=Math.min(hi,c0+3);c++){ const v=corr(nat,c,2); if(v>bv){ bv=v; best=c; } } } }
+    best=Math.max(0,Math.min(Math.max(0,inLen-1),best)); prev=best;
+    for(let ci=0;ci<chs.length;ci++){ const d=chs[ci], o=out[ci]; for(let i=0;i<N;i++){ const x=best+i; if(x>=inLen) break; o[so+i]+=d[x]*win[i]; } }
+    for(let i=0;i<N;i++) norm[so+i]+=win[i]; }
+  return out.map(o=>{ const r=new Float32Array(outLen); for(let i=0;i<outLen;i++){ const n=norm[i]; r[i]=n>.05?o[i]/n:o[i]; } return r; }); }
+async function edVoiceFx(buf,vx){ if(!vx) return buf; const sr=buf.sampleRate, ch=buf.numberOfChannels, tail=vx==='demon'?.8:vx==='walkie'?.35:.06, len=buf.length+Math.round(tail*sr), oc=new OfflineAudioContext(ch,len,sr), dur=buf.duration;
+  const s=oc.createBufferSource(); s.buffer=buf; const out=oc.createGain(); out.connect(oc.destination); let node=s;
+  const C=x=>{ node.connect(x); node=x; return x; }, F=(type,f,q=.7,gn=0)=>{ const b=oc.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; b.gain.value=gn; return C(b); };
+  const Dst=amt=>{ const w=oc.createWaveShaper(), cv=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/511.5-1; cv[i]=Math.tanh(x*amt)/Math.tanh(amt); } w.curve=cv; return C(w); };
+  const lfo=(f,depth,target,type='sine')=>{ const o=oc.createOscillator(); o.type=type; o.frequency.value=f; const g=oc.createGain(); g.gain.value=depth; o.connect(g); g.connect(target); o.start(0); return o; };
+  const noise=(gain,hp)=>{ const n=oc.createBuffer(1,len,sr), d=n.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; const ns=oc.createBufferSource(); ns.buffer=n; const f=oc.createBiquadFilter(); f.type='highpass'; f.frequency.value=hp; const g=oc.createGain(); g.gain.value=gain; ns.connect(f); f.connect(g); g.connect(out); ns.start(0); return g; };
+  if(vx==='chip'){ F('lowshelf',220,.7,-6); F('highshelf',3000,.7,4); }
+  if(vx==='deep'){ F('lowshelf',180,.7,5); F('highshelf',5200,.7,-3); }
+  if(vx==='giant'){ F('lowshelf',140,.7,7); F('lowpass',4800,.7); const dl=oc.createDelay(.2); dl.delayTime.value=.045; const g=oc.createGain(); g.gain.value=.35; node.connect(dl); dl.connect(g); g.connect(out); }
+  if(vx==='demon'){ F('lowshelf',160,.7,8); Dst(2.6); F('lowpass',4200,.7); const dl=oc.createDelay(1), fb=oc.createGain(), lp=oc.createBiquadFilter(); dl.delayTime.value=.14; fb.gain.value=.35; lp.type='lowpass'; lp.frequency.value=1500; node.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(out); }
+  if(vx==='old'){ const dl=oc.createDelay(.05); dl.delayTime.value=.006; lfo(5.5,.0022,dl.delayTime); C(dl); F('highpass',160,.7); F('peaking',1400,1,4); }
+  if(vx==='robot'){ const rm=oc.createGain(); rm.gain.value=0; lfo(55,1,rm.gain); C(rm); F('highpass',120,.7); const dl=oc.createDelay(.05), fb=oc.createGain(); dl.delayTime.value=.009; fb.gain.value=.5; node.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(out); const mk=oc.createGain(); mk.gain.value=1.6; C(mk); }
+  if(vx==='walkie'){ F('highpass',520,.9); F('lowpass',2700,.9); Dst(4.5); F('peaking',1500,1.3,5); const g=oc.createGain(); g.gain.value=.7; C(g); noise(.015,2500); const sq=noise(0,1200); sq.gain.setValueAtTime(0,dur+.02); sq.gain.linearRampToValueAtTime(.25,dur+.04); sq.gain.setValueAtTime(.25,dur+.2); sq.gain.linearRampToValueAtTime(0,dur+.24); }
+  if(vx==='water'){ const lp=F('lowpass',650,2.5); lfo(.6,280,lp.frequency); const dl=oc.createDelay(.05); dl.delayTime.value=.01; lfo(2.8,.004,dl.delayTime); C(dl); const g=oc.createGain(); g.gain.value=1.4; C(g); }
+  if(vx==='alien'){ const dry=oc.createGain(); dry.gain.value=.6; node.connect(dry); dry.connect(out); const rm=oc.createGain(); rm.gain.value=0; lfo(420,1,rm.gain); node.connect(rm); const wet=oc.createGain(); wet.gain.value=.45; rm.connect(wet); node=wet; const dl=oc.createDelay(.05); dl.delayTime.value=.004; lfo(9,.0009,dl.delayTime); dry.disconnect(); dry.connect(dl); dl.connect(out); }
+  node.connect(out); s.start(0); const r=await oc.startRendering(); let pk=0; for(let c=0;c<r.numberOfChannels;c++){ const d=r.getChannelData(c); for(let i=0;i<d.length;i+=3) pk=Math.max(pk,Math.abs(d[i])); }
+  if(pk>.98) for(let c=0;c<r.numberOfChannels;c++){ const d=r.getChannelData(c); for(let i=0;i<d.length;i++) d[i]*=.97/pk; } return r; }
+async function edProc(buf,pt,sp,vx){ let b=await edPitch(buf,pt,sp); b=await edVoiceFx(b,vx); return b; }
+/* 🦆 ducking: when any other (non-ducked) track has sound, ducked tracks dip */
+function edDuckPlan(){ const p=EDX.p, anySolo=p.tracks.some(t=>t.solo), on=t=>!t.mute&&(!anySolo||t.solo); if(!p.tracks.some(t=>t.fx.duck&&on(t))) return null;
+  const R=20, n=Math.ceil(edEnd()*R)+2, act=new Uint8Array(n);
+  p.tracks.filter(t=>!t.fx.duck&&on(t)).forEach(t=>t.clips.forEach(c=>{ const A=edBuf(c); if(!A) return; for(let i=Math.max(0,Math.floor(c.t*R));i<Math.ceil((c.t+c.len)*R)&&i<n;i++){ const tt=i/R-c.t+c.off, j0=Math.floor(tt*A.pps), j1=Math.ceil((tt+1/R)*A.pps); let m=0; for(let j=Math.max(0,j0);j<j1&&j<A.pk.length;j++) if(A.pk[j]>m) m=A.pk[j]; if(m*(c.g||1)*t.vol>.05) act[i]=1; } }));
+  const runs=[]; let s=-1; for(let i=0;i<=n;i++){ const v=i<n&&act[i]; if(v&&s<0) s=i; if(!v&&s>=0){ runs.push([s/R,i/R+.25]); s=-1; } }
+  const M=[]; runs.forEach(r=>{ const l=M[M.length-1]; if(l&&r[0]-l[1]<.45) l[1]=Math.max(l[1],r[1]); else M.push(r); }); return M; }
+function edDuckApply(G,runs,from,when,db){ const lo=Math.pow(10,-(+db||12)/20); G.setValueAtTime(1,when);
+  runs.forEach(([a,b])=>{ if(b<=from) return; const ta=when+(a-from), tb=when+(b-from); if(a<=from) G.setValueAtTime(lo,when); else G.setTargetAtTime(lo,Math.max(when,ta-.06),.05); G.setTargetAtTime(1,Math.max(when,tb),.22); }); }
+
+/* ===================================================================
+   🔁 IMPROV: retake any line (during recording or after you finish)
+   =================================================================== */
+function impRetake(id){ const s=HG.s; if(!s||!id) return; const it=impLines(s).find(l=>l.id===id); if(!it) return; if(s.mode==='pass'&&!HG.host) return toast('In one-phone mode, the host\'s phone does retakes');
+  IMP.redo=true; IMP.lastMine=id; IMP.redoWho=it.who+'\'s'; IMP.who=it.who; njLsS('nenjac.impWho',IMP.who); IMP.rtPend=1;
+  if(s.phase==='rec'){ toast(`🔁 Your next line replaces ${it.who}'s line${it.text?` ("${it.text.slice(0,40)}${it.text.length>40?'…':''}")`:''}. The old take goes in the blooper reel.`); try{ HGG.im.update(s,document.getElementById('njhBody')); }catch(e){} return impMicUI(); }
+  document.getElementById('imRetake')?.remove(); const B=document.getElementById('njhBody'); if(!B) return;
+  B.insertAdjacentHTML('afterbegin',`<div class="njh-retake" id="imRetake"><div class="njh-row tight"><b class="grow">🔁 Retake ${esc(it.who)}'s line</b><button class="njh-chip" data-h="rtx">Cancel</button></div>${it.text?`<p class="njh-sub">"${esc(it.text)}"</p>`:''}<div class="njh-imlive" id="imLive"></div><button class="njh-mic" id="imMic"><span class="njh-mici">🎙</span><span class="njh-micl" id="imMicL">Hold to talk</span><small id="imMicS">or tap once, talk, tap again</small></button><p class="njh-sub">The new take drops in exactly where the old one was. The old one goes in the blooper reel.</p></div>`);
+  impWireMic(document.getElementById('imMic')); impMicUI(); B.scrollTop=0; }
+{ const _c=HGG.im.click; HGG.im.click=function(a,el){ if(a==='retake') return impRetake(el.closest('[data-imid]')?.dataset.imid); if(a==='rtx'){ IMP.redo=false; IMP.redoWho=''; IMP.rtPend=0; document.getElementById('imRetake')?.remove(); impMicUI(); return; } return _c.call(this,a,el); }; }
+setInterval(()=>{ if(IMP.rtPend&&!IMP.redo&&!IREC.on){ IMP.rtPend=0; document.getElementById('imRetake')?.remove(); toast('🔁 Retake swapped in','good'); } },500);
+/* the Hangout opens on top of the radio window (the radio keeps playing in the mini player) */
+{ const _o=hgOpen; hgOpen=function(){ try{ if(rdOpenNow()) rdClose(); }catch(e){} return _o.apply(this,arguments); }; }
+
+/* ===================================================================
+   [6.8] 🪞 KIT MIRROR: make a left-facing PNG out of a right-facing one
+   (and the other way around) with one click. Works on single faces, a
+   whole character ("fill in the missing sides"), or the whole kit.
+   Props and backgrounds can be flipped too (makes a _flipped copy).
+   =================================================================== */
+const KIT_OPP={left:'right',right:'left'};
+function kitMirrorName(p){ const k=kitParse(p); if(k&&k.folder&&KIT_OPP[k.face]) return `Characters/${k.char}/${kitName(k.char,k.expr,KIT_OPP[k.face],k.open)}`;
+  if(k) return null; const dir=p.split('/').slice(0,-1).join('/'), f=p.split('/').pop(), m=f.match(/^(.*?)(\.\w+)$/); if(!m) return null; const stem=m[1];
+  const sw=stem.replace(/(^|[_\- ])(left|right)(?=$|[_\- ])/i,(x,a,b)=>a+(b.toLowerCase()==='left'?'right':'left')); return dir+'/'+(sw!==stem?sw:/_flipped$/i.test(stem)?stem.replace(/_flipped$/i,''):stem+'_flipped')+m[2]; }
+async function kitMirrorBlob(f){ const im=await kitImgEl(kitUrl(f)), c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; const g=c.getContext('2d'); g.translate(c.width,0); g.scale(-1,1); g.drawImage(im,0,0);
+  const png=/\.png$/i.test(f.p); return {blob:await new Promise(res=>c.toBlob(res,png?'image/png':'image/jpeg',.92)),w:c.width,h:c.height}; }
+/* mirror one file; with its _open twin too if there is one */
+async function kitMirrorOne(p,{ask=true,quiet=false}={}){ const F=kitFiles(), f=F.get(p), to=kitMirrorName(p); if(!f||!to) return 0;
+  if(F.has(to)&&ask&&!confirm(`${to.split('/').pop()} already exists. Replace it with a mirrored copy of ${p.split('/').pop()}?`)) return 0;
+  const m=await kitMirrorBlob(f); await kitPut(to,m.blob,{w:m.w,h:m.h}); let n=1;
+  const k=kitParse(p); if(k&&k.folder&&!k.open){ const op=kitOpenName(p); if(op&&F.has(op)){ const to2=kitMirrorName(op); if(to2&&(!F.has(to2)||!ask||confirm(`Also mirror the talking (_open) version into ${to2.split('/').pop()}?`))){ const m2=await kitMirrorBlob(F.get(op)); await kitPut(to2,m2.blob,{w:m2.w,h:m2.h}); n++; } } }
+  if(!quiet){ njAct({kind:'kit',verb:'add',n,list:[to.split('/').pop()],ref:'kit',merge:true}); save(); syncSoon(1500); toast(`🪞 Made ${to.split('/').pop()}${n>1?' (+ its _open version)':''}`,'good'); kitRender(); } return n; }
+/* every left without a right (and the other way), for one character or all of them */
+function kitMissingSides(char){ const F=kitFiles(), out=[]; for(const f of F.values()){ const k=kitParse(f.p); if(!k||!k.folder||!KIT_OPP[k.face]) continue; if(char&&k.char!==char) continue; const to=kitMirrorName(f.p); if(to&&!F.has(to)) out.push(f.p); } return out; }
+async function kitFillSides(char){ const L=kitMissingSides(char); if(!L.length) return toast(char?`${char} already has both sides of every face 👍`:'Every left face already has a right one (and the other way around) 👍');
+  if(!confirm(`Make ${L.length} mirrored face${L.length===1?'':'s'}${char?' for '+char:''}?\n\n`+L.slice(0,12).map(p=>'🪞 '+p.split('/').pop()+'  →  '+kitMirrorName(p).split('/').pop()).join('\n')+(L.length>12?`\n…and ${L.length-12} more`:''))) return;
+  const t=toast(`🪞 Mirroring ${L.length}…`); let n=0; for(const p of L){ try{ const F=kitFiles(); if(F.has(kitMirrorName(p))) continue; const f=F.get(p), m=await kitMirrorBlob(f); await kitPut(kitMirrorName(p),m.blob,{w:m.w,h:m.h}); n++; }catch(e){ console.warn('mirror',p,e); } }
+  njAct({kind:'kit',verb:'add',n,list:L.slice(0,8).map(p=>kitMirrorName(p).split('/').pop()),ref:'kit',merge:false}); save(); syncSoon(1500); toast(`🪞 Made ${n} mirrored face${n===1?'':'s'}`,'good'); kitRender(); }
+/* buttons: 🪞 on every face that can flip, on each character card, and up top */
+function kitMirrorDecorate(){ const el=$('#scr-kit'); if(!el||!el.querySelector('.kit-wrap')) return;
+  const dl=el.querySelector('.kit-dl'); if(dl&&!dl.querySelector('[data-kmirall]')){ const n=kitMissingSides().length; dl.insertAdjacentHTML('beforeend',`<button class="btn" data-kmirall="1" title="Mirror every left face that has no right one, and the other way around">🪞 Fill in missing sides${n?` <small>(${n})</small>`:''}</button>`); }
+  el.querySelectorAll('.kit-th[data-kp]').forEach(th=>{ const p=th.dataset.kp, to=kitMirrorName(p); if(!to) return; const acts=th.querySelector('.kit-acts'); if(!acts||acts.querySelector('[data-kmir]')) return; const k=kitParse(p);
+    acts.insertAdjacentHTML('afterbegin',`<button data-kmir="1" title="${k?`Mirror into the ${KIT_OPP[k.face]}-facing version (${esc(to.split('/').pop())})`:`Flip it (makes ${esc(to.split('/').pop())})`}">🪞</button>`); });
+  el.querySelectorAll('.kit-card[data-kc]').forEach(card=>{ const c=card.dataset.kc, ch=card.querySelector('.kit-ch'); if(!ch||ch.querySelector('[data-kmirc]')) return; const n=kitMissingSides(c).length; if(n) ch.insertAdjacentHTML('beforeend',`<button class="btn sm" data-kmirc="${esc(c)}" title="Mirror the faces that only face one way">🪞 ${n} missing side${n===1?'':'s'}</button>`); }); }
+{ const _r=kitRender; kitRender=async function(){ const r=await _r.apply(this,arguments); try{ kitMirrorDecorate(); }catch(e){ console.warn(e); } return r; }; }
+document.addEventListener('click',async e=>{ const t=e.target; if(!t.closest||!t.closest('#scr-kit')) return;
+  if(t.closest('[data-kmirall]')){ e.stopPropagation(); return kitFillSides(null); }
+  const c=t.closest('[data-kmirc]'); if(c){ e.stopPropagation(); return kitFillSides(c.dataset.kmirc); }
+  const b=t.closest('[data-kmir]'); if(b){ e.stopPropagation(); const p=b.closest('[data-kp]')?.dataset.kp; if(p) return kitMirrorOne(p); } },true);
+
 if(!FIRST_RUN&&!S.settings.seen594&&S.settings.seen600) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello594" role="status"><div class="h40-art">${castArt('Nerd')}</div><div><b>5.9.4: The Variety Pack.</b><small>${S.settings.seen593?'':'🏋️ The Practice Room (Write → Practice), plus: '}a 🆘 Stuck? button on the Writing Desk, 120 cold open starters, 18 new templates, and hundreds of new chaos cards, challenges, wheel slices, headlines and bets.</small><div class="row"><button class="btn sm primary" id="h594p">🏋️ Practice Room</button><button class="btn sm" id="h594w">✨ What's new</button><button class="btn sm" id="h594x" aria-label="Dismiss">✕</button></div></div></div>`);
   const done=()=>{ ['seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello594')?.remove(); }; $('#h594p').onclick=()=>{ done(); go('practice'); }; $('#h594w').onclick=()=>{ done(); openWhatsNew(); }; $('#h594x').onclick=done; },3300);
 if(FIRST_RUN) S.settings.seen594=true;
@@ -42562,8 +42961,13 @@ if(!FIRST_RUN&&!S.settings.seen660&&S.settings.seen670) setTimeout(()=>{ if($('#
   $('#h660go').onclick=()=>{ done(); hgOpen(); }; $('#h660w').onclick=()=>{ done(); wn660Open(); }; $('#h660x').onclick=done; },2600);
 if(FIRST_RUN) S.settings.seen660=true;
 
-if(!FIRST_RUN&&!S.settings.seen670) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello670" role="status"><div class="h40-art">${castArt('Warren')}</div><div><b>6.7: Nenjac Radio.</b><p>📻 New button up top: a tube radio with your own stations, a show maker (with 122 show ideas), ☎️ a call-in line, and 🎚 a multitrack audio editor. Plus improv backups and better transcripts.</p><div class="row"><button class="btn sm primary" id="h670go">📻 Turn on the radio</button><button class="btn sm" id="h670w">🆕 What's new</button><button class="btn sm" id="h670x">Later</button></div></div></div>`);
+if(!FIRST_RUN&&!S.settings.seen670&&S.settings.seen680) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello670" role="status"><div class="h40-art">${castArt('Warren')}</div><div><b>6.7: Nenjac Radio.</b><p>📻 New button up top: a tube radio with your own stations, a show maker (with 122 show ideas), ☎️ a call-in line, and 🎚 a multitrack audio editor. Plus improv backups and better transcripts.</p><div class="row"><button class="btn sm primary" id="h670go">📻 Turn on the radio</button><button class="btn sm" id="h670w">🆕 What's new</button><button class="btn sm" id="h670x">Later</button></div></div></div>`);
   const done=()=>{ ['seen670','seen660','seen650','seen640','seen620','seen610','seen600','seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello670')?.remove(); };
   $('#h670go').onclick=()=>{ done(); rdOpen('listen'); }; $('#h670w').onclick=()=>{ done(); wn670Open(); }; $('#h670x').onclick=done; },2600);
 if(FIRST_RUN) S.settings.seen670=true;
+
+if(!FIRST_RUN&&!S.settings.seen680) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello680" role="status"><div class="h40-art">${castArt('Starr')}</div><div><b>6.8: Songs, voices + holidays.</b><p>🎵 Put songs on the radio with full credits, 🎤 pitch + voice changer, 🦆 auto-ducking, 🎧 DJ bumpers, 🎄 holiday programming, ✍️ an ad maker, 🎨 cover art maker, 🔁 retake any improv line, and 🪞 mirror kit faces.${S.settings.seen670?'':' (Plus 6.7: 📻 Nenjac Radio.)'}</p><div class="row"><button class="btn sm primary" id="h680go">📻 Open the radio</button><button class="btn sm" id="h680w">🆕 What's new</button><button class="btn sm" id="h680x">Later</button></div></div></div>`);
+  const done=()=>{ ['seen680','seen670','seen660','seen650','seen640','seen620','seen610','seen600','seen594','seen593','seen592','seen591','seen59','seen58','seen57','seen56','seen55','seen54','seen53','seen52','seen51','seen50','seen492','seen49','seen48','seen47','seen46','seen44','seen43','seen42','seen41','seen40'].forEach(k=>S.settings[k]=true); save(); $('#hello680')?.remove(); };
+  $('#h680go').onclick=()=>{ done(); rdOpen('shows'); }; $('#h680w').onclick=()=>{ done(); openWhatsNew(); }; $('#h680x').onclick=done; },2600);
+if(FIRST_RUN) S.settings.seen680=true;
 

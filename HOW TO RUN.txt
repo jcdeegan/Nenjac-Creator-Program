@@ -1,4 +1,4 @@
-NENJAC CREATOR 6.7: how to run it
+NENJAC CREATOR 6.8: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
@@ -93,6 +93,39 @@ ON YOUR PHONE
   notes and the wheels. The Pit, Animate and Art Studio work but are made for a big
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
+
+NEW IN 6.8: SONGS, VOICES + HOLIDAYS (all in the 📻 radio)
+--------------------------------------------------------------
+🎵 Songs: 📻 → 🎙 Shows → Songs → ⬆ Add songs. MP3s fill in the title, artist,
+   album, year and cover art by themselves. Tap ✏️ on a song for the rest:
+   featuring, written by, produced by, explicit, which station, and how often
+   (light / normal / 🔥 heavy rotation). Stations play songs between shows; a
+   station with no shows (like The Vault) plays nothing but music. You can
+   also make a song in the editor: pick "🎵 It's a song" in the top bar.
+🎤 Voice changer: in the editor, tap a clip, then 🎤 Voice (or press V).
+   Pitch slider (keeps the speed unless you tick "speed changes too") and
+   10 voices: chipmunk, deep, giant, demon, old man, robot, walkie-talkie,
+   underwater, alien. "Use on the whole track" does every clip. The quick
+   recorder (ads, calls, IDs, DJ) has the same voices under 🎤 Voice changer.
+🦆 Ducking: a track's FX → "Duck under voices" and it dips whenever another
+   track has sound. Music beds from ➕ Add do it automatically.
+🎧 DJ bumpers: Shows → DJ bumpers → Record one. Short DJ lines that play
+   between shows and songs.
+🎄 Holidays: shows, songs, ads, IDs and DJ bumpers can be "only on" a holiday
+   (Christmas = Dec 1–25, Halloween = Oct 24–31, Thanksgiving, New Year's,
+   Valentine's, St. Patrick's, April Fools, 4/20, 4th of July). On that day
+   they take over and the jingles change. ⚙️ Setup → Holiday preview lets you
+   hear it early (this device only).
+✍️ Ad maker: Shows → Ad breaks → ✍️ Ad maker. Pick a kind of ad, fill the
+   blanks (🎲 any of them), record it, and pick music to go under it.
+🎨 Cover maker: on a show, "🎨 Make one" under the cover (songs: "🎨 Make art").
+🏃 Away message: while the radio plays, your AIM away message says what you're
+   listening to, unless you set your own status. Turn it off in ⚙️ Setup.
+🔁 Improv retakes: 🔁 on any line re-records just that line, even after
+   Finish. The old take goes in the blooper reel and the radio re-airs it.
+🪞 Kit mirror: 🪞 on a left- or right-facing face makes the other side
+   (and its _open version). "🪞 Fill in missing sides" up top (or on a
+   character's card) does them all at once. Props/backgrounds get a flipped copy.
 
 NEW IN 6.7: NENJAC RADIO (the 📻 button up top, or Play → 📻 Radio)
   📻 THE RADIO
