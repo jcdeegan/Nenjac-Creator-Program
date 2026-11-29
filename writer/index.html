@@ -549,6 +549,118 @@ body.nj-shake{animation:njShake .7s linear}
 .wx-aim-msgs{height:46vh;overflow:auto;background:#fff;color:#000;border:1.5px solid #7f9db9;border-radius:10px;padding:8px 10px;font-family:Arial,sans-serif}
 .wx-aim-in{display:flex;gap:6px;align-items:flex-end;margin-top:8px}.wx-aim-in textarea{flex:1;min-height:40px;max-height:120px}
 .wx-aim .aim-emo-host{margin-top:6px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+/* ===== [6.6] 🎉 The Hangout ===== */
+.njh{position:fixed;inset:0;z-index:9350;display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 20% -10%,#4b2a86 0,transparent 60%),radial-gradient(900px 500px at 110% 110%,#7a1f5c 0,transparent 55%),#16121f;color:#f3eefc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.njh *{box-sizing:border-box}.njh .grow{flex:1;min-width:0}
+.njh-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(0,0,0,.35);border-bottom:1px solid rgba(255,255,255,.08)}
+.njh-bar b{font-size:17px}.njh-who{font-size:12px;color:#c9b8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+.njh-b{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;min-width:38px;height:38px;font-size:17px;cursor:pointer}
+.njh-lost{background:#5c1a1a;color:#ffd7d7;padding:6px 12px;font-size:13px;text-align:center}
+.njh-body{flex:1;overflow:auto;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.njh-card{max-width:860px;margin:0 auto 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.njh-card h2{margin:0 0 6px;font-size:22px}.njh-card h3{margin:6px 0}.njh-center{text-align:center}.njh-big{font-size:42px;line-height:1}
+.njh-sub{color:#c9b8ea;font-size:14px;margin:6px 0 10px;line-height:1.4}.njh-h3{max-width:860px;margin:18px auto 8px;font-size:15px;color:#e7dcff}
+.njh-lab{display:block;margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a996d2}
+.njh-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.njh-row.tight{margin:4px 0;gap:6px}
+.njh-chip{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;font:600 13px system-ui;cursor:pointer;white-space:nowrap}
+.njh-chip.on{background:#7c4dff;border-color:#a98bff}.njh-chip.go{background:#2f9e44;border-color:#51cf66}.njh-chip.wide{width:100%;margin-top:6px}.njh-chip:disabled{opacity:.45}
+.njh-go{display:block;width:100%;margin:14px 0 4px;background:linear-gradient(135deg,#7c4dff,#d6336c);color:#fff;border:0;border-radius:14px;padding:14px;font:800 17px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(124,77,255,.35)}
+.njh-go.sm{padding:11px;font-size:15px;margin:6px 0}.njh-go.alt{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(255,255,255,.16)}.njh-go:disabled{opacity:.45;cursor:default}
+.njh-in{width:100%;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font:16px system-ui}.njh-in.big{min-height:90px;font-size:18px;resize:vertical}
+.njh-row .njh-in{width:auto;flex:1;min-width:120px}select.njh-in{width:auto;max-width:100%}
+.njh-ok{color:#8ce99a;font-weight:700}
+.njh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;max-width:860px;margin:0 auto}
+.njh-tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:16px;cursor:pointer;min-height:150px;transition:transform .12s}
+.njh-tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}.njh-tile b{font-size:17px}.njh-tile small{color:#c9b8ea;line-height:1.35}
+.njh-join{display:flex;gap:12px;align-items:center;width:100%;max-width:860px;margin:0 auto 12px;padding:14px;border-radius:16px;border:2px solid #b197fc;background:rgba(124,77,255,.25);color:#fff;text-align:left;cursor:pointer;animation:njhPulse 1.6s ease-in-out infinite}
+.njh-join b{display:block;font-size:17px}.njh-join small{color:#ddd0ff}
+@keyframes njhPulse{50%{box-shadow:0 0 0 6px rgba(177,151,252,.25)}}
+.njh-list{display:flex;flex-direction:column;gap:6px;max-width:860px;margin:0 auto}
+.njh-li{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;color:#fff;text-align:left;cursor:pointer}
+.njh-li>button.grow,.njh-li{font:inherit}.njh-li>button.grow{background:none;border:0;color:#fff;text-align:left;cursor:pointer}.njh-li b{display:block}.njh-li small{color:#a996d2}
+.njh-pl{display:flex;flex-wrap:wrap;gap:6px}.njh-pl span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid var(--c);font-size:13px}
+.njh-pl i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.njh-t{font:800 22px ui-monospace,Menlo,monospace;padding:4px 10px;border-radius:10px;background:rgba(0,0,0,.35)}.njh-t.low{color:#ff8787;animation:njhBlink 1s steps(2) infinite}
+@keyframes njhBlink{50%{opacity:.5}}
+.njh-av{width:28px;height:28px;object-fit:contain;flex:none}.njh-av0{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#5f3dc4;font-weight:800;font-size:13px;flex:none}.njh-av0.big{width:110px;height:110px;font-size:46px}
+/* setup segments */
+.njh-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.njh-seg button{background:rgba(0,0,0,.25);color:#fff;border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;text-align:left;cursor:pointer}
+.njh-seg button.on{border-color:#a98bff;background:rgba(124,77,255,.22)}.njh-seg b{display:block;font-size:15px;margin-bottom:4px}.njh-seg small{color:#c9b8ea}
+.njh-cust{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#c9b8ea}.njh-cust input{width:60px;background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px;font-size:15px}
+.njh-prompt{background:rgba(255,212,59,.1);border:1px dashed rgba(255,212,59,.5);color:#ffe9a3;border-radius:12px;padding:10px 12px;font-size:15px}.njh-prompt.sm{font-size:13px;padding:6px 10px;margin:6px 0}
+/* sprint */
+.njh-sp{max-width:900px;margin:0 auto;display:flex;flex-direction:column;height:100%}
+.njh-sphd{display:flex;gap:10px;align-items:center;margin-bottom:8px}.njh-sphd b{display:block;font-size:17px}.njh-sphd small{color:#ffe9a3}
+.njh-ta{flex:1;min-height:45vh;width:100%;background:#fffdf5;color:#1d1d1d;border:0;border-radius:14px;padding:14px;font:16px/1.55 "Courier Prime","Courier New",monospace;resize:none}
+.njh-spft{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:#c9b8ea;flex-wrap:wrap}
+.njh-orig{margin-top:8px}.njh-orig summary{cursor:pointer;color:#c9b8ea}.njh-orig pre{white-space:pre-wrap;background:rgba(0,0,0,.3);padding:10px;border-radius:10px;font-size:13px;max-height:30vh;overflow:auto}
+.njh-rev{margin:14px 0;padding:12px;border-radius:14px;background:rgba(0,0,0,.25)}.njh-revh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.njh-revh b{font-size:16px;color:var(--a)}
+.njh-diff{margin-top:8px;background:#fffdf5;color:#1d1d1d;border-radius:10px;padding:8px 10px;font:14px/1.5 "Courier Prime","Courier New",monospace}
+.njh-diff div{padding:1px 8px;border-left:4px solid var(--a);white-space:pre-wrap}.njh-diff .d-add{border-left-color:var(--b);background:color-mix(in srgb,var(--b) 22%,#fff)}.njh-diff .d-del{border-left-color:#bbb;color:#999;text-decoration:line-through;font-size:12px}
+/* quiplash */
+.njh-qp{text-align:center}.njh-qprd{display:flex;justify-content:center;gap:10px;align-items:center;color:#c9b8ea;font-size:14px;margin-bottom:8px;flex-wrap:wrap}
+.njh-qpq{font:900 clamp(22px,4.5vw,40px)/1.15 system-ui;margin:12px auto 16px;max-width:760px;text-wrap:balance}.njh-qpq.sm{font-size:clamp(17px,3vw,24px)}
+.njh-qpa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.njh-ans{position:relative;background:#fff;color:#1d1d1d;border-radius:16px;padding:18px 14px 30px;font:800 clamp(17px,2.6vw,24px)/1.25 system-ui;opacity:0;animation:njhIn .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.njh-ans.a0{animation-delay:.2s}.njh-ans.a1{animation-delay:1s}.njh-ans q{quotes:'“' '”'}
+.njh-by{position:absolute;left:0;right:0;bottom:8px;font:700 12px system-ui;color:var(--c);opacity:0;animation:njhFade .3s 4.8s forwards}
+.njh-ans.win{animation:njhIn .45s cubic-bezier(.2,1.4,.4,1) forwards,njhWin .6s 4.6s forwards}.njh-ans.a1.win{animation-delay:1s,4.6s}
+.njh-ans.lose{animation:njhIn .45s cubic-bezier(.2,1.4,.4,1) forwards,njhLose .5s 4.6s forwards}.njh-ans.a1.lose{animation-delay:1s,4.6s}
+@keyframes njhIn{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}@keyframes njhFade{to{opacity:1}}
+@keyframes njhWin{to{opacity:1;transform:scale(1.06);box-shadow:0 0 0 5px #ffd43b,0 10px 30px rgba(255,212,59,.5)}}@keyframes njhLose{to{opacity:.45;transform:scale(.94)}}
+.njh-judge{display:flex;gap:12px;align-items:center;justify-content:center;margin:16px auto;max-width:620px;opacity:0;animation:njhIn .5s 2.2s forwards}.njh-judge.static{animation:none;opacity:1}
+.njh-judge img{width:110px;height:110px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.njh-bub{position:relative;background:#fff;color:#1d1d1d;border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;flex:1;min-width:0}.njh-bub::before{content:'';position:absolute;left:-10px;top:40%;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.njh-verdict{display:block;margin-top:6px;font:800 17px/1.3 system-ui;opacity:0;animation:njhFade .3s 4.4s forwards}.njh-judge.static .njh-verdict{opacity:1;animation:none}
+.njh-score{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}.njh-score span{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--c)}.njh-score i{width:10px;height:10px;border-radius:50%;background:var(--c)}.njh-score.big span{font-size:18px;padding:10px 16px}
+.njh-go.late{opacity:0;animation:njhFade .3s 5.2s forwards}
+.njh-pass{margin:10px 0;text-align:left}.njh-pass summary{cursor:pointer;color:#c9b8ea}
+/* tier list */
+.njh-tl{max-width:1100px;margin:0 auto}.njh-tlhd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.njh-tlth{text-align:center;margin:12px 0 8px;font-size:24px}
+.njh-tlrow{display:flex;align-items:stretch;margin-bottom:4px;background:#1f1b2b;border-radius:10px;overflow:hidden;min-height:84px}
+.njh-tllab{flex:none;width:96px;display:grid;place-items:center;color:#111;font:900 20px/1.1 system-ui;text-align:center;padding:6px;outline:none;word-break:break-word}
+.njh-tlz{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px;padding:6px;min-height:84px}
+.njh-tlx{flex:none;width:28px;background:none;border:0;color:#776;cursor:pointer}
+.njh-tlpool{display:flex;flex-wrap:wrap;gap:4px;padding:10px;background:rgba(0,0,0,.3);border:2px dashed rgba(255,255,255,.15);border-radius:12px;min-height:90px}
+.njh-tli{position:relative;width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.njh-tli img{max-width:66px;max-height:58px;object-fit:contain;pointer-events:none}.njh-tli small{position:absolute;left:2px;right:2px;bottom:1px;font-size:9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ddd;pointer-events:none}
+.njh-tli.sel{outline:3px solid #ffd43b}.njh-tli.drag{opacity:.3}.njh-tlt{font:700 11px system-ui;text-align:center;padding:4px;line-height:1.1}
+.njh-ghost{position:fixed;z-index:9400;pointer-events:none;transform:scale(1.15) rotate(-4deg);box-shadow:0 10px 24px rgba(0,0,0,.5);background:#2b2540}
+/* improv */
+.njh-im{max-width:900px;margin:0 auto;display:flex;flex-direction:column;height:100%;position:relative}
+.njh-imsc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;background:rgba(255,212,59,.08);border:1px solid rgba(255,212,59,.3);border-radius:12px;padding:8px 10px}.njh-imsc b{color:#ffe066}.njh-imsc small{color:#ffe9a3;width:100%}
+.njh-who2{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;align-items:center;-webkit-overflow-scrolling:touch}.njh-who2>small{color:#a996d2;white-space:nowrap;font-weight:700}
+.njh-whob{display:flex;align-items:center;gap:6px;flex:none;background:rgba(255,255,255,.07);color:#fff;border:2px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 12px 4px 4px;font:700 14px system-ui;cursor:pointer}
+.njh-whob.on{border-color:#ffd43b;background:rgba(255,212,59,.18)}.njh-whob.add{padding:6px 12px}
+.njh-pick{display:flex;flex-wrap:wrap;gap:6px;max-height:34vh;overflow:auto;background:rgba(0,0,0,.4);border-radius:12px;padding:8px;margin:6px 0}.njh-pick button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px 3px 3px;font-size:13px;cursor:pointer}
+.njh-imtl{flex:1;min-height:120px;overflow:auto;background:rgba(0,0,0,.25);border-radius:14px;padding:8px;margin:6px 0}.njh-imtl.static{max-height:none;flex:none}
+.im-sc{margin:10px 0 6px;padding:6px 10px;border-radius:10px;background:rgba(255,212,59,.12);font-size:14px}.im-sc b{color:#ffe066}.im-sc small{display:block;color:#ffe9a3}
+.im-v{display:flex;gap:8px;align-items:flex-start;padding:6px;border-radius:10px}.im-v.star{background:rgba(255,212,59,.1)}.im-v.playing,.im-fx.playing{background:rgba(124,77,255,.3)}
+.im-av{width:36px;height:36px;object-fit:contain;flex:none}.im-b{flex:1;min-width:0}.im-h{display:flex;gap:8px;align-items:baseline}.im-h b{font-size:13px;letter-spacing:.04em}.im-h small{color:#a996d2;font-size:11px}
+.im-tx{font-size:15px;line-height:1.35;outline:none;border-radius:6px;padding:1px 3px;min-height:1.3em}.im-tx:focus{background:rgba(255,255,255,.1)}.im-tx:empty::before{content:attr(data-ph);color:#8f80b3;font-style:italic}
+.im-act{display:flex;gap:2px;flex:none}.im-act button,.im-fx button{background:none;border:0;color:#cbbfe8;font-size:15px;cursor:pointer;padding:4px}
+.im-fx,.im-tw{margin:4px 0 4px 44px;font-size:13px;color:#d0bfff}.im-tw{color:#ffc9c9;font-weight:700}
+.njh-imctl{background:rgba(0,0,0,.3);border-radius:16px;padding:8px}
+.njh-imlive{min-height:20px;font-size:14px;color:#e7dcff;padding:2px 4px}.njh-imlive .rec{color:#ff6b6b}
+.njh-mic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:96px;margin:6px 0;border:0;border-radius:20px;background:linear-gradient(135deg,#d6336c,#7c4dff);color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.njh-mici{font-size:34px;line-height:1}.njh-micl{font:800 18px system-ui}.njh-mic small{opacity:.8;font-size:12px}
+.njh-mic.rec{background:#e03131;animation:njhRec 1s ease-in-out infinite}.njh-mic.latch{background:#c92a2a}
+@keyframes njhRec{50%{box-shadow:0 0 0 10px rgba(224,49,49,.3)}}
+.njh-sfx{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:6px 0}.njh-sfx button{display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 2px;cursor:pointer}
+.njh-sfx button span{font-size:20px}.njh-sfx small{font-size:9px;color:#c9b8ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.njh-sfx button:active{transform:scale(.92)}
+.njh-twist{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);width:min(92%,520px);background:#fff;color:#1d1d1d;border-radius:20px;padding:20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:5;border:4px solid #d6336c}
+.njh-twist small{display:block;font:900 13px system-ui;letter-spacing:.2em;color:#d6336c}.njh-twist b{display:block;font:900 24px/1.2 system-ui;margin-top:6px}.njh-twist.in{animation:njhTw .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes njhTw{from{transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0}}
+.njh-next{background:rgba(124,77,255,.18);border:1px solid #a98bff;border-radius:12px;padding:8px;margin-bottom:6px;display:flex;flex-direction:column;gap:6px}
+.njh-spin{background:rgba(0,0,0,.25);border-radius:14px;padding:8px;margin:12px 0}.njh-spinr{display:flex;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06)}.njh-spinr>span:first-child{font-size:20px}
+.njh-cast{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.njh-cc{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 4px 2px 2px;font-size:13px}.njh-cc button{background:none;border:0;color:#bbb;cursor:pointer}
+.njh-exp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.njh-prog{height:8px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin:10px 0 4px}.njh-prog[hidden]{display:none}.njh-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#d6336c);transition:width .2s}
+@media (max-width:640px){.njh-seg,.njh-exp{grid-template-columns:1fr}.njh-qpa{grid-template-columns:1fr}.njh-sfx{grid-template-columns:repeat(4,1fr)}.njh-tllab{width:70px;font-size:16px}.njh-tli{width:60px;height:60px}.njh-tli img{max-width:54px;max-height:46px}.njh-tlz{min-height:70px}.njh-tlrow{min-height:70px}.njh-body{padding:10px}.njh-card{padding:12px}.njh-mic{min-height:84px}}
+.njh-body>.njh-sub{max-width:860px;margin:4px auto 12px}
+/* ===== [Writer 2.6] ===== */
+.wx-hgb.ping{animation:hgPing 1s ease-in-out infinite}@keyframes hgPing{50%{transform:scale(1.25) rotate(-8deg)}}
+.njh{z-index:99990}.njh-ghost{z-index:99995}
 </style>
 </head>
 <body>
@@ -799,7 +911,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=t=>{ if(!t) return ''; const d=(Date.now()-t)/1000; if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago'; if(d<86400*7) return Math.floor(d/86400)+'d ago'; return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const APP_VER='2.5';
+const APP_VER='2.6';
 Object.assign(GROUPS,{'Main Cast':'#4a86e8','Side Characters':'#e69138','Background Cast':'#9aa3b2','Real Life':'#c2255c','Classic Nenjac':'#a1887f','Fusions':'#cc5de8'});
 const PREF=Object.assign({view:'chat',alt:true,hints:true,fs:17,theme:'auto'},lsGet('nwriter.prefs',{}));
 function savePrefs(){ lsSet('nwriter.prefs',PREF); }
@@ -2989,6 +3101,597 @@ setTimeout(()=>{ imLoadFaces(); IM._n=new Set(imList().filter(m=>m.at<=IM.seen).
   b.insertAdjacentHTML('beforeend',`<div class="sec">New in 2.5</div><div class="list"><button class="w2-it" data-st65="aim"><span>🏃</span><b class="grow">Nenjac AIM</b><small>IMs, nudges</small></button><button class="w2-it" data-st65="wall"><span>📌</span><b class="grow">The Wall</b><small>shared corkboard</small></button></div>`);
   b.addEventListener('click',e=>{ const k=e.target.closest('[data-st65]')?.dataset.st65; if(!k) return; tap(); if(k==='aim') return wxAim(); if(k==='wall'){ closeSheet(); return wallOpen(); } }); }; }
 setTimeout(()=>{ if(!PREF.seen25&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.5: 🏃 AIM (with nudges) and 📌 The Wall. Buttons up top on Scripts.',''); PREF.seen25=PREF.seen25||!CFG; savePrefs(); },4200);
+
+/* ===================================================================
+   [6.6] 🎉 THE HANGOUT (shared by the computer app and the phone app)
+   ✍️ Writing sprints with the swap, 🎤 Nenjac Quiplash, 📊 tier lists,
+   and (p97_improv.js) the 🎙 Improv Episode Maker.
+   One device hosts a game; the others join over the live channel.
+   =================================================================== */
+const HG={g:null,s:null,host:false,off:0,view:'home',joined:false,remote:null,faces:null,pk:'',told:{},last:0,local:{}};
+const HG_COL=['#4dabf7','#ff922b','#51cf66','#e599f7','#ffd43b','#ff6b6b'];
+const HGG={};
+function hgMe(){ return NJP.me()||'Me'; }
+function hgK(){ try{ return 'd'+njDevId(); }catch(e){ return njSlug(hgMe())||'me'; } }
+const hgNow=()=>Date.now()+(HG.host?0:HG.off);
+const hgPick=a=>a[Math.floor(Math.random()*a.length)];
+function hgShuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function hgPeers(){ return Object.values(LV.others||{}).filter(o=>o&&o.name&&Date.now()-(o.seen||0)<45e3); }
+function hgDl(name,blob){ if(typeof download==='function'&&download.length>=2){ try{ return download(name,blob); }catch(e){} } const u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); }
+const hgFmt=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+const hgWords=t=>(String(t||'').match(/[A-Za-z0-9'’]+/g)||[]).length;
+
+/* ---------- canon: who's who (straight from the show bible) ---------- */
+const HG_CAST=['Deegs','Starr','Cas','Spencer','Elea','Neen','Dean McQueen','Warren','Nerd','Melissa & Marissa','Travis','Sean Corbin','Tony Morelli','Lorenzo','Rocco','Gianni','Valentina','Chief','McCormack','Monoleg','Heroin Harry','Mister Mayor','Gertrude','Ciggy','Igor','Johnny McQueen','Mia McQueen','Principal Schoolman','Dr. Doctor','Jeff','Gina','Bananinem','Daddy Deegs','Nate Deegan','Lava Lamp Girl','CD Girl'];
+const HG_MAIN=['Deegs','Starr','Cas','Spencer','Elea','Neen','Dean McQueen','Warren','Nerd','Travis'];
+const HG_WHERE=['the Nenjac Theater lobby','the costume room (the 10-foot spiders are home)','the vault with the Magical Script','the alley where Warren "takes a break"','the stage, mid-Akufathum','backstage during The Courtroom Shuffle','the Nenjac High cafeteria','Principal Schoolman\'s office','Mr. Chemistryman\'s classroom (he\'s missing again)','the Nenjac City Chili\'s','the sewers under Nenjac City','the town square','a Nenjac PD interrogation room','Chief\'s office','the Morelli deli','Gianni\'s Sweets (grand opening)','Dr. Doctor\'s hospital','Travis\'s truck','Ma\'s farm','the island where Nate was hiding','a cruise ship over the Bermuda Triangle','a survival bunker','the brown water fountain','the McQueens\' house (cameras everywhere)','the cast party','the theater vents (rats live here)','the lighting booth','a NenjChan livestream'];
+const HG_WHAT=['Warren left to smoke and never came back','auditions for the lead (Dean already has it)','somebody found out the vault code','Chief has to go one day without being evil','Ciggy is blackmailing everyone','Heroin Harry got tickets to the show again','Bananinem\'s grant money ran out','a DNA test reveals something nobody wanted to know','Elea\'s Italian accent keeps slipping','one of Deegs\'s bombs is ticking and nobody knows where','Starr tries to get Dean to notice him','opening night of Akufathum with zero rehearsal','McCormack finally catches a real criminal','Nerd will not stop interjecting','Travis is recruiting','the main characters realize they can\'t die and get reckless','someone gets locked in the costume room with the spiders','the Mafia wants the theater back','the new substitute director is Igor','a trust fall exercise goes horribly wrong','Melissa & Marissa demand more lines','Spencer\'s new trauma is just more lore','Cas has a guitar lesson recital','the power goes out mid-show','Daddy Deegs is haunting rehearsal','Dean\'s parents are filming a "video" in the theater','NWA (Nenjacians With Attitude) drops a diss track','Mister Mayor Jr. is giving a speech','somebody wrote in the Magical Script','the theater has to pass a health inspection','Gina has never been more cooked','a body is found in the brown water fountain'];
+const HG_TWISTS=['Warren walks in, gives two lines of direction, and leaves to smoke','Heroin Harry stabs somebody with a needle','Nerd interjects (everyone: "Shut the fuck up, Nerd.")','"Hell yeah, brother!" — high five','Chief bursts in','Neen telepathically suggests something deeply illegal','Somebody breaks the fourth wall','The power goes out','Reveal a secret','A side character dies (rules are rules)','Melissa & Marissa try to get a line','Daddy Deegs\'s ghost shows up: "Be nicer to your friends"','The Morellis show up','Dean steals the scene','A bomb starts ticking','Elea\'s Italian accent slips out','Everybody has to SING the next three lines','Swap characters with the other person','The last line was a lie','Time skip: five years later','Cut to Chief telling Siri something','Somebody gets locked in the vault','Starr: "He looked right at me!"','The 10-foot spider gets out of the costume room','Make it worse','Call back to something from earlier','Dr. Doctor delivers bad news','McCormack tries to help (it does not help)','Somebody pulls out a rocket launcher','The next line has to be in a southern accent'];
+function hgSpin(n=2){ return {where:hgPick(HG_WHERE),what:hgPick(HG_WHAT),who:hgShuf(HG_MAIN).slice(0,n)}; }
+function hgSpinTxt(p){ return p?`${p.who.join(' + ')} · ${p.where} · ${p.what}`:''; }
+
+/* ---------- kit faces (judges, tier list, improv avatars) ---------- */
+async function hgFaces(){ if(HG.faces) return HG.faces; try{ HG.faces=await NJP.kitFaces(); }catch(e){ HG.faces=[]; } return HG.faces; }
+function hgCharKey(name){ return String(name||'').toLowerCase().replace(/^(officer|dr\.?|mister|principal)\s+/,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function hgFacesOf(name){ const F=HG.faces||[], k=hgCharKey(name), first=k.split(' ')[0]; if(!k) return [];
+  let L=F.filter(f=>hgCharKey(f.char)===k); if(!L.length) L=F.filter(f=>hgCharKey(f.char).split(' ')[0]===first||hgCharKey(f.char).includes(k)); return L; }
+function hgBase(name){ const L=hgFacesOf(name); if(!L.length) return null; const k=njSlug(hgCharKey(name).split(' ')[0]); return L.find(f=>f.stem===k)||L.find(f=>/base|neutral|normal|default/.test(f.stem))||L.slice().sort((a,b)=>a.stem.length-b.stem.length)[0]; }
+function hgFace(name,mood){ const L=hgFacesOf(name); if(!L.length) return null; if(mood){ const re=new RegExp(mood); const m=L.filter(f=>re.test(f.stem)&&!/_open/.test(f.stem)); if(m.length) return hgPick(m); } return hgBase(name); }
+function hgAv(name,cls='njh-av'){ const f=hgBase(name); return f?`<img class="${cls}" src="${esc(f.src)}" alt="" loading="lazy">`:`<span class="${cls} njh-av0">${esc(String(name||'?').slice(0,1))}</span>`; }
+
+/* ---------- the room (host + players over the live channel) ---------- */
+function hgPlayer(k){ return (HG.s&&HG.s.players||[]).find(p=>p.k===k); }
+function hgCol(k){ const P=HG.s&&HG.s.players||[]; const i=P.findIndex(p=>p.k===k); return HG_COL[(i<0?0:i)%HG_COL.length]; }
+function hgName(k){ return hgPlayer(k)?.name||k; }
+function hgAddPlayer(s,k,name){ s.players=s.players||[]; if(!s.players.find(p=>p.k===k)) s.players.push({k,name:name||k}); }
+function hgIn(){ return !!(HG.s&&hgPlayer(hgK())); }
+function hgState(){ return {k:'hg',g:HG.g,s:HG.s,now:Date.now(),host:hgK(),hn:hgMe()}; }
+function hgSendState(){ if(!HG.host) return; try{ lvSend(hgState()); }catch(e){} }
+function hgBcast(){ if(!HG.s) return; HG.s.v=(HG.s.v||0)+1; HG.last=Date.now(); hgSendState(); HGG[HG.g]?.saved?.(HG.s); hgPaint(); }
+function hgApply(a,d,by,name){ const G=HGG[HG.g]; if(!G||!HG.s) return; if(a==='join'){ hgAddPlayer(HG.s,by,name); G.joined&&G.joined(HG.s,by); } else if(a==='leave'){ HG.s.players=(HG.s.players||[]).filter(p=>p.k!==by); } else if(G.act(HG.s,a,d||{},by,name)===false) return; hgBcast(); }
+function hgAct(a,d){ if(!HG.g) return; if(HG.host) return hgApply(a,d,d&&d.as||hgK(),hgMe()); try{ lvSend({k:'hga',g:HG.g,a,d:d||{},by:hgK(),name:hgMe()}); }catch(e){ toast('Lost the connection','bad'); } }
+function hgStart(g,opts){ const G=HGG[g]; if(!G) return; if(HG.g&&HG.host&&HG.g!==g) hgEnd(true); HG.g=g; HG.host=true; HG.remote=null; HG.joined=true; HG.view=g; HG.s=G.init(opts||{}); HG.s.id=HG.s.id||uid(); hgAddPlayer(HG.s,hgK(),hgMe()); hgBcast(); }
+function hgEnd(quiet){ if(HG.host&&HG.g){ try{ HGG[HG.g]?.ending?.(HG.s); }catch(e){} try{ lvSend({k:'hg',g:null,host:hgK(),hn:hgMe(),now:Date.now()}); }catch(e){} } HG.g=null; HG.s=null; HG.host=false; HG.joined=false; HG.view='home'; if(!quiet) hgPaint(); }
+function hgJoin(){ if(!HG.g||HG.host) return; HG.joined=true; HG.view=HG.g; hgAct('join',{}); hgPaint(); }
+LV.msg.push((peer,m)=>{ if(!m||typeof m.k!=='string'||m.k.slice(0,2)!=='hg') return;
+  if(m.k==='hgq'){ if(HG.host&&HG.g) hgSendState(); return; }
+  if(m.k==='hga'){ if(HG.host&&HG.g===m.g) hgApply(m.a,m.d,m.by,m.name); return; }
+  if(m.k==='hgc'){ if(HG.host&&HG.g==='im'&&typeof impRecvClip==='function') impRecvClip(m.c); return; }
+  if(m.k==='hgk'){ if(typeof impAck==='function') impAck(m); return; }
+  if(m.k!=='hg') return;
+  if(m.host===hgK()) return;
+  if(HG.host&&HG.g){ const ph=HG.s&&HG.s.phase; if(!m.g) return; if(m.g===HG.g&&/^(setup|lobby)$/.test(ph||'')&&(HG.s.players||[]).length<2&&m.host<hgK()){ HG.host=false; HG.s=null; } else return; }
+  if(!m.g){ if(HG.g&&HG.remote&&HG.remote.host===m.host){ const was=HGG[HG.g]?.name||'The game'; HG.g=null; HG.s=null; HG.remote=null; HG.joined=false; HG.view='home'; if(hgOpenNow()){ toast(`${was} ended`); hgPaint(); } } return; }
+  const fresh=!HG.remote||HG.g!==m.g||HG.remote.host!==m.host; HG.remote={host:m.host,hn:m.hn,at:Date.now()}; HG.off=m.now-Date.now(); HG.g=m.g; HG.s=m.s;
+  if(fresh&&!HG.joined){ const tk=m.g+m.host+(m.s&&m.s.id); if(!HG.told[tk]){ HG.told[tk]=1; if(!hgOpenNow()) toast(`🎉 ${esc(m.hn)} started ${HGG[m.g]?.ico||''} ${HGG[m.g]?.name||'a game'}. Open the 🎉 Hangout to jump in.`); } }
+  if(hgOpenNow()) hgPaint(); });
+setInterval(()=>{ if(HG.host&&HG.g&&Date.now()-HG.last>3500){ HG.last=Date.now(); hgSendState(); } },1000);
+setInterval(()=>{ if(!HG.g) return; if(HG.host){ const G=HGG[HG.g]; if(G&&G.tick&&G.tick(HG.s)) hgBcast(); } document.querySelectorAll('[data-hgt]').forEach(el=>{ el.textContent=hgFmt(+el.dataset.hgt-hgNow()); el.classList.toggle('low',+el.dataset.hgt-hgNow()<30e3); }); if(!HG.host&&HG.remote&&Date.now()-HG.remote.at>20e3){ const b=document.getElementById('njhLost'); if(b) b.hidden=false; } },500);
+
+/* ---------- the overlay ---------- */
+const hgOpenNow=()=>!!document.getElementById('njHang');
+async function hgOpen(g,opts){ if(!hgOpenNow()){ document.body.insertAdjacentHTML('beforeend',`<div id="njHang" class="njh"><div class="njh-bar"><button class="njh-b" data-hgx="home" aria-label="Hangout home">🎉</button><b id="njhT">The Hangout</b><span class="njh-who" id="njhWho"></span><span class="grow"></span><button class="njh-b" data-hgx="close" aria-label="Close">✕</button></div><div class="njh-lost" id="njhLost" hidden>⚠️ Lost the other device. Waiting for it to come back…</div><div class="njh-body" id="njhBody"></div></div>`);
+    const H=document.getElementById('njHang'); H.addEventListener('click',hgClick); H.addEventListener('input',hgInput); H.addEventListener('change',hgInput); H.addEventListener('pointerdown',e=>HGG[HG.view]?.down?.(e)); }
+  try{ lvSend({k:'hgq'}); }catch(e){} await hgFaces();
+  if(g){ if(HG.g===g&&!HG.host&&HG.remote) hgJoin(); else if(HG.g===g&&HG.host) HG.view=g; else hgStart(g,opts); } else HG.view=HG.joined&&HG.g?HG.g:'home';
+  HG.pk=''; hgPaint(); }
+function hgClose(){ const G=HGG[HG.g]; if(HG.host&&HG.g&&!(G&&G.keep)&&HG.s&&!/^(setup|lobby|end|reveal|done)$/.test(HG.s.phase||'')&&(HG.s.players||[]).length>1&&!confirm('Leave the Hangout? This ends the game for everyone.')) return; if(HG.host&&HG.g&&!(G&&G.keep)) hgEnd(true); document.getElementById('njHang')?.remove(); HG.pk=''; }
+function hgWho(){ const P=hgPeers(); return P.length?`🟢 ${P.map(p=>esc(p.name)).join(', ')} ${P.length>1?'are':'is'} here`:'Just you right now'; }
+function hgPaint(){ const B=document.getElementById('njhBody'); if(!B) return; const w=document.getElementById('njhWho'); if(w) w.innerHTML=hgWho(); const lost=document.getElementById('njhLost'); if(lost) lost.hidden=true;
+  if(HG.view!=='home'&&HG.view!==HG.g){ HG.view='home'; }
+  const G=HGG[HG.view]; document.getElementById('njhT').textContent=G?`${G.ico} ${G.name}`:'🎉 The Hangout';
+  if(!G) return hgHome(B);
+  if(!HG.joined&&!HG.host){ HG.pk=''; B.innerHTML=`<div class="njh-card njh-center"><div class="njh-big">${G.ico}</div><h2>${esc(HG.remote?.hn||'Someone')} is playing ${esc(G.name)}</h2><button class="njh-go" data-hgx="join">Jump in</button></div>`; return; }
+  const key=G.key?G.key(HG.s):(HG.s&&HG.s.phase);
+  if(HG.pk!==HG.view+'|'+key){ HG.pk=HG.view+'|'+key; B.innerHTML=G.paint(HG.s)||''; G.after&&G.after(HG.s,B); } else G.update&&G.update(HG.s,B);
+  B.classList.toggle('host',HG.host); }
+function hgHome(B){ HG.pk='home'; const P=hgPeers(), rem=HG.g&&!HG.host&&HG.remote?HGG[HG.g]:null, mine=HG.g&&HG.host?HGG[HG.g]:null;
+  B.innerHTML=`${rem?`<button class="njh-join" data-hgx="join"><span class="njh-big">${rem.ico}</span><span><b>${esc(HG.remote.hn)} started ${esc(rem.name)}</b><small>Tap to jump in</small></span></button>`:''}
+    ${mine?`<button class="njh-join" data-hgx="back"><span class="njh-big">${mine.ico}</span><span><b>Back to ${esc(mine.name)}</b><small>You're hosting</small></span></button>`:''}
+    <p class="njh-sub">${P.length?`${hgWho()}. Start something and it pops up on their screen.`:'Nobody else is on right now. Open the app on the other phone or computer (same show) and they\'ll show up here. Quiplash, the tier list and Improv also work on one device.'}</p>
+    <div class="njh-grid">${['sp','qp','tl','im'].filter(k=>HGG[k]).map(k=>`<button class="njh-tile" data-hgo="${k}"><span class="njh-big">${HGG[k].ico}</span><b>${HGG[k].name}</b><small>${HGG[k].desc}</small></button>`).join('')}</div>
+    <div id="njhExtra"></div>`;
+  const X=B.querySelector('#njhExtra'); ['tl','im'].forEach(k=>HGG[k]?.homeExtra?.(X)); }
+function hgClick(e){ const x=e.target.closest('[data-hgx]')?.dataset.hgx; if(x){ if(x==='close') return hgClose(); if(x==='home'){ HG.view='home'; HG.pk=''; return hgPaint(); } if(x==='join') return hgJoin(); if(x==='back'){ HG.view=HG.g; HG.pk=''; return hgPaint(); } if(x==='end'){ if(confirm('End this for everyone?')) hgEnd(); return; } }
+  const o=e.target.closest('[data-hgo]')?.dataset.hgo; if(o){ if(HG.g===o&&(HG.host||HG.remote)){ if(!HG.host) return hgJoin(); HG.view=o; HG.pk=''; return hgPaint(); } if(HG.g&&!HG.host&&HG.remote&&!confirm(`${HG.remote.hn} is running ${HGG[HG.g].name}. Start ${HGG[o].name} instead?`)) return; HG.remote=null; return HGG[o].open?HGG[o].open():hgStart(o); }
+  const G=HGG[HG.view]; if(G&&G.click){ const el=e.target.closest('[data-h]'); if(el) G.click(el.dataset.h,el,e); } }
+function hgInput(e){ const G=HGG[HG.view]; if(!G||!G.input) return; if(e.type==='change'){ const ev={type:e.type,target:e.target}; setTimeout(()=>G.input(ev),0); } else G.input(e); }
+
+/* ---------- little shared bits ---------- */
+function hgPlayersHTML(s,extra){ return `<div class="njh-pl">${(s.players||[]).map(p=>`<span style="--c:${hgCol(p.k)}"><i></i>${esc(p.name)}${extra?extra(p):''}</span>`).join('')}</div>`; }
+function hgTimer(end){ return `<b class="njh-t" data-hgt="${end}">${hgFmt(end-hgNow())}</b>`; }
+function hgSaveKey(){ return 'nenjac.hg.'+(HG.s&&HG.s.id)+'.'; }
+
+/* text → script blocks: "NAME: line", [action], (paren), INT./EXT. headings */
+function hgParse(t){ const B=[]; String(t||'').split(/\r?\n/).forEach(raw=>{ const l=raw.trim(); if(!l) return;
+    if(/^(INT\.|EXT\.|INT\/EXT|I\/E\b)/i.test(l)||/^#\s*/.test(l)) return B.push({t:'scene',x:l.replace(/^#\s*/,'').toUpperCase()});
+    if(/^\[.*\]$/.test(l)) return B.push({t:'action',x:l.slice(1,-1).trim()});
+    if(/^\(.*\)$/.test(l)) return B.push({t:'paren',x:l.slice(1,-1).trim()});
+    const m=l.match(/^([A-Za-z][A-Za-z0-9 .'’&\-]{0,28}?)\s*(\([^)]*\))?\s*:\s*(.+)$/);
+    if(m&&!/^(https?|note|ps|lol)$/i.test(m[1].trim())){ B.push({t:'character',x:m[1].trim().toUpperCase()}); if(m[2]) B.push({t:'paren',x:m[2].slice(1,-1).trim()}); let d=m[3].trim(); const pm=d.match(/^\(([^)]*)\)\s*(.*)$/); if(pm){ B.push({t:'paren',x:pm[1].trim()}); d=pm[2]; } if(d) B.push({t:'dialogue',x:d}); return; }
+    B.push({t:'action',x:l}); }); return B; }
+/* line diff (LCS): which lines the punch-up added/kept/cut */
+function hgDiff(a,b){ const A=String(a||'').split(/\r?\n/).filter(x=>x.trim()), Bv=String(b||'').split(/\r?\n/).filter(x=>x.trim()); const n=A.length, m=Bv.length, norm=x=>x.trim().toLowerCase().replace(/\s+/g,' ');
+  const L=Array.from({length:n+1},()=>new Uint16Array(m+1)); for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=norm(A[i])===norm(Bv[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[]; let i=0,j=0; while(i<n&&j<m){ if(norm(A[i])===norm(Bv[j])){ out.push({k:'same',t:Bv[j]}); i++; j++; } else if(L[i+1][j]>=L[i][j+1]) out.push({k:'del',t:A[i++]}); else out.push({k:'add',t:Bv[j++]}); }
+  while(i<n) out.push({k:'del',t:A[i++]}); while(j<m) out.push({k:'add',t:Bv[j++]}); return out; }
+
+/* ===================================================================
+   ✍️ WRITING SPRINTS WITH THE SWAP (362)
+   =================================================================== */
+const SP_PRESETS=[[10,5],[20,10],[30,15]];
+HGG.sp={ico:'✍️',name:'Writing Sprint',desc:'Write on a timer, then swap and punch up each other\'s scene',
+  init:()=>({phase:'setup',mode:'swap',w:20,p:10,prompts:{},prompt:null,texts:{},punch:{},of:{},wc:{},done:{},votes:{},saved:false,end:0}),
+  key:s=>/^(setup|reveal)$/.test(s.phase)?s.phase+'|'+s.v:s.phase,
+  joined:(s,k)=>{ if(s.mode==='swap'&&s.prompt) s.prompts[k]=hgSpin(2); },
+  act(s,a,d,by){
+    if(a==='cfg'){ ['mode','w','p'].forEach(k=>{ if(d[k]!=null) s[k]=k==='mode'?(d[k]==='same'?'same':'swap'):Math.max(1,Math.min(120,+d[k]||1)); }); return; }
+    if(a==='spin'){ s.prompt=hgSpin(2); s.prompts={}; (s.players||[]).forEach(p=>s.prompts[p.k]=s.mode==='same'?s.prompt:hgSpin(2)); return; }
+    if(a==='noprompt'){ s.prompt=null; s.prompts={}; return; }
+    if(a==='start'){ s.phase='write'; s.end=Date.now()+s.w*60e3; s.texts={}; s.punch={}; s.done={}; s.wc={}; s.votes={}; s.saved=false; return; }
+    if(a==='txt'){ if(s.phase==='write'||s.phase==='collect') s.texts[by]=String(d.t||'').slice(0,40000); else if(s.phase==='swap'||s.phase==='collect2') s.punch[by]=String(d.t||'').slice(0,40000); s.wc[by]=hgWords(d.t); if(d.done) s.done[by]=1; return; }
+    if(a==='done'){ s.done[by]=1; return; }
+    if(a==='skip'){ s.end=Date.now(); return; }
+    if(a==='vote'){ if(d.of!==by) s.votes[by]=d.of; return; }
+    if(a==='saved'){ s.saved=true; return; }
+    if(a==='again'){ s.phase='setup'; s.prompt=null; s.prompts={}; return; } return false; },
+  tick(s){ const now=Date.now(), P=s.players||[], all=P.length&&P.every(p=>s.done[p.k]);
+    if(s.phase==='write'&&(now>=s.end||all)){ s.phase='collect'; s.end=now+2500; return true; }
+    if(s.phase==='collect'&&now>=s.end){ if(P.length<2){ s.phase='reveal'; return true; } s.of={}; P.forEach((p,i)=>s.of[p.k]=P[(i+1)%P.length].k); s.phase='swap'; s.done={}; s.end=now+s.p*60e3; return true; }
+    if(s.phase==='swap'&&(now>=s.end||all)){ s.phase='collect2'; s.end=now+2500; return true; }
+    if(s.phase==='collect2'&&now>=s.end){ s.phase='reveal'; return true; } return false; },
+  paint(s){ const me=hgK(), host=HG.host;
+    if(s.phase==='setup'){ const pr=s.prompts[me]||s.prompt;
+      return `<div class="njh-card"><h2>✍️ Writing sprint</h2><p class="njh-sub">${host?'Pick how it goes. Everyone who joins writes at the same time.':`${esc(HG.remote?.hn||'')} is setting it up…`}</p>
+        <div class="njh-seg" ${host?'':'inert'}><button data-h="mode" data-v="swap" class="${s.mode==='swap'?'on':''}"><b>🔄 Different scenes, then swap</b><small>Each writes their own, then punches up the other's</small></button><button data-h="mode" data-v="same" class="${s.mode==='same'?'on':''}"><b>⚔️ Same scene showdown</b><small>Same prompt for both, punch up, then crown the funnier one</small></button></div>
+        <label class="njh-lab">Time (write + punch-up)</label><div class="njh-row" ${host?'':'inert'}>${SP_PRESETS.map(([w,p])=>`<button class="njh-chip ${s.w===w&&s.p===p?'on':''}" data-h="pre" data-w="${w}" data-p="${p}">${w} + ${p} min</button>`).join('')}<span class="njh-cust">Custom <input type="number" min="1" max="120" value="${s.w}" data-hin="w"> + <input type="number" min="1" max="120" value="${s.p}" data-hin="p"> min</span></div>
+        <label class="njh-lab">Prompt</label><div class="njh-prompt">${pr?`🎰 ${esc(hgSpinTxt(pr))}`:'<i>No prompt. Write whatever.</i>'}</div>
+        ${host?`<div class="njh-row"><button class="njh-chip" data-h="spin">🎰 Spin ${s.mode==='swap'?'a prompt for each of us':'a prompt'}</button>${s.prompt?'<button class="njh-chip" data-h="noprompt">No prompt</button>':''}</div>`:''}
+        <label class="njh-lab">Who's in</label>${hgPlayersHTML(s)}
+        ${host?`<button class="njh-go" data-h="start">Start writing (${s.w} min)</button>${(s.players||[]).length<2?'<p class="njh-sub">Nobody else joined yet, so this would be a solo sprint. They can jump in from their Hangout.</p>':''}`:'<p class="njh-sub">Waiting for the host to hit start…</p>'}</div>`; }
+    if(s.phase==='write'||s.phase==='collect'||s.phase==='swap'||s.phase==='collect2'){ const sw=s.phase==='swap'||s.phase==='collect2', tgt=sw?s.of[me]:null, pr=sw?(s.prompts[tgt]||s.prompt):(s.prompts[me]||s.prompt);
+      return `<div class="njh-sp"><div class="njh-sphd"><div class="grow"><b>${sw?`🔄 Punch up ${esc(hgName(tgt))}'s scene`:'✍️ Write!'}</b><small>${pr?esc(hgSpinTxt(pr)):sw?'Make it funnier. Add jokes, cut the dead lines, punch up the button.':'No prompt. Go wild.'}</small></div>${hgTimer(s.end)}</div>
+        <textarea class="njh-ta" id="hgSpTa" placeholder="${sw?'':'DEEGS: Write it like this.\n[Action goes in brackets]\nSTARR: (excited) And parentheticals like this!'}" spellcheck="true"></textarea>
+        <div class="njh-spft"><span id="hgSpWc"></span><span class="grow"></span>${host?'<button class="njh-chip" data-h="skip">⏭ Time\'s up</button>':''}<button class="njh-chip" data-h="done" id="hgSpDone">✅ I'm done</button></div>
+        ${sw?`<details class="njh-orig"><summary>Their original</summary><pre>${esc(s.texts[tgt]||'')}</pre></details>`:''}</div>`; }
+    if(s.phase==='reveal'){ const P=s.players||[];
+      return `<div class="njh-card"><h2>🎭 The reveal</h2><p class="njh-sub">${P.length>1?'Lines with a color stripe are the writer\'s. Highlighted lines came from the punch-up. Crossed-out lines got cut.':'Solo sprint done.'}</p>
+        ${P.map(p=>{ const pk=Object.keys(s.of||{}).find(k=>s.of[k]===p.k), orig=s.texts[p.k]||'', fin=pk&&s.punch[pk]!=null?s.punch[pk]:orig, pr=s.prompts[p.k]||s.prompt, D=pk?hgDiff(orig,fin):hgDiff(orig,orig), votes=Object.values(s.votes||{}).filter(v=>v===p.k).length;
+          return `<div class="njh-rev" style="--a:${hgCol(p.k)};--b:${pk?hgCol(pk):hgCol(p.k)}"><div class="njh-revh"><b>${esc(p.name)}'s scene</b>${pk?`<small>punched up by <span style="color:var(--b)">${esc(hgName(pk))}</span></small>`:''}${votes?' 🏆'.repeat(votes):''}</div>${pr?`<div class="njh-prompt sm">🎰 ${esc(hgSpinTxt(pr))}</div>`:''}
+            <div class="njh-diff">${D.length?D.map(o=>`<div class="d-${o.k}">${esc(o.t)}</div>`).join(''):'<i>(nothing written)</i>'}</div>
+            <div class="njh-row">${s.mode==='same'&&P.length>1&&p.k!==me?`<button class="njh-chip ${s.votes[me]===p.k?'on':''}" data-h="vote" data-of="${p.k}">🏆 This one's funnier</button>`:''}<button class="njh-chip" data-h="script" data-of="${p.k}">📄 Make it a script</button></div></div>`; }).join('')}
+        <div class="njh-row">${s.saved?'<span class="njh-ok">✅ Saved to the Practice Room</span>':'<button class="njh-go sm" data-h="save">💾 Save to the Practice Room</button>'}${HG.host?'<button class="njh-chip" data-h="again">🔁 Another round</button>':''}</div></div>`; } return ''; },
+  after(s,B){ const ta=B.querySelector('#hgSpTa'); if(!ta) return; const me=hgK(), sw=s.phase==='swap'||s.phase==='collect2', key=hgSaveKey()+(sw?'p':'w')+me;
+    let v=null; try{ v=localStorage.getItem(key); }catch(e){} ta.value=v!=null?v:(sw?(s.texts[s.of[me]]||''):(s.texts[me]||'')); ta.focus(); HG.local.spKey=key; HG.local.spSent=0; HG.local.spT=ta.value; this.update(s,B);
+    if(/collect/.test(s.phase)) this.send(true); },
+  update(s,B){ const me=hgK(), wc=B.querySelector('#hgSpWc'); if(wc){ const ta=B.querySelector('#hgSpTa'); wc.innerHTML=`${hgWords(ta?.value)} words`+(s.players||[]).filter(p=>p.k!==me).map(p=>` · <span style="color:${hgCol(p.k)}">${esc(p.name)}: ${s.wc[p.k]||0}${s.done[p.k]?' ✅':''}</span>`).join(''); }
+    const d=B.querySelector('#hgSpDone'); if(d){ d.disabled=!!s.done[me]; d.textContent=s.done[me]?'✅ Done (waiting)':'✅ I\'m done'; } },
+  send(force,done){ const ta=document.getElementById('hgSpTa'); if(!ta) return; const t=ta.value; if(!force&&t===HG.local.spLast&&!done) return; if(!force&&!done&&Date.now()-(HG.local.spSent||0)<3000){ clearTimeout(HG.local.spTm); HG.local.spTm=setTimeout(()=>this.send(),3100); return; } HG.local.spSent=Date.now(); HG.local.spLast=t; hgAct('txt',{t,done:!!done}); },
+  input(e){ if(e.target.id==='hgSpTa'){ try{ localStorage.setItem(HG.local.spKey,e.target.value); }catch(_){} this.send(); const wc=document.getElementById('hgSpWc'); if(wc) this.update(HG.s,document.getElementById('njhBody')); return; }
+    const k=e.target.dataset.hin; if(k&&e.type==='change') hgAct('cfg',{[k]:e.target.value}); },
+  click(a,el){ const s=HG.s;
+    if(a==='mode') return hgAct('cfg',{mode:el.dataset.v}); if(a==='pre') return hgAct('cfg',{w:+el.dataset.w,p:+el.dataset.p});
+    if(a==='spin'||a==='noprompt'||a==='start'||a==='skip'||a==='again') return hgAct(a,{});
+    if(a==='done') return this.send(true,true);
+    if(a==='vote') return hgAct('vote',{of:el.dataset.of});
+    if(a==='save'||a==='script'){ const P=a==='save'?(s.players||[]):[hgPlayer(el.dataset.of)].filter(Boolean); let n=0;
+      P.forEach(p=>{ const pk=Object.keys(s.of||{}).find(k=>s.of[k]===p.k), orig=s.texts[p.k]||'', fin=pk&&s.punch[pk]!=null?s.punch[pk]:orig, pr=s.prompts[p.k]||s.prompt; if(!fin.trim()) return;
+        const title=pr?`${pr.who.join(' + ')}: ${pr.what}`.slice(0,70):`${p.name}'s sprint`, note={t:'note',x:`✍️ Writing sprint · written by ${p.name}${pk?`, punched up by ${hgName(pk)}`:''}${pr?` · ${hgSpinTxt(pr)}`:''}`};
+        if(a==='save') NJP.savePractice(`✍️ ${title}`,[note,...hgParse(fin)],p.name); else NJP.saveScript(title.toUpperCase(),[note,...hgParse(fin)]); n++; });
+      if(a==='save'){ hgAct('saved',{}); toast(n?`💾 Saved ${n} piece${n===1?'':'s'} to the Practice Room`:'Nothing to save','good'); } else { toast('📄 Made it a script','good'); hgClose(); } return; } } };
+
+/* ===================================================================
+   🎤 NENJAC QUIPLASH (370): canon prompts, a cast member judges
+   =================================================================== */
+const QP_PROMPTS=['What Warren ACTUALLY puts in his coffee before rehearsal','The worst thing in the costume room (besides the 10-foot spiders)','Deegs named his newest bomb. What\'s its name?','What Starr whispers to himself every time Dean McQueen looks at him','Cas\'s guitar teacher\'s latest note on Cas\'s progress','Spencer calls THIS "just lore":','What Elea would trade her own dad for (besides a Red Bull)','Neen telepathically suggests something deeply illegal. What is it?','Dean McQueen\'s acceptance speech for getting the lead. Again.','The note Warren leaves on the call board before leaving to "play in the snow" in July','"Erm, according to my calculations…" What does Nerd say before everyone tells him to shut up?','Melissa & Marissa FINALLY get a line. What is it?','The bumper sticker on Travis\'s truck','What Chief told Siri to remind him about today','Officer McCormack\'s worst day yet (so far)','Rocco can\'t talk. What\'s written on his little whiteboard?','The cake that\'s going to put Gianni\'s Sweets on the map','Tony Morelli\'s offer you can\'t refuse','What Lorenzo yells right before doing something emotionally unwell','Monoleg wrote a message on his grenade. What does it say?','Heroin Harry got tickets to the show again. Where is he sitting?','Mister Mayor\'s last words before getting shot mid-speech: "Citizens of Nenjac City…"','How Dr. Doctor tells you you\'ve got one week to live','The title of Johnny McQueen\'s newest "video"','What Mia McQueen wrote in Deanie Pooh\'s birthday card','What Principal Schoolman forgot this time','Where Mr. Chemistryman actually is right now','Bananinem gave Warren a grant. What was it for?','What Daddy Deegs\'s ghost says now instead of "be nicer to your friends"','What Nate Deegan was REALLY doing on that island all those years','Ciggy\'s blackmail on Spencer','The sign Igor Smith carries around that says "I\'m reformed!!" also says…','A brand new song for Akufathum that isn\'t The Courtroom Shuffle','Something you should never write in the Magical Script in the vault','The vault code is 14.5 digits long. What\'s the half a digit?','A new menu item at the Nenjac City Chili\'s','Something floating in the brown water fountain','What\'s living in the theater vents (besides the rats)','The worst possible replacement director for Nenjac Theater','Starr breaks the fourth wall to tell the audience…','The advice Deegs\'s imaginary friend Jay gave him this week','Travis\'s mom fights with a shotgun. What does she fight with on special occasions?','The real reason the EMTs at Nenjac Theater are so tired','A rejected Nenjac episode title','The worst event at the Tri-Theater Games','Burgerman and Paperkid\'s newest villain','What got posted on NenjChan today','The lice wig the theater uses as a broom is retiring. Its farewell speech:','A text Elea accidentally sends in her real Italian accent','How Sean Corbin says his name is pronounced now','The Lava Lamp Girl and CD Girl fan chant for Dean','The worst seat in Nenjac Theater, and why','The name of Nerd\'s newest Saw trap','Warren\'s director notes for the whole cast, in three words','A sign you\'ve been at Nenjac Theater too long','The title of Deegs and Starr\'s buddy cop show','Cas ate an organ for lunch. Whose?','Gina has never been more cooked. Why?','Jeff likes football. What does Jeff NOT like?','Nenjac PD\'s new motto','What\'s engraved on Chief\'s truncheon','The Morelli Family\'s new totally legit business','Valentina\'s dating profile bio','A "Hell yeah, brother!" that went way too far','"He looked right at me!" What was Dean actually looking at?','Main characters have plot armor. What do the side characters have?','The title of Spencer\'s autobiography','A brand new Wheel of Doom slice','Deegs\'s one-star review of Nenjac Theater','Neen\'s tinfoil hat is picking up a signal. What\'s it saying?','The cast party theme that would get everyone arrested','The Bermuda Triangle\'s Yelp review','What Dean\'s girls scream instead of "DEAN!!!"','A rule written on the wall of the theater basement','Heisenburger\'s signature product','NWA (Nenjacians With Attitude)\'s first diss track title','The thing everyone REALLY wants to say to Warren','Starr\'s mom wants him home before 10. What happens at 10:01?','A safety tip from the Nenjac Theater orientation video','The worst thing to say at Tiffany\'s… no. The worst thing to say at a Nenjac cast party','What Gertrude said when she dumped Deegs (she goes by Trudy, actually)','The secret ingredient in Gianni\'s cannoli','What the Sheriff was thinking right before taking a bullet for McCormack','What\'s in Travis\'s gun safe besides guns','The theme of this year\'s Nenjac High prom','Warren\'s Tinder bio'].filter(x=>!/Tiffany/.test(x));
+const QP_JUDGES={
+  'Deegs':{re:/bomb|kill|dean|explo|rocket|murder|psycho/i,win:['This one\'s less shit. Now shut the fuck up.','Fine. This one. I HATE Dean McQueen, by the way.','This one gets to live.'],tie:'Both of these are buns, bro.'},
+  'Starr':{re:/!|love|dean|best|friend|happy|show|meta/i,win:['Did you see that?! This one looked right at me!','Lore dump is NUTS. This one!','Okay okay okay, this one, and I\'m not crying.'],tie:'You\'re BOTH winners!!! (That\'s not allowed, Starr.)'},
+  'Cas':{re:/organ|spleen|blood|die|death|guts|liver/i,win:['this one made me want to eat a spleen. winner','yoooooooooooooooooo','chill. this one.'],tie:'both mid. oui.'},
+  'Spencer':{re:/lore|bro|dude|balls|sigma|rizz|skibidi|gyat/i,win:['Holy hairy balls, dude. This one.','That\'s HUGE for your lore. This one!','Sup, bitches. This one wins.'],tie:'Bro, that\'s character development for both of you.'},
+  'Elea':{re:/red bull|chaos|mess|drama|gay|energy/i,win:['Oh my gay. This one.','I\'m living for the mess. This one!','Hail the chaos queen, and this one.'],tie:'Oh my gay, they\'re both mid.'},
+  'Warren':{re:/drug|weed|smoke|drunk|booze|alcohol|beer|vodka|snort|inject|high/i,win:['Pffft, I don\'t give a shit. This one. I\'m gonna go smoke.','Hey, uh, attention class… this one wins… or whatever.','This one. Don\'t follow me to the alley.'],tie:'I wasn\'t listening. Both of you, go home.'},
+  'Travis':{re:/america|eagle|truck|gun|freedom|texas|shotgun|bald/i,win:['HELL YEAH, BROTHER! This one! *high five*','First amendment, partner! This one.','RAHHHH. This one.'],tie:'Y\'all both get a participation shotgun.'},
+  'Dean McQueen':{re:/dean|me\b|lead|girls|handsome|money|\$/i,win:['Ladies, ladies. This one\'s almost as good as me.','This one. You\'re welcome.','Haha, see you gentlemen elsewhere. This one wins.'],tie:'Neither. I win. I always win.'},
+  'Nerd':{re:/math|calcul|actually|science|erm|number/i,win:['Erm, according to my calculations, this one is 37% funnier.','Erm, erm, actually… this one.'],tie:'Erm, statistically, it\'s a ti— (Everyone: "Shut the fuck up, Nerd.")',after:'Everyone: "Shut the fuck up, Nerd."'},
+  'Chief':{re:/kill|beat|truncheon|jail|cop|cops|arrest|violence|homeless/i,win:['Oh, I will. I will. This one lives. The other one gets the truncheon.','This one. The other one, step out of the vehicle.'],tie:'Both of you. Against the wall.'},
+  'Tony Morelli':{re:/mafia|pizza|italian|spaghetti|money|family|deli/i,win:['RIGATONI, MOTHERFUCKER!!! This one.','I\'mma make this one an offer it can\'t refuse.'],tie:'Neither. Gianni, escort these two out.'},
+  'Lorenzo':{re:/gun|shoot|shot|kill|ciao/i,win:['CIAO, MOTHERFUCKER!!! THIS ONE!!','Yeah! This one, boss! Right? Right??'],tie:'I shoot both? No? Okay.'},
+  'Monoleg':{re:/leg|grenade|war|ptsd|veteran/i,win:['Well hell, this ain\'t gon\' help my PTSD, but this one.','Jesus Christ. This one.'],tie:'Jesus Christ, I wonder who caused THAT tie.'},
+  'Dr. Doctor':{re:/truck|hospital|doctor|dead|die|sick/i,win:['God, I hate my job. Is it funny? Is it not funny? BlablablaBLA! This one.','This one. Now if you\'ll excuse me, I\'m saving up for a truck.'],tie:'I have bad news. You both lost. BlablablaBLA!'},
+  'Ciggy':{re:/dean|sean|smoke|cig|bored|whatever/i,win:['Ugh. Whatever. This one, I guess.','This one. Now get out of MY theater!!'],tie:'Bro, why the hell are we even doing this.'},
+  'McCormack':{re:/cop|freeze|family|sad|help/i,win:['FREEZE, MOTHERFUCKERS! …This one wins. Sorry.','This one! Finally, something goes right for me.'],tie:'Aw, what\'s with all my rounds getting tied??'},
+  'Neen':{re:/illegal|crime|weird|insane|creepy/i,win:['[NEEN] *telepathically picks this one. You don\'t want to know why.*','[NEEN] *stares at this one until it wins*'],tie:'[NEEN] *telepathically tells you both something deeply illegal*'},
+  'Gianni':{re:/cake|bak|sweet|cannoli|nice|good/i,win:['Yeah, this one!!! …Is that right, boss?','Whatever boss says… I says this one.'],tie:'You both did great!! (He\'s trying.)'},
+  'Heroin Harry':{re:/needle|drug|stab|heroin/i,win:['Yuhhhh!!! This one!!','Eughh!! …this one.'],tie:'*stabs both answers*'},
+  'Jeff':{re:/football|sport|ball/i,win:['I like football! And this one!','This one! Elea, did you see?'],tie:'I like football!'},
+  'Melissa & Marissa':{re:/line|twin|cherry|together/i,win:['We pick!/This one!','We\'re!/Judging!/This one!'],tie:'Maybe we\'ll get a tiebreaker someday…'}};
+const QP_MULT=r=>r<=2?1:r<=4?2:3;
+function qpJudgePick(j,A){ const J=QP_JUDGES[j]||{}; const sc=A.map(a=>{ const t=String(a.t||'').trim(); if(!t) return -9; return Math.random()+(J.re&&J.re.test(t)?.75:0)+Math.min(.2,t.length/400); }); if(sc.every(x=>x<0)) return -1; if(Math.abs(sc[0]-sc[1])<.04) return -1; return sc[0]>sc[1]?0:1; }
+HGG.qp={ico:'🎤',name:'Nenjac Quiplash',desc:'Funniest answer to a Nenjac prompt. A cast member judges.',
+  init:()=>({phase:'lobby',round:0,rounds:6,pass:false,prompt:'',ans:{},order:[],judge:'',win:null,line:'',pts:{},end:0,used:[],turn:0}),
+  key:s=>/^(lobby|end)$/.test(s.phase)?s.phase+'|'+s.v:s.phase+'|'+s.round+'|'+(s.pass?s.turn:''),
+  update(s,B){ if(s.phase!=='answer') return; const pl=B.querySelector('.njh-pl'); if(pl) pl.outerHTML=hgPlayersHTML(s,p=>s.ans[p.k]!=null?' ✅':' ✍️'); const w=B.querySelector('#qpWait'); if(w) w.textContent=(s.players||[]).filter(p=>s.ans[p.k]==null).map(p=>p.name).join(', ')||'the judge'; },
+  act(s,a,d,by){
+    if(a==='pass'){ if(d.on){ s.pass=true; s.players=[{k:'p1',name:String(d.a||'Player 1').slice(0,24)},{k:'p2',name:String(d.b||'Player 2').slice(0,24)}]; } else { s.pass=false; s.players=[{k:hgK(),name:hgMe()}]; } return; }
+    if(a==='rounds'){ s.rounds=Math.max(2,Math.min(12,+d.n||6)); return; }
+    if(a==='start'||a==='next'){ if(s.phase==='judge'&&s.round>=s.rounds){ s.phase='end'; return; } if(a==='start'){ s.round=0; s.pts={}; s.used=[]; } s.round++; let pool=QP_PROMPTS.map((p,i)=>i).filter(i=>!s.used.includes(i)); if(!pool.length){ s.used=[]; pool=QP_PROMPTS.map((p,i)=>i); } const i=hgPick(pool); s.used.push(i); s.prompt=QP_PROMPTS[i]; s.ans={}; s.win=null; s.line=''; s.judge=''; s.turn=0; s.phase='answer'; s.end=Date.now()+(s.pass?600e3:90e3); return; }
+    if(a==='ans'){ if(s.phase!=='answer') return false; const k=s.pass?(s.players[s.turn]?.k):by; if(!k) return false; s.ans[k]=String(d.t||'').trim().slice(0,160)||'(no answer)'; if(s.pass) s.turn++; return; }
+    if(a==='rematch'){ s.phase='lobby'; s.round=0; s.pts={}; return; }
+    if(a==='skip'){ s.end=Date.now(); return; } return false; },
+  tick(s){ if(s.phase!=='answer') return false; const P=s.players||[]; if(P.length<2) return false; if(Date.now()>=s.end||P.every(p=>s.ans[p.k]!=null)){ this.judge(s); return true; } return false; },
+  judge(s){ const P=s.players.slice(0,2), A=hgShuf(P.map(p=>({k:p.k,t:s.ans[p.k]||''}))); const judges=Object.keys(QP_JUDGES); s.judge=hgPick(judges); s.order=A.map(a=>a.k);
+    const w=qpJudgePick(s.judge,A), J=QP_JUDGES[s.judge]; s.win=w<0?'tie':A[w].k; s.line=w<0?J.tie:hgPick(J.win)+(J.after?` ${J.after}`:''); const pts=100*QP_MULT(s.round);
+    if(w<0) P.forEach(p=>s.pts[p.k]=(s.pts[p.k]||0)+(s.ans[p.k]&&s.ans[p.k]!=='(no answer)'?Math.round(pts/2):0)); else s.pts[s.win]=(s.pts[s.win]||0)+pts; s.phase='judge'; s.jt=Date.now(); },
+  paint(s){ const me=hgK(), host=HG.host, P=s.players||[];
+    if(s.phase==='lobby') return `<div class="njh-card"><h2>🎤 Nenjac Quiplash</h2><p class="njh-sub">Everyone answers the same Nenjac prompt on their own phone. Then a random cast member shows up and picks the winner. Rounds 3–4 are worth double, 5–6 triple.</p>
+      ${hgPlayersHTML(s)}${s.pass?'<p class="njh-sub">📱 Pass-and-play: one phone, take turns typing.</p>':''}
+      ${host?`<label class="njh-lab">Rounds</label><div class="njh-row">${[4,6,8].map(n=>`<button class="njh-chip ${s.rounds===n?'on':''}" data-h="rounds" data-n="${n}">${n}</button>`).join('')}</div>
+        <details class="njh-pass" ${s.pass?'open':''}><summary>📱 Only one phone? Pass-and-play</summary><div class="njh-row"><input class="njh-in" id="qpA" placeholder="Player 1" value="${esc(s.pass?P[0]?.name:hgMe())}"><input class="njh-in" id="qpB" placeholder="Player 2" value="${esc(s.pass?P[1]?.name:'')}"><button class="njh-chip" data-h="pass">${s.pass?'Update':'Use one phone'}</button>${s.pass?'<button class="njh-chip" data-h="unpass">Back to separate phones</button>':''}</div></details>
+        <button class="njh-go" data-h="start" ${P.length<2?'disabled':''}>${P.length<2?'Waiting for a second player…':'Start'}</button>`:'<p class="njh-sub">Waiting for the host to start…</p>'}</div>`;
+    if(s.phase==='answer'){ const mine=s.pass?P[s.turn]:hgPlayer(me), done=mine?s.ans[mine.k]!=null:true;
+      return `<div class="njh-card njh-qp"><div class="njh-qprd">Round ${s.round} of ${s.rounds}${QP_MULT(s.round)>1?` · <b>${QP_MULT(s.round)===2?'Double':'Triple'} points</b>`:''}${s.pass?'':hgTimer(s.end)}</div><div class="njh-qpq">${esc(s.prompt)}</div>
+        ${s.pass&&mine?`<p class="njh-sub">📱 <b style="color:${hgCol(mine.k)}">${esc(mine.name)}</b>'s turn. Everyone else, look away.</p>`:''}
+        ${mine&&!done?`<textarea class="njh-in big" id="qpIn" maxlength="160" placeholder="Your answer…"></textarea><button class="njh-go" data-h="ans">Lock it in</button>`:`<p class="njh-sub">✅ Locked in. Waiting on <span id="qpWait">${P.filter(p=>s.ans[p.k]==null).map(p=>esc(p.name)).join(', ')||'the judge'}</span>…</p>`}
+        ${hgPlayersHTML(s,p=>s.ans[p.k]!=null?' ✅':' ✍️')}${host&&!s.pass?'<button class="njh-chip" data-h="skip">⏭ Out of time</button>':''}</div>`; }
+    if(s.phase==='judge'){ const f=hgFace(s.judge,s.win==='tie'?'confus|bored|annoy|sus':'laugh|happy|smug|excit|grin'), last=s.round>=s.rounds;
+      return `<div class="njh-card njh-qp"><div class="njh-qprd">Round ${s.round} of ${s.rounds}</div><div class="njh-qpq sm">${esc(s.prompt)}</div>
+        <div class="njh-qpa">${s.order.map((k,i)=>`<div class="njh-ans a${i} ${s.win===k?'win':s.win==='tie'?'tie':'lose'}" style="--c:${hgCol(k)}"><q>${esc(s.ans[k]||'(no answer)')}</q><small class="njh-by">${esc(hgName(k))}${s.win===k?` · +${100*QP_MULT(s.round)}`:''}</small></div>`).join('')}</div>
+        <div class="njh-judge">${f?`<img src="${esc(f.src)}" alt="">`:`<span class="njh-av0 big">${esc(s.judge[0])}</span>`}<div class="njh-bub"><b>${esc(s.judge)}</b> is judging…<span class="njh-verdict">${esc(s.line)}</span></div></div>
+        <div class="njh-score">${P.slice().sort((a,b)=>(s.pts[b.k]||0)-(s.pts[a.k]||0)).map(p=>`<span style="--c:${hgCol(p.k)}"><i></i>${esc(p.name)} <b>${s.pts[p.k]||0}</b></span>`).join('')}</div>
+        <button class="njh-go late" data-h="next">${last?'🏆 Final scores':'Next round ▶'}</button></div>`; }
+    if(s.phase==='end'){ const R=P.slice().sort((a,b)=>(s.pts[b.k]||0)-(s.pts[a.k]||0)), tie=R.length>1&&(s.pts[R[0].k]||0)===(s.pts[R[1].k]||0), j=hgPick(Object.keys(QP_JUDGES)), f=hgFace(j,'happy|laugh|excit|smug');
+      return `<div class="njh-card njh-center njh-qp"><div class="njh-big">🏆</div><h2>${tie?'It\'s a tie. Rematch.':`${esc(R[0]?.name)} wins!`}</h2><div class="njh-score big">${R.map(p=>`<span style="--c:${hgCol(p.k)}"><i></i>${esc(p.name)} <b>${s.pts[p.k]||0}</b></span>`).join('')}</div>
+        <div class="njh-judge static">${f?`<img src="${esc(f.src)}" alt="">`:''}<div class="njh-bub"><b>${esc(j)}</b><span class="njh-verdict">${esc(tie?QP_JUDGES[j].tie:hgPick(QP_JUDGES[j].win).replace(/this one/gi,R[0]?.name||'this one'))}</span></div></div>
+        ${HG.host?'<button class="njh-go" data-h="rematch">🔁 Rematch</button>':''}</div>`; } return ''; },
+  after(s,B){ B.querySelector('#qpIn')?.focus(); if(s.phase==='judge'){ try{ imSound&&setTimeout(()=>imSound('open'),2600); }catch(e){} } },
+  click(a,el){ if(a==='rounds') return hgAct('rounds',{n:+el.dataset.n}); if(a==='pass') return hgAct('pass',{on:1,a:document.getElementById('qpA').value,b:document.getElementById('qpB').value||'Player 2'}); if(a==='unpass') return hgAct('pass',{on:0});
+    if(a==='ans'){ const t=document.getElementById('qpIn').value.trim(); if(!t) return toast('Type something funny first'); return hgAct('ans',{t}); }
+    if(['start','next','rematch','skip'].includes(a)) return hgAct(a,{}); } };
+
+/* ===================================================================
+   📊 TIER LIST (372): S–F plus themes, live drag between devices
+   =================================================================== */
+const TL_TIERS=['S','A','B','C','D','F'], TL_COLS=['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fbfff'];
+const TL_THEMES=[['Classic S–F',null],['Would survive a horror movie',['Final girl','Makes the sequel','Dies in act 2','Dies in the cold open','Is the killer']],['Worst roommate',null],['Most likely to get arrested by Chief',null],['Best singer in Akufathum',null],['Would sell out the theater to the Mafia',['Already did','For a Red Bull','For the right price','Never','Is the Mafia']],['Who you\'d trust with your Red Bull',null],['Best to be stuck in an elevator with',null],['Most cooked',['Never been more cooked','Well done','Medium','Rare','Raw']],['Best rapper for NWA',null],['Who survives the Bermuda Triangle',['Comes back stronger','Comes back weird','Hides on an island','Never seen again']],['Most main character energy',null],['Worst replacement director',null],['Who Neen would telepathically recruit',null],['Most likely to get needle-stabbed by Heroin Harry',null],['Best at keeping a secret',null]];
+function tlMk(theme,labels){ const L=labels||TL_TIERS; return L.map((n,i)=>({n,c:labels?TL_COLS[Math.min(i,5)]:TL_COLS[i],k:[]})); }
+function tlItems(){ const F=HG.faces||[], by={}; F.forEach(f=>(by[f.char]=by[f.char]||[]).push(f)); const out={};
+  Object.keys(by).forEach(c=>{ if(/^(citizen|mafioso cluster|handler)$/i.test(c)) return; const L=by[c], k=njSlug(c.split(' ')[0]); const b=L.find(f=>f.stem===k)||L.find(f=>/base|neutral|normal|default/.test(f.stem))||L.slice().sort((a,b2)=>a.stem.length-b2.stem.length)[0]; out['c:'+njSlug(c)]={n:c.replace(/(^|\s)\S/g,m=>m.toUpperCase()),p:b.p}; });
+  if(!Object.keys(out).length) HG_CAST.forEach(n=>out['c:'+njSlug(n)]={n}); return out; }
+function tlRank(n){ const k=hgCharKey(n); const i=HG_MAIN.findIndex(m=>{ const mk=hgCharKey(m); return mk===k||mk.split(' ')[0]===k.split(' ')[0]; }); return i<0?99:i; }
+function tlBox(){ const T=NJP.tiers(); if(!T.lists||typeof T.lists!=='object') T.lists={}; return T.lists; }
+HGG.tl={ico:'📊',name:'Tier List',desc:'Rank the cast together, live. S to F, or a theme.',keep:true,
+  init:(o)=>{ const items=o.items||tlItems(), th=o.theme||'Classic S–F', lab=o.labels||(TL_THEMES.find(t=>t[0]===th)||[])[1]||null; const tiers=o.tiers||tlMk(th,lab); const used=new Set(tiers.flatMap(t=>t.k)); return {phase:'list',theme:th,tiers,items,pool:Object.keys(items).filter(k=>!used.has(k)).sort((a,b)=>tlRank(items[a].n)-tlRank(items[b].n)||items[a].n.localeCompare(items[b].n)),from:o.from||''}; },
+  key:s=>'list',
+  act(s,a,d){ if(a==='mv'){ const k=d.k; if(!s.items[k]) return false; s.tiers.forEach(t=>t.k=t.k.filter(x=>x!==k)); s.pool=s.pool.filter(x=>x!==k); const L=d.r==='pool'?s.pool:s.tiers[+d.r]?.k; if(!L) return false; L.splice(Math.max(0,Math.min(L.length,d.i==null?L.length:+d.i)),0,k); return; }
+    if(a==='theme'){ const lab=d.labels||(TL_THEMES.find(t=>t[0]===d.t)||[])[1]||null; s.theme=String(d.t||'Tier list').slice(0,80); const old=s.tiers.flatMap(t=>t.k); s.tiers=tlMk(s.theme,lab); s.pool=[...new Set(old.concat(s.pool))]; return; }
+    if(a==='label'){ const t=s.tiers[+d.i]; if(t) t.n=String(d.n||'').slice(0,24)||t.n; return; }
+    if(a==='addrow'){ s.tiers.push({n:'New',c:TL_COLS[s.tiers.length%6],k:[]}); return; }
+    if(a==='delrow'){ const t=s.tiers.splice(+d.i,1)[0]; if(t) s.pool.push(...t.k); return; }
+    if(a==='text'){ const k='t:'+uid(); s.items[k]={n:String(d.n||'').slice(0,40)}; s.pool.push(k); return; }
+    if(a==='reset'){ s.tiers.forEach(t=>{ s.pool.push(...t.k); t.k=[]; }); return; } return false; },
+  paint(s){ return `<div class="njh-tl"><div class="njh-tlhd"><select class="njh-in" data-hin="theme">${TL_THEMES.map(t=>`<option ${t[0]===s.theme?'selected':''}>${esc(t[0])}</option>`).join('')}${TL_THEMES.find(t=>t[0]===s.theme)?'':`<option selected>${esc(s.theme)}</option>`}<option value="__custom">✏️ Make your own theme…</option></select>
+      <span class="grow"></span><button class="njh-chip" data-h="text">➕ Text</button><button class="njh-chip" data-h="addrow">➕ Row</button><button class="njh-chip" data-h="save">💾 Save</button><button class="njh-chip" data-h="png">🖼 Image</button><button class="njh-chip" data-h="reset">↺</button></div>
+      <h2 class="njh-tlth">${esc(s.theme)}</h2><div id="tlRows"></div><p class="njh-sub">Drag faces into a row (or tap one, then tap a row). Tap a row's label to rename it.</p><div class="njh-tlpool" data-tlr="pool" id="tlPool"></div></div>`; },
+  after(s,B){ this.update(s,B); },
+  update(s,B){ const it=k=>{ const x=s.items[k]; if(!x) return ''; const src=x.p?NJP.kitSrc(x.p):''; return `<div class="njh-tli ${HG.local.tlSel===k?'sel':''}" data-tlk="${esc(k)}" title="${esc(x.n)}">${src?`<img src="${esc(src)}" alt="" draggable="false">`:`<span class="njh-tlt">${esc(x.n)}</span>`}<small>${esc(x.n)}</small></div>`; };
+    const R=B.querySelector('#tlRows'); if(!R) return; if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.tll!=null){ clearTimeout(HG.local.tlT); HG.local.tlT=setTimeout(()=>this.update(HG.s,document.getElementById('njhBody')),800); return; } const th=B.querySelector('.njh-tlth'); if(th) th.textContent=s.theme; const sel=B.querySelector('[data-hin="theme"]'); if(sel&&TL_THEMES.find(t=>t[0]===s.theme)) sel.value=s.theme;
+    R.innerHTML=s.tiers.map((t,i)=>`<div class="njh-tlrow"><div class="njh-tllab" style="background:${t.c}" contenteditable="true" spellcheck="false" data-tll="${i}">${esc(t.n)}</div><div class="njh-tlz" data-tlr="${i}">${t.k.map(it).join('')}</div>${s.tiers.length>2?`<button class="njh-tlx" data-h="delrow" data-i="${i}" aria-label="Remove row">✕</button>`:''}</div>`).join('');
+    B.querySelector('#tlPool').innerHTML=s.pool.map(it).join('')||'<i class="njh-sub">Everyone\'s ranked. 👏</i>';
+    R.querySelectorAll('[data-tll]').forEach(el=>{ el.onblur=()=>{ const n=el.textContent.trim(); if(n&&n!==s.tiers[+el.dataset.tll]?.n) hgAct('label',{i:+el.dataset.tll,n}); }; el.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); el.blur(); } }; }); },
+  input(e){ if(e.target.dataset.hin==='theme'&&e.type==='change'){ let t=e.target.value; if(t==='__custom'){ t=prompt('Name your theme (like "Would survive a zombie apocalypse")'); if(!t){ e.target.value=HG.s.theme; return; } const lab=prompt('Row names, separated by commas (leave empty for S, A, B, C, D, F)',''); return hgAct('theme',{t,labels:lab?lab.split(',').map(x=>x.trim()).filter(Boolean).slice(0,10):null}); } if(HG.s.tiers.some(x=>x.k.length)&&!confirm('Switch to "'+t+'"? Everyone goes back to the bottom so you can rank them for the new theme.')){ e.target.value=HG.s.theme; return; } hgAct('theme',{t}); } },
+  move(k,r,i){ const s=HG.s; this.act(s,'mv',{k,r,i}); HG.local.tlSel=null; this.update(s,document.getElementById('njhBody')); hgAct('mv',{k,r,i}); },
+  down(e){ const el=e.target.closest('.njh-tli'); if(!el||e.button>0) return; const k=el.dataset.tlk, sx=e.clientX, sy=e.clientY; let gh=null, moved=false; const self=this;
+    const mv=ev=>{ if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<7) return; if(!moved){ moved=true; gh=el.cloneNode(true); gh.classList.add('njh-ghost'); document.body.appendChild(gh); el.classList.add('drag'); } gh.style.left=(ev.clientX-36)+'px'; gh.style.top=(ev.clientY-36)+'px'; ev.preventDefault(); };
+    const up=ev=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); el.classList.remove('drag');
+      if(!moved){ HG.local.tlSel=HG.local.tlSel===k?null:k; self.update(HG.s,document.getElementById('njhBody')); return; }
+      gh.remove(); const tgt=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-tlr]'); if(!tgt) return; const kids=[...tgt.querySelectorAll('.njh-tli')].filter(x=>x!==el); let i=0;
+      kids.forEach(c=>{ const r=c.getBoundingClientRect(), cy=r.top+r.height/2; if(cy<ev.clientY-r.height/2||(Math.abs(cy-ev.clientY)<=r.height/2&&r.left+r.width/2<ev.clientX)) i++; });
+      self.move(k,tgt.dataset.tlr,i); };
+    window.addEventListener('pointermove',mv,{passive:false}); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); },
+  click(a,el,e){ const s=HG.s; if(a==='text'){ const n=prompt('Add something to rank (a place, an episode, a running gag…)'); if(n&&n.trim()) hgAct('text',{n:n.trim()}); return; }
+    if(a==='addrow'||a==='reset') return hgAct(a,{}); if(a==='delrow') return hgAct('delrow',{i:+el.dataset.i});
+    if(a==='save'){ const id=s.from||uid(); s.from=id; tlBox()[id]={id,theme:s.theme,tiers:s.tiers.map(t=>({n:t.n,c:t.c,k:t.k.slice()})),items:Object.fromEntries(Object.entries(s.items).filter(([k])=>s.tiers.some(t=>t.k.includes(k)))),at:Date.now(),by:hgMe()}; NJP.save(); return toast('💾 Saved. It\'s on the Hangout home screen and syncs to the other device.','good'); }
+    if(a==='png') return tlPng(s); },
+  homeExtra(X){ const L=Object.values(tlBox()).filter(x=>x&&x.id).sort((a,b)=>b.at-a.at).slice(0,12); if(!L.length) return;
+    X.insertAdjacentHTML('beforeend',`<h3 class="njh-h3">📊 Saved tier lists</h3><div class="njh-list">${L.map(l=>`<button class="njh-li" data-tlopen="${esc(l.id)}"><b>${esc(l.theme)}</b><small>${esc(l.by||'')} · ${new Date(l.at).toLocaleDateString()} · ${l.tiers.map(t=>t.k.length).reduce((a,b)=>a+b,0)} ranked</small></button>`).join('')}</div>`);
+    X.querySelectorAll('[data-tlopen]').forEach(b=>b.onclick=()=>{ const l=tlBox()[b.dataset.tlopen]; if(!l) return; const items={...tlItems(),...l.items}; hgStart('tl',{theme:l.theme,tiers:l.tiers.map(t=>({...t,k:t.k.slice()})),items,from:l.id}); }); } };
+document.addEventListener('click',e=>{ if(HG.view!=='tl'||!HG.local.tlSel) return; const z=e.target.closest('#njHang [data-tlr]'); if(!z||e.target.closest('.njh-tli')) return; HGG.tl.move(HG.local.tlSel,z.dataset.tlr,null); });
+async function tlPng(s){ const W=1400, rowH=150, lab=190, pad=12, sz=rowH-2*pad, per=Math.floor((W-lab-pad)/(sz+8)); const rows=s.tiers.map(t=>Math.max(1,Math.ceil(t.k.length/per))); const H=110+rows.reduce((a,b)=>a+b*rowH,0)+30;
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d'); g.fillStyle='#1a1a24'; g.fillRect(0,0,W,H); g.fillStyle='#fff'; g.font='800 54px system-ui,sans-serif'; g.textBaseline='middle'; g.fillText(s.theme,30,58);
+  const load=src=>new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=src; }); let y=110;
+  for(let i=0;i<s.tiers.length;i++){ const t=s.tiers[i], h=rows[i]*rowH; g.fillStyle=t.c; g.fillRect(0,y,lab,h); g.fillStyle='#111'; g.font=`900 ${t.n.length>3?Math.max(20,Math.min(40,300/t.n.length)):64}px system-ui,sans-serif`; g.textAlign='center'; const words=t.n.split(' '); if(t.n.length>10&&words.length>1){ const half=Math.ceil(words.length/2); g.fillText(words.slice(0,half).join(' '),lab/2,y+h/2-18); g.fillText(words.slice(half).join(' '),lab/2,y+h/2+18); } else g.fillText(t.n,lab/2,y+h/2); g.textAlign='left';
+    g.fillStyle='#262633'; g.fillRect(lab,y,W-lab,h); g.fillStyle='#000'; g.fillRect(0,y+h-2,W,2);
+    for(let j=0;j<t.k.length;j++){ const x=s.items[t.k[j]], cx=lab+pad+(j%per)*(sz+8), cy=y+pad+Math.floor(j/per)*rowH; const im=x&&x.p?await load(NJP.kitSrc(x.p)):null;
+      if(im){ const sc=Math.min(sz/im.width,sz/im.height); g.drawImage(im,cx+(sz-im.width*sc)/2,cy+(sz-im.height*sc)/2,im.width*sc,im.height*sc); } else { g.fillStyle='#3a3a4d'; g.fillRect(cx,cy,sz,sz); g.fillStyle='#fff'; g.font='700 18px system-ui'; g.textAlign='center'; String(x?.n||'').split(' ').slice(0,3).forEach((w,wi)=>g.fillText(w,cx+sz/2,cy+sz/2-18+wi*20)); g.textAlign='left'; } }
+    y+=h; }
+  g.fillStyle='#888'; g.font='600 16px system-ui'; g.fillText('Nenjac Creator · Tier List',30,H-15); c.toBlob(b=>{ hgDl(`Tier list - ${s.theme.replace(/[^\w .-]/g,'').slice(0,50)}.png`,b); toast('🖼 Saved the image','good'); },'image/png'); }
+
+/* ===================================================================
+   [6.6] 🎙 IMPROV EPISODE MAKER (shared by the computer and the phone)
+   Push-to-talk, one line at a time, so you can think as long as you
+   want between lines. The export glues the lines back together with a
+   natural gap. Two phones over live, or pass one phone around.
+   =================================================================== */
+const IMP={db:null,ac:null,cache:{},pend:{},who:njLsG('nenjac.impWho',''),tx:njLsG('nenjac.impTx',true),play:0,lastMine:null,redo:false,twSeen:0,svT:0,busy:false};
+const IREC={rec:null,chunks:[],sr:null,text:'',t0:0,stream:null,on:false,timer:0};
+const IMP_SFX=[['boom','💥','Vine boom'],['door','🚪','Door slam'],['scratch','💿','Record scratch'],['laugh','😂','Laugh track'],['crickets','🦗','Crickets'],['rimshot','🥁','Ba-dum-tss'],['airhorn','📯','Air horn'],['sad','🎺','Sad trombone']];
+const IMP_MUSIC=[['sitcom','📺 Sitcom'],['lofi','🎧 Lo-fi'],['spooky','👻 Spooky'],['none','🔇 None']];
+const IMP_PACE=[['tight','⚡ Tight',.16],['natural','🗣 Natural',.32],['slow','🐢 Slow',.6]];
+const IMP_ACTS=['Cold Open','Act 1','Act 2','Act 3','Tag'];
+const impSfxName=n=>(IMP_SFX.find(x=>x[0]===n)||[n,'🔊',n]);
+
+/* ---------- storage: sessions + audio live on the device that hosts ---------- */
+function impDb(){ return IMP.db||(IMP.db=new Promise((res,rej)=>{ const r=indexedDB.open('nenjac-improv',1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('sess')) d.createObjectStore('sess',{keyPath:'id'}); if(!d.objectStoreNames.contains('aud')) d.createObjectStore('aud'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); }
+async function impTx(store,mode,fn){ const d=await impDb(); return new Promise((res,rej)=>{ const t=d.transaction(store,mode), st=t.objectStore(store); let out; const rq=fn(st); if(rq) rq.onsuccess=()=>{ out=rq.result; }; t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); }
+const impPutAud=(id,blob)=>impTx('aud','readwrite',st=>st.put(blob,id));
+const impGetAud=id=>impTx('aud','readonly',st=>st.get(id));
+const impPutSess=s=>impTx('sess','readwrite',st=>st.put(JSON.parse(JSON.stringify({...s,players:[]}))));
+const impAllSess=()=>impTx('sess','readonly',st=>st.getAll());
+async function impDelSess(s){ await impTx('aud','readwrite',st=>{ (s.items||[]).concat(s.blo||[]).filter(i=>i.k==='v').forEach(i=>st.delete(i.id)); }); await impTx('sess','readwrite',st=>st.delete(s.id)); }
+function impAC(){ try{ IMP.ac=IMP.ac||new (window.AudioContext||window.webkitAudioContext)(); if(IMP.ac.state==='suspended') IMP.ac.resume().catch(()=>{}); }catch(e){} return IMP.ac; }
+
+/* ---------- recording (hold to talk, or tap once for hands-free) ---------- */
+async function impRecStart(onTick){ if(IREC.on) return true; if(!(navigator.mediaDevices&&window.MediaRecorder)){ toast('This browser can\'t record audio','bad'); return false; }
+  try{ IREC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }catch(e){ toast('Mic blocked. Allow the microphone for this site and try again.','bad'); return false; }
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t))||''; IREC.chunks=[]; IREC.text=''; IREC.on=true; IREC.t0=Date.now();
+  IREC.rec=new MediaRecorder(IREC.stream,mt?{mimeType:mt,audioBitsPerSecond:64000}:{audioBitsPerSecond:64000}); IREC.rec.ondataavailable=e=>{ if(e.data&&e.data.size) IREC.chunks.push(e.data); }; IREC.rec.start(250);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; IREC.sr=null; if(SR&&IMP.tx){ try{ const r=new SR(); r.lang=navigator.language||'en-US'; r.continuous=true; r.interimResults=true; let fin='';
+      r.onresult=ev=>{ let interim=''; for(let i=ev.resultIndex;i<ev.results.length;i++){ const t=ev.results[i][0].transcript; if(ev.results[i].isFinal) fin+=t+' '; else interim+=t; } IREC.text=(fin+interim).trim(); onTick&&onTick(); };
+      r.onerror=()=>{}; r.onend=()=>{ if(IREC.on){ try{ r.start(); }catch(e){} } }; r.start(); IREC.sr=r; }catch(e){ IREC.sr=null; } }
+  clearInterval(IREC.timer); IREC.timer=setInterval(()=>{ onTick&&onTick(); if(Date.now()-IREC.t0>180e3) impStopSend(); },250); return true; }
+function impRecStop(){ return new Promise(res=>{ if(!IREC.on) return res(null); IREC.on=false; clearInterval(IREC.timer); const dur=(Date.now()-IREC.t0)/1000; try{ IREC.sr&&IREC.sr.stop(); }catch(e){}
+  const done=()=>{ try{ IREC.stream.getTracks().forEach(t=>t.stop()); }catch(e){} const type=IREC.rec?.mimeType||IREC.chunks[0]?.type||'audio/webm', blob=new Blob(IREC.chunks,{type}); if(dur<.5||!blob.size) return res(null);
+    const fr=new FileReader(); fr.onload=()=>res({aud:fr.result,mime:type,dur:Math.round(dur*10)/10,text:IREC.text.trim(),blob}); fr.onerror=()=>res(null); fr.readAsDataURL(blob); };
+  setTimeout(()=>{ try{ if(IREC.rec.state!=='inactive'){ IREC.rec.onstop=()=>setTimeout(done,300); IREC.rec.stop(); } else done(); }catch(e){ done(); } },220); }); }
+async function impPeak(blob){ try{ const b=await impAC().decodeAudioData(await blob.arrayBuffer()); let pk=0; for(let c=0;c<b.numberOfChannels;c++){ const d=b.getChannelData(c); for(let i=0;i<d.length;i+=7){ const v=Math.abs(d[i]); if(v>pk) pk=v; } } return pk; }catch(e){ return -1; } }
+async function impStopSend(){ const m=await impRecStop(); impMicUI(); if(!m){ toast('Too short. Hold the button while you talk (or tap once, talk, tap again).'); return; }
+  if(IMP.tx&&m.text){ const pk=await impPeak(m.blob); if(pk>=0&&pk<.003){ IMP.tx=false; njLsS('nenjac.impTx',false); toast('🎙 That line came out silent. This phone can\'t record and transcribe at the same time, so transcribing is off here now. Say it again.','bad'); impMicUI(); return; } }
+  const c={id:uid(),who:IMP.who||'?',name:hgMe(),aud:m.aud,mime:m.mime,dur:m.dur,text:m.text,re:IMP.redo?IMP.lastMine:null}; IMP.redo=false; IMP.lastMine=c.id;
+  if(HG.host) await impAddClip(c); else { IMP.pend[c.id]={c,at:Date.now()}; try{ lvSend({k:'hgc',c}); }catch(e){} impMicUI(); } }
+setInterval(()=>{ const now=Date.now(); Object.values(IMP.pend).forEach(p=>{ if(HG.s&&(HG.s.items||[]).concat(HG.s.blo||[]).some(i=>i.id===p.c.id)){ delete IMP.pend[p.c.id]; return; } if(now-p.at>6000){ p.at=now; try{ lvSend({k:'hgc',c:p.c}); }catch(e){} } }); },2000);
+function impAck(m){ if(m&&m.id){ delete IMP.pend[m.id]; impMicUI(); } }
+async function impAddClip(c){ const s=HG.s; if(!s||HG.g!=='im'||!c||!c.id) return; const known=(s.items||[]).concat(s.blo||[]).some(i=>i.id===c.id);
+  if(!known){ try{ const blob=await (await fetch(c.aud)).blob(); await impPutAud(c.id,blob); }catch(e){ return; }
+    const it={id:c.id,k:'v',who:c.who||'?',by:c.name||'',dur:c.dur||0,text:c.text||'',star:false,at:Date.now()};
+    if(c.re){ const i=s.items.findIndex(x=>x.id===c.re); if(i>=0){ s.blo=s.blo||[]; s.blo.push({...s.items[i],re:1}); s.items[i]=it; } else s.items.push(it); } else s.items.push(it); hgBcast(); }
+  try{ lvSend({k:'hgk',id:c.id}); }catch(e){} }
+function impRecvClip(c){ impAddClip(c); }
+
+/* ---------- the game ---------- */
+function impScene(s){ for(let i=s.items.length-1;i>=0;i--) if(s.items[i].k==='sc') return s.items[i]; return null; }
+function impLines(s){ return (s.items||[]).filter(i=>i.k==='v'); }
+HGG.im={ico:'🎙',name:'Improv Episode',desc:'Improv an episode one line at a time. Think as long as you want between lines.',keep:true,
+  init:(o)=>o.sess?{...o.sess,players:[]}:{phase:'setup',title:'',mode:'two',spin:hgSpin(2),first:'Cold Open',items:[],blo:[],music:'sitcom',pace:'natural',stings:true,twist:null,at:Date.now()},
+  key:s=>s.phase==='setup'?'setup|'+s.v:s.phase==='done'?['done',s.pace,s.music,s.stings,impLines(s).length,(s.blo||[]).length].join('|'):s.phase,
+  saved(s){ clearTimeout(IMP.svT); IMP.svT=setTimeout(()=>impPutSess(s).catch(()=>{}),500); },
+  ending(s){ impPutSess(s).catch(()=>{}); },
+  act(s,a,d,by,name){ const sc=impScene(s);
+    if(a==='cfg'){ ['title','mode','music','pace','first'].forEach(k=>{ if(d[k]!=null) s[k]=String(d[k]).slice(0,80); }); if(d.stings!=null) s.stings=!!d.stings; return; }
+    if(a==='respin'){ if(d.f==='where') s.spin.where=hgPick(HG_WHERE); else if(d.f==='what') s.spin.what=hgPick(HG_WHAT); else if(d.f==='who') s.spin.who=hgShuf(HG_MAIN).slice(0,Math.max(2,s.spin.who.length||2)); else s.spin=hgSpin(Math.max(2,s.spin.who.length||2)); return; }
+    if(a==='cast'){ const L=s.phase==='setup'||!sc?s.spin.who:sc.cast; if(d.add&&!L.includes(d.add)) L.push(String(d.add).slice(0,40)); if(d.del){ const i=L.indexOf(d.del); if(i>=0) L.splice(i,1); } return; }
+    if(a==='go'){ s.phase='rec'; if(!s.items.some(i=>i.k==='sc')) s.items.push({id:uid(),k:'sc',name:s.first||'Cold Open',where:s.spin.where,what:s.spin.what,cast:s.spin.who.slice()}); return; }
+    if(a==='scene'){ s.items.push({id:uid(),k:'sc',name:String(d.name||'Scene').slice(0,40),where:String(d.where||'').slice(0,120),what:String(d.what||'').slice(0,160),cast:(d.cast||sc?.cast||[]).slice(0,12)}); return; }
+    if(a==='sfx'){ if(!IMP_SFX.find(x=>x[0]===d.n)) return false; s.items.push({id:uid(),k:'sfx',n:d.n,by:name||''}); return; }
+    if(a==='twist'){ const used=new Set(s.items.filter(i=>i.k==='tw').map(i=>i.x)); let pool=HG_TWISTS.filter(x=>!used.has(x)); if(!pool.length) pool=HG_TWISTS; const x=hgPick(pool); s.items.push({id:uid(),k:'tw',x}); s.twist={x,at:Date.now()}; return; }
+    if(a==='star'||a==='txt'||a==='who'){ const it=s.items.find(i=>i.id===d.id); if(!it) return false; if(a==='star') it.star=!it.star; if(a==='txt') it.text=String(d.t||'').slice(0,2000); if(a==='who') it.who=String(d.who||'?').slice(0,40); return; }
+    if(a==='del'){ const i=s.items.findIndex(x=>x.id===d.id); if(i<0) return false; const it=s.items.splice(i,1)[0]; if(it.k==='v'){ s.blo=s.blo||[]; s.blo.push({...it,cut:1}); } return; }
+    if(a==='fin'){ s.phase='done'; return; } if(a==='more'){ s.phase='rec'; return; } return false; },
+  paint(s){ const host=HG.host;
+    if(s.phase==='setup') return `<div class="njh-card"><h2>🎙 Improv Episode Maker</h2><p class="njh-sub">You record one line at a time, so take as long as you need to think. The export closes the gaps, so it sounds like you were firing back and forth.</p>
+      ${host?`<input class="njh-in" data-hin="title" placeholder="Episode title (optional)" value="${esc(s.title)}">`:`<h3>${esc(s.title||'Untitled improv')}</h3>`}
+      <div class="njh-seg" ${host?'':'inert'}><button data-h="mode" data-v="two" class="${s.mode==='two'?'on':''}"><b>📱📱 Everyone on their own phone</b><small>Cleaner audio. Each phone records its own lines.</small></button><button data-h="mode" data-v="pass" class="${s.mode==='pass'?'on':''}"><b>📱 Pass one phone</b><small>One device records everyone. Tap who's talking first.</small></button></div>
+      <div class="njh-spin"><div class="njh-spinr"><span>📍</span><b class="grow">${esc(s.spin.where)}</b>${host?'<button class="njh-chip" data-h="respin" data-f="where">🎲</button>':''}</div>
+        <div class="njh-spinr"><span>💥</span><b class="grow">${esc(s.spin.what)}</b>${host?'<button class="njh-chip" data-h="respin" data-f="what">🎲</button>':''}</div>
+        <div class="njh-spinr"><span>🎭</span><span class="grow njh-cast">${s.spin.who.map(n=>`<span class="njh-cc">${hgAv(n)}${esc(n)}${host?`<button data-h="uncast" data-n="${esc(n)}" aria-label="Remove">✕</button>`:''}</span>`).join('')}${host?'<button class="njh-chip" data-h="addcast">➕</button>':''}</span>${host?'<button class="njh-chip" data-h="respin" data-f="who">🎲</button>':''}</div>
+        ${host?'<button class="njh-chip wide" data-h="respin" data-f="all">🎰 Spin everything</button>':''}<div id="imCastPick"></div></div>
+      ${host?`<label class="njh-lab">First scene</label><div class="njh-row">${IMP_ACTS.map(n=>`<button class="njh-chip ${s.first===n?'on':''}" data-h="first" data-v="${n}">${n}</button>`).join('')}</div>`:''}
+      <label class="njh-lab">Who's here</label>${hgPlayersHTML(s)}
+      ${host?'<button class="njh-go" data-h="go">🎬 Start recording</button>':'<p class="njh-sub">Waiting for the host to start. You\'ll pick who you\'re playing next.</p>'}</div>`;
+    if(s.phase==='rec'){ const canRec=s.mode==='two'||host;
+      return `<div class="njh-im"><div class="njh-imtop" id="imTop"></div><div class="njh-imtl" id="imTl"></div>
+        <div class="njh-imctl"><div class="njh-imlive" id="imLive"></div>
+          ${canRec?`<div class="njh-row tight"><button class="njh-chip" data-h="redo">↩️ Redo my last line</button><button class="njh-chip" data-h="starlast">⭐ Star last line</button><button class="njh-chip" data-h="twist">🃏 Twist</button><button class="njh-chip" data-h="tx" id="imTx"></button></div>
+          <button class="njh-mic" id="imMic"><span class="njh-mici">🎙</span><span class="njh-micl" id="imMicL">Hold to talk</span><small id="imMicS">or tap once, talk, tap again</small></button>`:`<p class="njh-sub">📱 One-phone mode: ${esc(HG.remote?.hn||'the host')}'s device records everyone. You can still hit the sound effects and twists.</p><div class="njh-row tight"><button class="njh-chip" data-h="twist">🃏 Twist</button></div>`}
+          <div class="njh-sfx">${IMP_SFX.map(([n,e,l])=>`<button data-h="sfx" data-n="${n}" title="${esc(l)}"><span>${e}</span><small>${esc(l)}</small></button>`).join('')}</div>
+          <div class="njh-row tight">${host?'<button class="njh-chip" data-h="playtop">▶ Play from the top</button><button class="njh-chip" data-h="playlast">▶ Last 5 lines</button><button class="njh-chip" data-h="stop">⏹</button>':''}<span class="grow"></span><button class="njh-chip" data-h="nextsc">🎬 Next scene</button>${host?'<button class="njh-chip go" data-h="fin">✅ Finish</button>':''}</div></div>
+        <div class="njh-twist" id="imTw" hidden></div></div>`; }
+    if(s.phase==='done'){ const L=impLines(s), secs=L.reduce((n,l)=>n+(l.dur||0),0), blo=(s.blo||[]).filter(i=>i.k==='v').length, scs=s.items.filter(i=>i.k==='sc').length;
+      return `<div class="njh-card"><h2>🎬 ${esc(s.title||'Improv episode')}</h2><p class="njh-sub">${L.length} lines · ${scs} scene${scs===1?'':'s'} · about ${hgFmt(secs*1000)} of talking · ${L.filter(l=>l.star).length} ⭐</p>
+        ${host?`<input class="njh-in" data-hin="title" placeholder="Episode title" value="${esc(s.title)}">
+        <label class="njh-lab">Pacing between lines</label><div class="njh-row">${IMP_PACE.map(p=>`<button class="njh-chip ${s.pace===p[0]?'on':''}" data-h="pace" data-v="${p[0]}">${p[1]}</button>`).join('')}</div>
+        <label class="njh-lab">Music under each scene</label><div class="njh-row">${IMP_MUSIC.map(m=>`<button class="njh-chip ${s.music===m[0]?'on':''}" data-h="music" data-v="${m[0]}">${m[1]}</button>`).join('')}<button class="njh-chip" data-h="hear">🔊 Hear it</button></div>
+        <label class="njh-row"><input type="checkbox" data-hin="stings" ${s.stings?'checked':''}> Transition sting between scenes</label>
+        <div class="njh-exp"><button class="njh-go sm" data-h="x-wav">🎧 Full episode (WAV)</button><button class="njh-go sm" data-h="x-zip">🎚 Episode + a track per character (.zip for Premiere)</button><button class="njh-go sm" data-h="x-mp3">🎙 Podcast MP3 (intro, outro, chapters)</button><button class="njh-go sm alt" data-h="x-blo" ${blo?'':'disabled'}>🤦 Blooper reel (${blo})</button><button class="njh-go sm alt" data-h="x-script">📄 Send to the Creator as a script</button><button class="njh-go sm alt" data-h="x-txt">📝 Transcript (.txt)</button></div>
+        <div class="njh-prog" id="imBar" hidden><i></i></div><p class="njh-sub" id="imMsg"></p>
+        <div class="njh-row"><button class="njh-chip" data-h="more">🎙 Keep recording</button><button class="njh-chip" data-h="playtop">▶ Play it</button><button class="njh-chip" data-h="stop">⏹</button><span class="grow"></span><button class="njh-chip" data-hgx="end">End session</button></div>`:`<p class="njh-sub">The audio lives on ${esc(HG.remote?.hn||'the host')}'s device, so exporting happens there.</p>`}
+        <h3 class="njh-h3">Transcript</h3><div class="njh-imtl static" id="imTl"></div></div>`; } return ''; },
+  after(s,B){ this.update(s,B); const mic=B.querySelector('#imMic'); if(mic) impWireMic(mic); },
+  update(s,B){ const tl=B.querySelector('#imTl'); if(tl){ const ae=document.activeElement; if(ae&&ae.dataset&&ae.dataset.imtx!=null&&tl.contains(ae)){ clearTimeout(IMP.upT); IMP.upT=setTimeout(()=>this.update(HG.s,document.getElementById('njhBody')),900); }
+      else { const near=tl.scrollHeight-tl.scrollTop-tl.clientHeight<80; tl.innerHTML=impTlHTML(s)||'<p class="njh-sub">Nothing yet. Pick who you\'re playing and say the first line.</p>'; if(near||!tl._p){ tl.scrollTop=tl.scrollHeight; tl._p=1; } } }
+    const top=B.querySelector('#imTop'); if(top){ const sc=impScene(s), cast=sc?sc.cast:[]; const others=[...new Set(impLines(s).map(l=>l.who))].filter(n=>!cast.includes(n)&&n!=='?');
+      top.innerHTML=`<div class="njh-imsc"><b>🎬 ${esc(sc?.name||'Scene')}</b><span>📍 ${esc(sc?.where||'')}</span><small>💥 ${esc(sc?.what||'')}</small></div>
+        <div class="njh-who2"><small>${s.mode==='pass'?'Who\'s talking?':'You\'re playing:'}</small>${cast.concat(others).map(n=>`<button class="njh-whob ${IMP.who===n?'on':''}" data-h="who" data-n="${esc(n)}">${hgAv(n)}<span>${esc(n)}</span></button>`).join('')}<button class="njh-whob add" data-h="addcast">➕</button></div><div id="imCastPick"></div>`; }
+    if(s.twist&&s.twist.at!==IMP.twSeen&&hgNow()-s.twist.at<9000){ IMP.twSeen=s.twist.at; const tw=B.querySelector('#imTw'); if(tw){ tw.innerHTML=`<small>🃏 TWIST</small><b>${esc(s.twist.x)}</b>`; tw.hidden=false; tw.classList.remove('in'); void tw.offsetWidth; tw.classList.add('in'); clearTimeout(IMP.twT); IMP.twT=setTimeout(()=>{ tw.hidden=true; },6500); try{ imSound('nudge'); }catch(e){} } }
+    impMicUI(); },
+  input(e){ const k=e.target.dataset.hin; if(k==='title'&&e.type==='change') return hgAct('cfg',{title:e.target.value}); if(k==='stings') return hgAct('cfg',{stings:e.target.checked}); },
+  click(a,el){ const s=HG.s;
+    if(a==='mode'||a==='first'||a==='pace'||a==='music') return hgAct('cfg',{[a]:el.dataset.v});
+    if(a==='respin') return hgAct('respin',{f:el.dataset.f}); if(a==='uncast') return hgAct('cast',{del:el.dataset.n});
+    if(a==='addcast'){ const P=document.getElementById('imCastPick'); if(!P) return; if(P.innerHTML){ P.innerHTML=''; return; } const sc=impScene(s), have=s.phase==='setup'||!sc?s.spin.who:sc.cast;
+      P.innerHTML=`<div class="njh-pick">${HG_CAST.filter(n=>!have.includes(n)).map(n=>`<button data-h="cast" data-n="${esc(n)}">${hgAv(n)}<span>${esc(n)}</span></button>`).join('')}<button data-h="castnew">✏️ Someone else…</button></div>`; return; }
+    if(a==='cast'){ document.getElementById('imCastPick').innerHTML=''; if(s.phase==='rec'){ IMP.who=el.dataset.n; njLsS('nenjac.impWho',IMP.who); } return hgAct('cast',{add:el.dataset.n}); }
+    if(a==='castnew'){ const n=prompt('Who? (any name)'); if(n&&n.trim()){ document.getElementById('imCastPick').innerHTML=''; if(s.phase==='rec'){ IMP.who=n.trim(); njLsS('nenjac.impWho',IMP.who); } hgAct('cast',{add:n.trim()}); } return; }
+    if(a==='go'){ if(s.mode==='two'&&(s.players||[]).length<2&&!confirm('Nobody else joined yet. Start anyway? (They can still jump in from their Hangout.)')) return; return hgAct('go',{}); }
+    if(a==='who'){ IMP.who=el.dataset.n; njLsS('nenjac.impWho',IMP.who); return this.update(s,document.getElementById('njhBody')); }
+    if(a==='sfx'){ impPlaySfx(el.dataset.n); return hgAct('sfx',{n:el.dataset.n}); }
+    if(a==='twist') return hgAct('twist',{});
+    if(a==='tx'){ IMP.tx=!IMP.tx; njLsS('nenjac.impTx',IMP.tx); toast(IMP.tx?'📝 Transcribing lines on this device':'📝 Transcribing is off on this device (audio only)'); return impMicUI(); }
+    if(a==='redo'){ const mine=[...impLines(s)].reverse().find(l=>l.id===IMP.lastMine)||[...impLines(s)].reverse().find(l=>l.by===hgMe()); if(!mine) return toast('You haven\'t said a line yet'); IMP.lastMine=mine.id; IMP.redo=true; toast('↩️ Say it again. The new take replaces your last line (the old one goes in the blooper reel).'); return impMicUI(); }
+    if(a==='starlast'){ const L=impLines(s); const l=L[L.length-1]; if(!l) return; hgAct('star',{id:l.id}); return toast(l.star?'Unstarred':'⭐ Starred'); }
+    if(a==='star'||a==='del'){ const id=el.closest('[data-imid]')?.dataset.imid; if(!id) return; if(a==='del'&&!confirm('Cut this? Lines you cut go in the blooper reel.')) return; return hgAct(a,{id}); }
+    if(a==='play'){ const id=el.closest('[data-imid]')?.dataset.imid; return impPlay([id]); }
+    if(a==='playtop') return impPlay(s.items.filter(i=>i.k==='v'||i.k==='sfx').map(i=>i.id)); if(a==='playlast') return impPlay(s.items.filter(i=>i.k==='v'||i.k==='sfx').slice(-5).map(i=>i.id)); if(a==='stop'){ IMP.play++; try{ IMP.audio&&IMP.audio.pause(); }catch(e){} return; }
+    if(a==='nextsc') return impNextScene(el);
+    if(a==='scgo'){ const P=document.getElementById('imNext'); hgAct('scene',{name:P.querySelector('[data-f="name"]').value,where:P.querySelector('[data-f="where"]').value,what:P.querySelector('[data-f="what"]').value}); P.remove(); return; }
+    if(a==='scroll'){ const P=document.getElementById('imNext'), f=el.dataset.f; P.querySelector(`[data-f="${f}"]`).value=hgPick(f==='where'?HG_WHERE:HG_WHAT); return; }
+    if(a==='fin'){ if(!impLines(s).length&&!confirm('No lines yet. Finish anyway?')) return; return hgAct('fin',{}); } if(a==='more') return hgAct('more',{});
+    if(a==='hear') return impHear(s.music);
+    if(a.startsWith('x-')) return impExport(a.slice(2)); } };
+function impTlHTML(s){ const host=HG.host; return (s.items||[]).map(it=>{
+    if(it.k==='sc') return `<div class="im-sc"><b>🎬 ${esc(it.name)}</b> <span>${esc(it.where||'')}</span>${it.what?`<small>${esc(it.what)}</small>`:''}</div>`;
+    if(it.k==='sfx'){ const x=impSfxName(it.n); return `<div class="im-fx" data-imid="${it.id}">${x[1]} ${esc(x[2])}${host?'<button data-h="play" aria-label="Play">▶</button><button data-h="del" aria-label="Cut">✕</button>':''}</div>`; }
+    if(it.k==='tw') return `<div class="im-tw">🃏 ${esc(it.x)}</div>`;
+    return `<div class="im-v ${it.star?'star':''}" data-imid="${it.id}">${hgAv(it.who,'im-av')}<div class="im-b"><div class="im-h"><b>${esc(String(it.who).toUpperCase())}</b><small>${esc(it.by||'')} · ${(it.dur||0).toFixed(1)}s</small></div><div class="im-tx" contenteditable="true" spellcheck="true" data-imtx="${it.id}" data-ph="(no transcript, tap to type what was said)">${esc(it.text||'')}</div></div>
+      <div class="im-act">${host?'<button data-h="play" aria-label="Play">▶</button>':''}<button data-h="star" aria-label="Star">${it.star?'⭐':'☆'}</button><button data-h="del" aria-label="Cut">✕</button></div></div>`; }).join(''); }
+document.addEventListener('focusout',e=>{ const id=e.target?.dataset?.imtx; if(!id||!HG.s) return; const it=(HG.s.items||[]).find(i=>i.id===id); const t=e.target.textContent.trim(); if(it&&t!==(it.text||'')) hgAct('txt',{id,t}); });
+document.addEventListener('keydown',e=>{ if(e.target?.dataset?.imtx!=null&&e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); e.target.blur(); } });
+function impNextScene(btn){ const s=HG.s; if(document.getElementById('imNext')) return document.getElementById('imNext').remove(); const used=s.items.filter(i=>i.k==='sc').map(i=>i.name); const nm=IMP_ACTS.find(n=>!used.includes(n))||`Scene ${used.length+1}`, prev=s.items.filter(i=>i.k==='sc'), W=HG_WHERE.filter(x=>!prev.some(p=>p.where===x)), H=HG_WHAT.filter(x=>!prev.some(p=>p.what===x));
+  btn.closest('.njh-imctl').insertAdjacentHTML('afterbegin',`<div class="njh-next" id="imNext"><b>🎬 Next scene</b><input class="njh-in" data-f="name" value="${esc(nm)}"><div class="njh-row tight"><input class="njh-in grow" data-f="where" value="${esc(hgPick(W.length?W:HG_WHERE))}"><button class="njh-chip" data-h="scroll" data-f="where">🎲</button></div><div class="njh-row tight"><input class="njh-in grow" data-f="what" value="${esc(hgPick(H.length?H:HG_WHAT))}"><button class="njh-chip" data-h="scroll" data-f="what">🎲</button></div><button class="njh-go sm" data-h="scgo">Start the scene</button></div>`); }
+function impMicUI(){ const mic=document.getElementById('imMic'); const tx=document.getElementById('imTx'); if(tx) tx.textContent=IMP.tx?'📝 Transcribe: on':'📝 Transcribe: off';
+  const live=document.getElementById('imLive'); const np=Object.keys(IMP.pend).length; if(live) live.innerHTML=IREC.on?`<b class="rec">● ${hgFmt(Date.now()-IREC.t0)}</b> ${esc(IMP.who)}: <i>${esc(IREC.text||'…')}</i>`:np?`📤 Sending ${np} line${np===1?'':'s'} to ${esc(HG.remote?.hn||'the host')}…`:IMP.redo?'↩️ Next line replaces your last one':'';
+  if(!mic) return; mic.classList.toggle('rec',IREC.on); mic.classList.toggle('latch',IREC.on&&!!IMP.latch); const L=document.getElementById('imMicL'), S2=document.getElementById('imMicS');
+  if(L) L.textContent=IREC.on?(IMP.latch?'Recording… tap to stop':'Recording… let go to send'):IMP.who?`Hold to talk as ${IMP.who}`:'Pick who you\'re playing'; if(S2) S2.textContent=IREC.on?'':(IMP.redo?'↩️ redoing your last line':'or tap once, talk, tap again'); }
+setInterval(()=>{ if(IREC.on) impMicUI(); },500);
+function impWireMic(btn){ let down=false,t0=0; IMP.latch=false;
+  btn.addEventListener('pointerdown',async e=>{ e.preventDefault(); impAC(); if(IREC.on){ if(IMP.latch){ IMP.latch=false; impStopSend(); } return; } if(!IMP.who){ toast('Tap who you\'re playing first (top of the screen)'); return; } down=true; t0=Date.now(); try{ btn.setPointerCapture(e.pointerId); }catch(_){}
+    const ok=await impRecStart(impMicUI); if(!ok){ down=false; return; } if(!down) IMP.latch=true; impMicUI(); });
+  const up=()=>{ if(!down) return; down=false; if(!IREC.on) return; if(Date.now()-t0<350){ IMP.latch=true; impMicUI(); return; } impStopSend(); };
+  btn.addEventListener('pointerup',up); btn.addEventListener('pointercancel',up); btn.addEventListener('contextmenu',e=>e.preventDefault()); }
+
+/* ---------- playback on the host ---------- */
+async function impPlay(ids){ const tok=++IMP.play, s=HG.s; for(const id of ids){ if(tok!==IMP.play) return; const it=s.items.find(i=>i.id===id); if(!it) continue;
+    document.querySelectorAll('.im-v.playing,.im-fx.playing').forEach(x=>x.classList.remove('playing')); const row=document.querySelector(`[data-imid="${id}"]`); row?.classList.add('playing'); row?.scrollIntoView({block:'nearest'});
+    if(it.k==='sfx'){ await impPlaySfx(it.n,true); continue; } const b=await impGetAud(id); if(!b) continue; const u=URL.createObjectURL(b); await new Promise(r=>{ const a=new Audio(u); IMP.audio=a; a.onended=r; a.onerror=r; a.onpause=r; a.play().catch(r); }); URL.revokeObjectURL(u); await new Promise(r=>setTimeout(r,250)); }
+  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing')); }
+async function impPlaySfx(n,wait){ const ac=impAC(); if(!ac) return; const a=await impSfx(n); const b=ac.createBuffer(1,a.length,44100); b.copyToChannel?b.copyToChannel(a,0):b.getChannelData(0).set(a); const src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); src.start(); if(wait) await new Promise(r=>setTimeout(r,a.length/44.1*.8)); }
+async function impHear(style){ if(style==='none') return; const ac=impAC(), a=await impLoop(style), st=await impSting(style); const n=Math.min(a.length,44100*7); const b=ac.createBuffer(1,n+st.length,44100), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=a[i]*.6*Math.min(1,(n-i)/22050); d.set(st.map(x=>x*.7),n); const src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); src.start(); }
+
+/* ---------- synth: sound effects + music, made in code ---------- */
+async function impRender(dur,fn,sr=44100){ const key=fn.name; const oc=new OfflineAudioContext(1,Math.ceil(dur*sr),sr); fn(oc,oc.destination); const b=await oc.startRendering(); return impNorm(b.getChannelData(0).slice(),.9); }
+function oNoise(oc,d){ const n=Math.ceil(oc.sampleRate*d), b=oc.createBuffer(1,n,oc.sampleRate), x=b.getChannelData(0); for(let i=0;i<n;i++) x[i]=Math.random()*2-1; const s=oc.createBufferSource(); s.buffer=b; return s; }
+function oGain(oc,t,pts){ const g=oc.createGain(); g.gain.setValueAtTime(0,0); pts.forEach(([dt,v,lin])=>{ lin?g.gain.linearRampToValueAtTime(v,t+dt):g.gain.exponentialRampToValueAtTime(Math.max(v,1e-4),t+dt); }); return g; }
+function oHit(oc,dst,t,a,peak,d){ const g=oc.createGain(); g.gain.setValueAtTime(1e-4,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(1e-4,t+a+d); g.connect(dst); return g; }
+function oOsc(oc,type,f,t,d){ const o=oc.createOscillator(); o.type=type; o.frequency.setValueAtTime(f,t); o.start(t); o.stop(t+d+.05); return o; }
+function oF(oc,type,f,q=1){ const b=oc.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; return b; }
+function oNote(oc,dst,{t,f,d,type='sawtooth',g=.2,lp=2000,q=1,a=.005,r=.12,lpEnv}){ const o=oOsc(oc,type,f,t,d+r); const fl=oF(oc,'lowpass',lp,q); if(lpEnv){ fl.frequency.setValueAtTime(lpEnv[0],t); fl.frequency.exponentialRampToValueAtTime(lpEnv[1],t+Math.min(d,lpEnv[2]||.2)); } const gn=oc.createGain(); gn.gain.setValueAtTime(1e-4,t); gn.gain.exponentialRampToValueAtTime(g,t+a); gn.gain.setValueAtTime(g,t+Math.max(a,d)); gn.gain.exponentialRampToValueAtTime(1e-4,t+Math.max(a,d)+r); o.connect(fl).connect(gn).connect(dst); return o; }
+function oKick(oc,dst,t,g=.9){ const o=oOsc(oc,'sine',130,t,.3); o.frequency.exponentialRampToValueAtTime(45,t+.22); o.connect(oHit(oc,dst,t,.002,g,.28)); }
+function oSnare(oc,dst,t,g=.45,f=1900){ const n=oNoise(oc,.2); n.connect(oF(oc,'bandpass',f,.8)).connect(oHit(oc,dst,t,.002,g,.15)); n.start(t); const o=oOsc(oc,'triangle',190,t,.1); o.connect(oHit(oc,dst,t,.002,g*.5,.08)); }
+function oHat(oc,dst,t,g=.12){ const n=oNoise(oc,.06); n.connect(oF(oc,'highpass',7500,.7)).connect(oHit(oc,dst,t,.001,g,.04)); n.start(t); }
+const IMP_SYNTH={
+  boom(oc,D){ const o=oOsc(oc,'sine',120,0,1.3); o.frequency.exponentialRampToValueAtTime(40,.9); const ws=oc.createWaveShaper(), c=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/512-1; c[i]=Math.tanh(3.2*x); } ws.curve=c; o.connect(ws).connect(oHit(oc,D,0,.004,.95,1.15)); const n=oNoise(oc,.25); n.connect(oF(oc,'lowpass',420)).connect(oHit(oc,D,0,.002,.8,.18)); n.start(0); },
+  door(oc,D){ const n=oNoise(oc,.45); n.connect(oF(oc,'lowpass',650)).connect(oHit(oc,D,0,.002,1,.28)); n.start(0); const o=oOsc(oc,'sine',85,0,.35); o.frequency.exponentialRampToValueAtTime(42,.25); o.connect(oHit(oc,D,0,.002,.9,.3)); const r=oNoise(oc,.6); r.connect(oF(oc,'bandpass',2600,3)).connect(oHit(oc,D,.03,.005,.22,.4)); r.start(.03); },
+  scratch(oc,D){ const n=oNoise(oc,.75), f=oF(oc,'bandpass',300,5); f.frequency.setValueAtTime(300,0); f.frequency.exponentialRampToValueAtTime(2600,.12); f.frequency.exponentialRampToValueAtTime(450,.3); f.frequency.exponentialRampToValueAtTime(2300,.44); f.frequency.exponentialRampToValueAtTime(380,.62);
+    const g=oGain(oc,0,[[.01,.9,1],[.13,.9,1],[.18,.25,1],[.3,.9,1],[.48,.9,1],[.64,.0001,1]]); n.connect(f).connect(g).connect(D); n.start(0); },
+  laugh(oc,D){ const M=oc.createGain(); M.gain.setValueAtTime(0,0); M.gain.linearRampToValueAtTime(1,.25); M.gain.setValueAtTime(1,1.9); M.gain.linearRampToValueAtTime(0,2.7); M.connect(D);
+    for(let v=0;v<13;v++){ const f0=140+Math.random()*190, o=oc.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(f0,0); const g=oc.createGain(); g.gain.setValueAtTime(0,0); const f1=oF(oc,'bandpass',650+Math.random()*250,4), f2=oF(oc,'bandpass',1100+Math.random()*300,5); const mix=oc.createGain(); mix.gain.value=.5; o.connect(g); g.connect(f1).connect(mix); g.connect(f2).connect(mix); mix.connect(M);
+      const rate=4.3+Math.random()*1.8, st=Math.random()*.5, en=1.5+Math.random()*1.1, pk=.18+Math.random()*.2; let k=0; for(let t=st;t<en;t+=1/rate,k++){ o.frequency.setValueAtTime(f0*(1-.035*k)*(1+Math.random()*.06),t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+.03); g.gain.linearRampToValueAtTime(0,t+.14); } o.start(0); o.stop(2.8); }
+    const b=oNoise(oc,2.7); b.connect(oF(oc,'bandpass',1600,.7)).connect(oGain(oc,0,[[.3,.07,1],[1.9,.07,1],[2.7,.0001,1]])).connect(D); b.start(0); },
+  crickets(oc,D){ [[4400,0],[4850,.27]].forEach(([f,off])=>{ const o=oc.createOscillator(); o.frequency.value=f; const g=oc.createGain(); g.gain.setValueAtTime(0,0); for(let t=off;t<2.8;t+=.55+Math.random()*.1){ for(let p=0;p<3;p++){ const s=t+p*.042; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.3,s+.006); g.gain.linearRampToValueAtTime(0,s+.02); } } o.connect(g).connect(D); o.start(0); o.stop(3); }); },
+  rimshot(oc,D){ const t1=oOsc(oc,'sine',210,0,.3); t1.frequency.exponentialRampToValueAtTime(120,.18); t1.connect(oHit(oc,D,0,.002,.8,.25)); const t2=oOsc(oc,'sine',160,.2,.35); t2.frequency.exponentialRampToValueAtTime(88,.42); t2.connect(oHit(oc,D,.2,.002,.85,.3)); oSnare(oc,D,.2,.35);
+    const c=oNoise(oc,1.4); c.connect(oF(oc,'highpass',6500,.6)).connect(oHit(oc,D,.46,.002,.55,1.1)); c.start(.46); oSnare(oc,D,.46,.5,2500); },
+  airhorn(oc,D){ const M=oc.createGain(); M.gain.setValueAtTime(0,0); [[0,.14],[.2,.34],[.42,1.28]].forEach(([a,b])=>{ M.gain.setValueAtTime(0,a); M.gain.linearRampToValueAtTime(1,a+.015); M.gain.setValueAtTime(1,b-.03); M.gain.linearRampToValueAtTime(0,b); }); const lp=oF(oc,'lowpass',3000,.8); lp.connect(M).connect(D);
+    [[440,.3],[446,.3],[452,.25],[880,.12],[660,.08]].forEach(([f,g])=>{ const o=oOsc(oc,'sawtooth',f*.94,0,1.35); [0,.2,.42].forEach(t=>{ o.frequency.setValueAtTime(f*.94,t); o.frequency.exponentialRampToValueAtTime(f,t+.05); }); const gg=oc.createGain(); gg.gain.value=g; o.connect(gg).connect(lp); }); },
+  sad(oc,D){ [[293.66,0,.36],[277.18,.42,.36],[261.63,.84,.36],[246.94,1.26,1.05]].forEach(([f,t,d],i)=>{ const o=oOsc(oc,'sawtooth',f,t,d+.1); if(i===3){ const l=oc.createOscillator(), lg=oc.createGain(); l.frequency.value=5.5; lg.gain.value=6; l.connect(lg).connect(o.frequency); l.start(t+.15); l.stop(t+d+.1); }
+      const fl=oF(oc,'lowpass',500,2); fl.frequency.setValueAtTime(450,t); fl.frequency.exponentialRampToValueAtTime(1500,t+.12); fl.frequency.exponentialRampToValueAtTime(650,t+d); o.connect(fl).connect(oHit(oc,D,t,.03,.5,d)); }); } };
+const IMP_SFX_LEN={boom:1.3,door:.8,scratch:.7,laugh:2.8,crickets:3,rimshot:1.8,airhorn:1.4,sad:2.5};
+async function impSfx(n){ const k='fx:'+n; if(!IMP.cache[k]) IMP.cache[k]=impRender(IMP_SFX_LEN[n]||1,IMP_SYNTH[n]||IMP_SYNTH.boom); return IMP.cache[k]; }
+const IMP_CH={C:[261.63,329.63,392],Am:[220,261.63,329.63],F:[174.61,220,261.63],G:[196,246.94,293.66]};
+const IMP_STYLE={
+  sitcom:{len:60/108*16,fn(oc,D){ const b=60/108, bar=b*4, prog=['C','Am','F','G'], bass={C:65.41,Am:55,F:87.31,G:98};
+      prog.forEach((c,i)=>{ const t0=i*bar; [.5,1.5,2.5,3.5].forEach(x=>IMP_CH[c].forEach(f=>oNote(oc,D,{t:t0+x*b,f,d:.12,type:'square',g:.035,lp:2200,r:.08})));
+        [[0,1],[.75,1],[1.5,1.5],[2,1],[3,1],[3.5,1.5]].forEach(([x,m])=>oNote(oc,D,{t:t0+x*b,f:bass[c]*m,d:.16,type:'sawtooth',g:.28,lp:900,lpEnv:[1400,220,.18],r:.06}));
+        [0,2].forEach(x=>oKick(oc,D,t0+x*b,.75)); [1,3].forEach(x=>oSnare(oc,D,t0+x*b,.32)); for(let h=0;h<8;h++) oHat(oc,D,t0+h*b/2,.08); }); }},
+  lofi:{len:60/80*16,fn(oc,D){ const b=60/80, bar=b*4, P=[[293.66,349.23,440,523.25],[246.94,293.66,349.23,392],[261.63,329.63,392,493.88],[220,261.63,329.63,392]], R=[73.42,98,65.41,55];
+      P.forEach((ch,i)=>{ const t0=i*bar; ch.forEach(f=>oNote(oc,D,{t:t0,f,d:bar-.3,type:'triangle',g:.05,lp:1100,a:.25,r:.5})); oNote(oc,D,{t:t0,f:R[i],d:b*1.6,type:'sine',g:.4,lp:400,r:.2}); oNote(oc,D,{t:t0+b*2.5,f:R[i],d:b*1.2,type:'sine',g:.32,lp:400,r:.2});
+        [0,2.5].forEach(x=>oKick(oc,D,t0+x*b,.55)); [1,3].forEach(x=>oSnare(oc,D,t0+x*b,.22,1400)); for(let h=0;h<8;h++) oHat(oc,D,t0+h*b/2+(h%2?b*.08:0),.045); });
+      const c=oNoise(oc,60/80*16); const g=oc.createGain(); g.gain.value=.012; c.connect(oF(oc,'highpass',2500)).connect(g).connect(D); c.start(0); }},
+  spooky:{len:60/70*16,fn(oc,D){ const b=60/70, L=b*16; [55,82.41].forEach(f=>{ const o=oOsc(oc,'sine',f,0,L); const g=oc.createGain(); g.gain.value=.16; const l=oc.createOscillator(), lg=oc.createGain(); l.frequency.value=.3; lg.gain.value=.06; l.connect(lg).connect(g.gain); l.start(0); l.stop(L); o.connect(g).connect(D); });
+      const dl=oc.createDelay(1); dl.delayTime.value=b*.75; const fb=oc.createGain(); fb.gain.value=.35; dl.connect(fb).connect(dl); dl.connect(D); let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647); const pent=[880,1046.5,1174.66,1318.51,1567.98];
+      for(let x=0;x<64;x++){ if(rnd()<.2){ const f=pent[Math.floor(rnd()*5)]; const o=oOsc(oc,'triangle',f,x*b/4,.9); const g=oHit(oc,D,x*b/4,.004,.08,.8); o.connect(g); g.connect(dl); } } [0,4,8,12].forEach(x=>oKick(oc,D,x*b,.4)); }} };
+async function impLoop(st){ const k='mus:'+st; if(!IMP.cache[k]){ const S2=IMP_STYLE[st]||IMP_STYLE.sitcom; IMP.cache[k]=impRender(S2.len,S2.fn); } return IMP.cache[k]; }
+async function impSting(st){ const k='st:'+st; if(!IMP.cache[k]) IMP.cache[k]=impRender(1.9,st==='spooky'?function stSp(oc,D){ oKick(oc,D,0,.9); [110,116.54,155.56,233.08].forEach(f=>oNote(oc,D,{t:0,f,d:1.2,type:'sawtooth',g:.12,lp:1200,a:.4,r:.4})); }:function stSit(oc,D){ const b=60/150; [[0,98],[.5,116.54],[1,130.81],[1.5,146.83],[2,174.61],[2.5,196]].forEach(([x,f])=>oNote(oc,D,{t:x*b/2,f,d:.1,type:'sawtooth',g:.35,lp:1000,lpEnv:[2000,300,.12],r:.05})); const t=6*b/2; IMP_CH.C.concat([523.25]).forEach(f=>oNote(oc,D,{t,f,d:.5,type:'square',g:.05,lp:2600,r:.5})); oNote(oc,D,{t,f:65.41,d:.4,type:'sawtooth',g:.35,lp:700,r:.3}); oKick(oc,D,t,.8); oSnare(oc,D,t,.4); }); return IMP.cache[k]; }
+async function impJingle(out){ return impRender(out?3.4:5.6,function jingle(oc,D){ const b=60/120, seq=out?[['F',0],['G',1],['C',2]]:[['C',0],['Am',1],['F',2],['G',3],['C',4]], bass={C:65.41,Am:55,F:87.31,G:98};
+    seq.forEach(([c,i],n)=>{ const t=i*b*2*(out?.6:1)*(out?1:.55); const last=n===seq.length-1; IMP_CH[c].concat([IMP_CH[c][0]*2]).forEach(f=>oNote(oc,D,{t,f,d:last?1.2:.35,type:'square',g:.045,lp:2600,r:last?.9:.1})); oNote(oc,D,{t,f:bass[c],d:last?1:.3,type:'sawtooth',g:.32,lp:800,lpEnv:[1500,250,.2],r:.2}); oKick(oc,D,t,.7); if(!last) oSnare(oc,D,t+b*.5*(out?1:.55),.3); for(let h=0;h<2;h++) oHat(oc,D,t+h*b*.5*(out?1:.55),.08); }); }); }
+
+/* ---------- the mix ---------- */
+function impNorm(a,target){ let pk=0; for(let i=0;i<a.length;i++){ const v=Math.abs(a[i]); if(v>pk) pk=v; } if(pk>1e-5){ const g=Math.min(8,target/pk); for(let i=0;i<a.length;i++) a[i]*=g; } return a; }
+function impMono(buf,sr){ const n=buf.length, ch=buf.numberOfChannels, src=new Float32Array(n); for(let c=0;c<ch;c++){ const d=buf.getChannelData(c); for(let i=0;i<n;i++) src[i]+=d[i]/ch; } if(buf.sampleRate===sr) return src; const ratio=buf.sampleRate/sr, m=Math.floor(n/ratio), out=new Float32Array(m); for(let i=0;i<m;i++){ const x=i*ratio, i0=Math.floor(x), f=x-i0; out[i]=src[i0]*(1-f)+(src[i0+1]||0)*f; } return out; }
+function impTrim(a,sr){ let pk=0; for(let i=0;i<a.length;i++){ const v=Math.abs(a[i]); if(v>pk) pk=v; } if(pk<2e-4) return a.subarray(0,0); const thr=Math.max(.01,pk*.07), win=Math.round(sr*.01);
+  const loud=i=>{ for(let j=i,e=Math.min(a.length,i+win);j<e;j++) if(Math.abs(a[j])>thr) return true; return false; };
+  let s=0; while(s<a.length&&!loud(s)) s+=win; let e=a.length-win; while(e>s&&!loud(e)) e-=win; s=Math.max(0,s-Math.round(sr*.06)); e=Math.min(a.length,e+win+Math.round(sr*.15)); const out=a.slice(s,e); const f=Math.min(out.length>>1,Math.round(sr*.012)); for(let i=0;i<f;i++){ out[i]*=i/f; out[out.length-1-i]*=i/f; } return out; }
+function impLevel(a){ if(!a.length) return a; let sum=0,n=0; for(let i=0;i<a.length;i+=4){ const v=a[i]; if(Math.abs(v)>.01){ sum+=v*v; n++; } } const rms=n?Math.sqrt(sum/n):0; if(rms<1e-4) return a; const g=Math.max(.4,Math.min(5,.12/rms)); for(let i=0;i<a.length;i++){ const x=a[i]*g; a[i]=x>.95?.95+(1-Math.exp(-(x-.95)*8))*.04:x<-.95?-.95-(1-Math.exp((x+.95)*8))*.04:x; } return a; }
+function impEnv(v,sr){ const out=new Float32Array(v.length), at=Math.exp(-1/(sr*.01)), rl=Math.exp(-1/(sr*.3)); let e=0; for(let i=0;i<v.length;i++){ const x=Math.abs(v[i]); e=x>e?at*e+(1-at)*x:rl*e+(1-rl)*x; out[i]=Math.min(1,e*7); } return out; }
+async function impLayout(s,o,onP){ const sr=44100, gap=(IMP_PACE.find(p=>p[0]===o.pace)||IMP_PACE[1])[2], sting=o.stings&&o.music!=='none'?await impSting(o.music):null; const ev=[], chaps=[]; let t=.5, cur=null; const V=impLines(s); let done=0;
+  for(const it of s.items){
+    if(it.k==='sc'){ if(cur){ cur.end=t; if(sting){ t+=.15; ev.push({k:'fx',t,a:sting,g:.75}); t+=sting.length/sr+.15; } else t+=.6; } cur={k:'sc',t,it}; ev.push(cur); chaps.push({t,name:`${it.name}${it.where?': '+it.where:''}`}); continue; }
+    if(it.k==='v'){ let b=null; try{ const bl=await impGetAud(it.id); if(bl) b=await impAC().decodeAudioData(await bl.arrayBuffer()); }catch(e){} onP&&onP(++done/Math.max(1,V.length)); if(!b) continue; const a=impLevel(impTrim(impMono(b,sr),sr)); if(!a.length) continue; ev.push({k:'v',t,a,who:it.who,it}); t+=a.length/sr+gap; continue; }
+    if(it.k==='sfx'){ const a=await impSfx(it.n), st=Math.max(0,t-gap*.7); ev.push({k:'fx',t:st,a,g:.75}); t=Math.max(t,st+a.length/sr*.7); } }
+  if(cur) cur.end=t; if(!chaps.length) chaps.push({t:0,name:s.title||'Improv'}); return {sr,len:Math.ceil((t+1)*sr),ev,chaps}; }
+async function impMix(s,o,onP){ const Ly=await impLayout(s,o,onP), {sr,len}=Ly, voice=new Float32Array(len), fx=new Float32Array(len), mus=new Float32Array(len), stems={};
+  Ly.ev.forEach(e=>{ const at=Math.round(e.t*sr); if(e.k==='v'){ const st=stems[e.who]||(stems[e.who]=new Float32Array(len)); for(let i=0;i<e.a.length&&at+i<len;i++){ voice[at+i]+=e.a[i]; st[at+i]+=e.a[i]; } } if(e.k==='fx'){ for(let i=0;i<e.a.length&&at+i<len;i++) fx[at+i]+=e.a[i]*(e.g||.8); } });
+  if(o.music!=='none'){ const loop=await impLoop(o.music), env=impEnv(voice,sr), fade=Math.round(sr*.7);
+    Ly.ev.filter(e=>e.k==='sc').forEach(e=>{ const a=Math.round(e.t*sr), b=Math.min(len,Math.round((e.end||len/sr)*sr)); for(let j=a;j<b;j++){ const k=j-a; let g=1; if(k<fade) g=k/fade; if(b-j<fade) g=Math.min(g,(b-j)/fade); mus[j]=loop[k%loop.length]*g*.17*(1-.72*env[j]); } }); }
+  let vp=0; for(let j=0;j<len;j++){ const v=Math.abs(voice[j]); if(v>vp) vp=v; } if(vp<.05){ for(let j=0;j<len;j++){ const v=Math.abs(fx[j]); if(v>vp) vp=v; } } const g=vp>0?Math.min(3,.8/vp):1;
+  [fx,mus,...Object.values(stems)].forEach(a=>{ for(let j=0;j<a.length;j++) a[j]*=g; }); for(let j=0;j<len;j++) fx[j]*=.6;
+  const master=new Float32Array(len); for(let j=0;j<len;j++){ const x=voice[j]*g+fx[j]+mus[j], ax=Math.abs(x); master[j]=ax<=.85?x:Math.sign(x)*(.85+.13*Math.tanh((ax-.85)/.13)); } return {sr,len,master,stems,fx,mus,chaps:Ly.chaps}; }
+function impWav(a,sr){ const n=a.length, b=new ArrayBuffer(44+n*2), v=new DataView(b); const w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); }; w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+  const I=new Int16Array(b,44,n); for(let i=0;i<n;i++){ const x=Math.max(-1,Math.min(1,a[i])); I[i]=x<0?x*32768:x*32767; } return new Uint8Array(b); }
+const IMP_CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function impCrc(d){ let c=0xFFFFFFFF; for(let i=0;i<d.length;i++) c=IMP_CRC[(c^d[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function impZip(files){ const enc=new TextEncoder(), parts=[], cen=[]; let off=0; const u16=n=>[n&255,(n>>>8)&255], u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  files.forEach(([name,data])=>{ const nb=enc.encode(name), crc=impCrc(data); const head=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0)]); parts.push(head,nb,data);
+    cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb); off+=head.length+nb.length+data.length; });
+  const cl=cen.reduce((n,x)=>n+x.length,0); return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cl),...u32(off),0,0])],{type:'application/zip'}); }
+function impLib(){ return new Promise((res,rej)=>{ if(window.lamejs) return res(); const sc=document.createElement('script'); sc.src=NJP.libUrl('lib/lame.min.js'); sc.onload=()=>window.lamejs?res():rej(new Error('MP3 encoder didn\'t load')); sc.onerror=()=>rej(new Error('Couldn\'t load the MP3 encoder')); document.head.appendChild(sc); }); }
+async function impMp3(a,sr,onP){ await impLib(); const enc=new lamejs.Mp3Encoder(1,sr,128), B=1152, out=[], I=new Int16Array(a.length); for(let i=0;i<a.length;i++){ const v=Math.max(-1,Math.min(1,a[i])); I[i]=v<0?v*32768:v*32767; }
+  for(let i=0;i<I.length;i+=B){ const mp=enc.encodeBuffer(I.subarray(i,i+B)); if(mp.length) out.push(new Uint8Array(mp)); if(i%(B*300)===0){ onP&&onP(i/I.length); await new Promise(r=>setTimeout(r,0)); } } const f=enc.flush(); if(f.length) out.push(new Uint8Array(f)); return out; }
+function impId3(title,chaps,totalMs){ const te=new TextEncoder(), u16=s=>{ const b=[0xFF,0xFE]; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); b.push(c&255,c>>8); } b.push(0,0); return b; }, u32=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
+  const frame=(id,d)=>[...te.encode(id),...u32(d.length),0,0,...d], text=(id,s)=>frame(id,[1,...u16(s)]), ids=chaps.map((c,i)=>'ch'+i);
+  const body=[...text('TIT2',title),...text('TPE1','Nenjac'),...text('TALB','Nenjac Improv'),...frame('CTOC',[...te.encode('toc'),0,3,ids.length,...ids.flatMap(id=>[...te.encode(id),0]),...text('TIT2','Chapters')])];
+  chaps.forEach((c,i)=>{ const st=Math.round(c.t*1000), en=i+1<chaps.length?Math.round(chaps[i+1].t*1000):totalMs; body.push(...frame('CHAP',[...te.encode(ids[i]),0,...u32(st),...u32(Math.max(st+1,en)),255,255,255,255,255,255,255,255,...text('TIT2',c.name)])); });
+  const n=body.length; return new Uint8Array([0x49,0x44,0x33,3,0,0,(n>>>21)&127,(n>>>14)&127,(n>>>7)&127,n&127,...body]); }
+function impBlocks(s){ const B=[{t:'note',x:`🎙 Improvised${s.title?`: ${s.title}`:''} (${new Date(s.at||Date.now()).toLocaleDateString()}). These lines came from the transcript, so give them a once-over.`}];
+  s.items.forEach(it=>{ if(it.k==='sc'){ B.push({t:'note',x:`🎬 ${it.name}${it.what?` · ${it.what}`:''}`}); B.push({t:'scene',x:String(it.where||it.name).toUpperCase()}); }
+    else if(it.k==='v'){ B.push({t:'character',x:String(it.who||'?').toUpperCase()}); B.push({t:'dialogue',x:it.text||'(fill in what was said)'}); if(it.star) B.push({t:'note',x:'⭐ starred'}); }
+    else if(it.k==='sfx') B.push({t:'action',x:`SFX: ${impSfxName(it.n)[2]}`}); else if(it.k==='tw') B.push({t:'note',x:`🃏 Twist: ${it.x}`}); }); return B; }
+function impTxt(s){ return [`${s.title||'Improv episode'} (${new Date(s.at||Date.now()).toLocaleString()})`,''].concat(s.items.map(it=>it.k==='sc'?`\n=== ${it.name}: ${it.where||''} ===${it.what?`\n(${it.what})`:''}`:it.k==='v'?`${String(it.who).toUpperCase()}${it.star?' ⭐':''}: ${it.text||'(no transcript)'}`:it.k==='sfx'?`[SFX: ${impSfxName(it.n)[2]}]`:`[TWIST: ${it.x}]`)).join('\n'); }
+async function impExport(kind){ const s=HG.s; if(!s||IMP.busy) return; const fn=(s.title||'Improv episode').replace(/[^\w .'-]/g,'').trim().slice(0,60)||'Improv episode';
+  const bar=document.getElementById('imBar'), msg=document.getElementById('imMsg'), set=(p,t)=>{ if(bar){ bar.hidden=false; bar.firstElementChild.style.width=Math.round(p*100)+'%'; } if(msg) msg.textContent=t; };
+  if(kind==='script'){ NJP.saveScript((s.title||'Improv episode').toUpperCase(),impBlocks(s)); toast('📄 Sent to the Creator as a script','good'); return; }
+  if(kind==='txt'){ hgDl(fn+' transcript.txt',new Blob([impTxt(s)],{type:'text/plain'})); return; }
+  IMP.busy=true; impAC(); const o={pace:s.pace,music:s.music,stings:s.stings};
+  try{ if(kind==='blo'){ const B=(s.blo||[]).filter(i=>i.k==='v'); if(!B.length) throw new Error('No bloopers yet (redo a line or cut one and it lands here)'); set(.05,'Collecting bloopers…'); const fake={items:[{id:'b0',k:'sc',name:'Bloopers'},...B.flatMap(b=>[{id:'x'+b.id,k:'sfx',n:'scratch'},{...b,k:'v'}]),{id:'xe',k:'sfx',n:'laugh'}],title:s.title};
+      const m=await impMix(fake,{pace:'natural',music:'none',stings:false},p=>set(.05+p*.85,'Collecting bloopers…')); hgDl(fn+' bloopers.wav',new Blob([impWav(m.master,m.sr)],{type:'audio/wav'})); set(1,`✅ Blooper reel saved (${hgFmt(m.len/m.sr*1000)}).`); }
+    else { set(.03,'Mixing the episode…'); const m=await impMix(s,o,p=>set(.03+p*.6,'Mixing the episode… (lining up every line)')), dur=m.len/m.sr;
+      if(kind==='wav'){ set(.9,'Writing the file…'); hgDl(fn+'.wav',new Blob([impWav(m.master,m.sr)],{type:'audio/wav'})); set(1,`✅ ${hgFmt(dur*1000)} episode saved. Check your Downloads.`); }
+      if(kind==='zip'){ set(.7,'Writing the tracks…'); const F=[[`${fn} - full mix.wav`,impWav(m.master,m.sr)]]; Object.entries(m.stems).forEach(([w,a])=>F.push([`tracks/${String(w).replace(/[^\w .'&-]/g,'')||'unknown'}.wav`,impWav(a,m.sr)])); F.push(['tracks/sound effects.wav',impWav(m.fx,m.sr)]); if(s.music!=='none') F.push(['tracks/music.wav',impWav(m.mus,m.sr)]); F.push(['transcript.txt',new TextEncoder().encode(impTxt(s))]);
+        set(.92,'Zipping…'); hgDl(fn+' (tracks).zip',impZip(F)); set(1,`✅ Zip saved: the full mix plus ${Object.keys(m.stems).length} character track${Object.keys(m.stems).length===1?'':'s'}, sound effects${s.music!=='none'?' and music':''}. Every track is the same length, so they line up when you drop them in Premiere.`); }
+      if(kind==='mp3'){ set(.66,'Adding the intro and outro…'); const I=await impJingle(false), O=await impJingle(true), sr=m.sr, pre=I.length+Math.round(sr*.35), all=new Float32Array(pre+m.len+Math.round(sr*.4)+O.length); I.forEach((x,i)=>all[i]=x*.8); all.set(m.master,pre); O.forEach((x,i)=>all[pre+m.len+Math.round(sr*.4)+i]=x*.8);
+        const ch=[{t:0,name:'Intro'},...m.chaps.map(c=>({t:c.t+pre/sr,name:c.name})),{t:(pre+m.len)/sr,name:'Outro'}]; set(.7,'Making the MP3…'); let parts; try{ parts=await impMp3(all,sr,p=>set(.7+p*.28,'Making the MP3…')); }catch(e){ hgDl(fn+' (podcast).wav',new Blob([impWav(all,sr)],{type:'audio/wav'})); throw new Error(`${e.message}. Saved it as a WAV instead (no chapters).`); }
+        hgDl(fn+' (podcast).mp3',new Blob([impId3(s.title||'Nenjac Improv',ch,Math.round(all.length/sr*1000)),...parts],{type:'audio/mpeg'})); set(1,`✅ Podcast MP3 saved: ${hgFmt(all.length/sr*1000)}, ${ch.length} chapters.`); } } }
+  catch(e){ if(msg) msg.textContent='⚠️ '+(e.message||e); } IMP.busy=false; }
+
+/* ---------- home: past sessions (they live on this device) ---------- */
+HGG.im.homeExtra=X=>{ impAllSess().then(L=>{ L=(L||[]).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12); if(!L.length) return; X.insertAdjacentHTML('beforeend',`<h3 class="njh-h3">🎙 Improv sessions on this device</h3><div class="njh-list" id="imSess">${L.map(s=>`<div class="njh-li"><button class="grow" data-imopen="${esc(s.id)}"><b>${esc(s.title||'Untitled improv')}</b><small>${new Date(s.at).toLocaleDateString()} · ${impLines(s).length} lines</small></button><button class="njh-chip" data-imdel="${esc(s.id)}" aria-label="Delete">🗑</button></div>`).join('')}</div>`);
+  X.querySelector('#imSess').onclick=async e=>{ const o=e.target.closest('[data-imopen]')?.dataset.imopen, d=e.target.closest('[data-imdel]')?.dataset.imdel; const s=L.find(x=>x.id===(o||d)); if(!s) return;
+    if(o){ hgStart('im',{sess:{...s,phase:s.phase==='setup'?'setup':'done'}}); } if(d&&confirm(`Delete "${s.title||'Untitled improv'}" and its audio from this device?`)){ await impDelSess(s); e.target.closest('.njh-li').remove(); } }; }).catch(()=>{}); };
+
+/* ===================================================================
+   [Writer 2.6] phone side of Nenjac 6.6: 🎉 The Hangout
+   =================================================================== */
+['tiers'].forEach(k=>{ if(!MISC.includes(k)) MISC.push(k); });
+{ const _busy=NJP.busy; Object.assign(NJP,{tiers:()=>wm('tiers',{}),libUrl:p=>'../'+p,
+  busy:()=>{ try{ if(_busy&&_busy()) return true; if(IREC.on) return true; if(HG.g&&document.getElementById('njHang')) return true; }catch(e){} return false; },
+  savePractice:(title,blocks,author)=>{ wxPr().pieces.push({id:uid(),drill:'free',title,blocks,created:Date.now(),updated:Date.now(),author:author||myName(),mods:{},secs:0,words:blocks.reduce((n,b)=>n+hgWords(b.x),0),done:true,mins:0,hang:1}); touch(); },
+  saveScript:(title,blocks)=>{ const s=newScript({title,blocks}); touch(); document.getElementById('njHang')?.remove(); setRoot('scripts'); push('script',s.id); return s; }}); }
+{ const _p=PAGES.scripts; PAGES.scripts=function(){ const P=_p.apply(this,arguments); try{ (P.el.querySelector('#wxAim')||P.el.querySelector('.hero .row1 .gear'))?.insertAdjacentHTML('beforebegin','<button class="gear wx-hgb" data-wxhg="1" aria-label="The Hangout">🎉</button>'); }catch(e){} return P; }; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-wxhg]')){ tap(); hgOpen(); } });
+LV.msg.push((peer,m)=>{ if(m&&m.k==='hg'&&m.g&&!document.getElementById('njHang')){ document.querySelectorAll('.wx-hgb').forEach(b=>{ b.classList.add('ping'); setTimeout(()=>b.classList.remove('ping'),8000); }); } });
+{ const _o=openSettings; openSettings=function(){ _o.apply(this,arguments); const b=$('#sheet .body'); if(!b) return;
+  b.insertAdjacentHTML('beforeend',`<div class="sec">New in 2.6</div><div class="list">${[['im','🎙','Improv Episode Maker','record lines, export audio'],['sp','✍️','Writing sprint','swap + punch up'],['qp','🎤','Nenjac Quiplash','a cast member judges'],['tl','📊','Tier list','rank the cast together']].map(([k,e,n,d])=>`<button class="w2-it" data-st66="${k}"><span>${e}</span><b class="grow">${n}</b><small>${d}</small></button>`).join('')}</div>`);
+  b.addEventListener('click',e=>{ const k=e.target.closest('[data-st66]')?.dataset.st66; if(!k) return; tap(); closeSheet(); hgOpen(k); }); }; }
+setTimeout(()=>{ if(!PREF.seen26&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.6: 🎉 The Hangout (up top on Scripts): 🎙 improv an episode, ✍️ sprints, 🎤 Quiplash, 📊 tier lists.',''); PREF.seen26=PREF.seen26||!CFG; savePrefs(); },5200);
 
 /* ---------- refresh after sync ---------- */
 function refreshAll(changed){ for(const p of NAV.stack){ if(p.kind==='script'){ if(changed.has('scripts')||changed.has('notes')||changed.has('chars')){ if(!byId('scripts',p.arg)){ if(topPage()===p){ toast('This script was deleted on another device','bad'); pop(); } continue; } p.refresh?.(); } continue; } p.refresh?.(); } renderSyncPill(); }

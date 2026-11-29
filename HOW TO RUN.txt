@@ -1,4 +1,4 @@
-NENJAC CREATOR 6.5: how to run it
+NENJAC CREATOR 6.6: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
@@ -91,6 +91,52 @@ ON YOUR PHONE
   notes and the wheels. The Pit, Animate and Art Studio work but are made for a big
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
+
+NEW IN 6.6: THE HANGOUT (the 🎉 button up top, or Play → 🎉 Hangout)
+  Everything here works between your computer and phones over the live connection
+  (same show, both apps open). When one of you starts something, it pops up on the
+  other's screen: tap 🎉 and "Jump in". On the phone: 🎉 at the top of Scripts.
+
+  🎙 IMPROV EPISODE MAKER
+    - Spin a setup (where, what's happening, who's in it) or pick it yourself.
+    - Each person taps who they're playing, then HOLDS the big button and talks
+      (or taps once, talks, taps again for hands-free). One line at a time, so take
+      as long as you want to think between lines. The export closes the gaps.
+    - 📱📱 Everyone on their own phone (cleaner audio, each phone sends its lines to
+      the host), or 📱 pass one phone (tap who's talking before each line).
+    - ↩️ Redo my last line (the old take goes in the blooper reel), ⭐ star the
+      bangers, 🃏 twist cards, 🎬 next scene, and a soundboard: Vine boom, door slam,
+      record scratch, laugh track, crickets, ba-dum-tss, air horn, sad trombone.
+    - It writes down what you say (Chrome on Android, Safari on iPhone, Chrome on the
+      computer). Tap any line to fix the words. If a phone can't record and transcribe
+      at the same time, it notices, turns transcribing off, and asks for the line again.
+    - The AUDIO LIVES ON THE HOST (whoever started the session), so export there:
+      🎧 full episode WAV · 🎚 zip with the full mix + one track per character + sound
+      effects + music (all the same length, so they line up in Premiere) · 🎙 podcast
+      MP3 with an intro, outro and chapters · 🤦 blooper reel · 📄 send it to the
+      Creator as a script · 📝 transcript.
+    - Pacing (tight / natural / slow), music under each scene (sitcom, lo-fi, spooky,
+      none) and a transition sting between scenes. Every line gets its volume evened
+      out and its silence trimmed.
+    - Sessions are saved on the host device. Reopen them from the Hangout home.
+
+  ✍️ WRITING SPRINTS WITH THE SWAP
+    Pick the time (10+5, 20+10, 30+15, or your own) and the mode: different scenes
+    then swap, or a same-prompt showdown. Write in the box ("NAME: line", [action],
+    (parenthetical), INT./EXT. headings). When time's up you get the other person's
+    scene and punch it up. The reveal shows each writer's lines in their color and
+    the punch-ups highlighted. 💾 Save to the Practice Room, or 📄 make one a script.
+
+  🎤 NENJAC QUIPLASH
+    Nenjac prompts, everyone answers on their own phone, then a random cast member
+    judges with their own taste. Rounds 3–4 are double, 5–6 triple. One phone?
+    "Pass-and-play" in the lobby.
+
+  📊 TIER LISTS
+    Drag the cast into S–F together (or tap a face, then tap a row). Pick a theme with
+    its own rows (would survive a horror movie, most cooked, would sell out the
+    theater…) or make your own. Tap a row's label to rename it. 💾 Save (it syncs),
+    🖼 Image for posting.
 
 NEW IN 6.5: THE AIM UPDATE
   🏃 NENJAC AIM (🏃 up top, or Ctrl+K → AIM; on the phone it's 🏃 on Scripts)
