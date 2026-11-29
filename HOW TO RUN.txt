@@ -1,11 +1,13 @@
-NENJAC CREATOR 6.6: how to run it
+NENJAC CREATOR 6.7: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
 
 THE FILES
   Nenjac Creator/
-    index.html             <- the app
+    index.html             <- the app (open this one)
+    app.js                 <- the app's code (new in 6.7). Keep it next to index.html,
+                              and always upload both together.
     version.json           <- says what the newest version is (keep it next to index.html)
     kit/                   <- 🎭 the Nenjacimator Kit's starting PNGs (characters,
                               backgrounds, props) + kit.json. Keep it next to index.html.
@@ -92,6 +94,73 @@ ON YOUR PHONE
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
 
+NEW IN 6.7: NENJAC RADIO (the 📻 button up top, or Play → 📻 Radio)
+  📻 THE RADIO
+    - A 1940s tube radio. Tap or turn the VOLUME knob to switch it on (it warms up),
+      then drag the TUNING knob or tap a station name on the dial. Between stations
+      you get static. The green "magic eye" glows brighter the better you're tuned.
+    - LIVE (the lever) works like real radio: every station plays forever on a
+      schedule worked out from the clock, so you and Noah hear the same thing at the
+      same second on any device. "👂 Noah is tuned in too" shows when he's listening.
+    - ON DEMAND: pick any show and episode and it plays the rest of the show after it.
+    - Close the radio window and it keeps playing (little player bottom-left) while
+      you write. Lock-screen controls work on phones.
+    - Each station shuffles its shows (how often + when they air), with ad breaks
+      every couple of shows, station IDs in between, and listener calls before talk
+      shows. Starter stations: 98.7 WNJC, 104.3 The Vault, 91.3 Vents FM. Rename them,
+      change the frequency/color, or add more (🎙 Shows → 📡 Add a station).
+
+  🎙 SHOW MAKER (📻 → 🎙 Shows)
+    - New show: name, cover (any picture, or it makes one from a host's face), hosts
+      (any cast member, you, Noah, anyone), station, genre, how often it airs (1-10)
+      and when (any time, mornings, afternoons, evenings, late night).
+    - Episodes: ⬆ upload audio (MP3 stays as-is; other files become MP3), 🎙 record
+      one, or 🎚 make one in the editor. Tap a title to rename it.
+    - 📣 Ad breaks (record or upload fake ads; it gives you ad ideas), 📻 station IDs,
+      ☎️ calls.
+    - 🎲 Need an idea? 122 show ideas + 20 fake ads, searchable, one tap to make the show.
+      (The whole list is also in the Nenjac Spinoff Creator project as a doc.)
+
+  🎚 MULTITRACK EDITOR (🎙 Shows → Open the editor, or Write → 🎚 Audio editor)
+    - As many tracks as you want. ⏺ records a new track while the others play
+      (wear headphones). Drop audio files on it or ➕ Add → files, sound effects,
+      music beds, the podcast intro/outro, station IDs.
+    - Drag clips to move (across tracks too), drag edges to trim, drag the little
+      squares for fades, ✂ split at the playhead (S), ⧉ duplicate (Ctrl+D), delete
+      (Del), undo/redo (Ctrl+Z / Ctrl+Shift+Z), space to play.
+    - Per track: mute, solo, volume, pan, and FX: reverb, bass/mids/treble, and an
+      old-radio/phone sound.
+    - 📻 Put it on the show bounces it to an MP3 episode. ⬇ WAV saves a file.
+    - If takes land a hair late, ⚙️ → "Line up new takes".
+
+  ☎️ CALL-IN LINE (📻 → ☎️ Call in)
+    Pick a station, record a caller (as yourself or a character). It gets the
+    phone-line sound and drops into talk shows with a ring before it.
+
+  ☁️ GOOGLE DRIVE (📻 → ⚙️ Setup), one time, about 3 minutes
+    1. Open script.new (Apps Script, in the Google account whose Drive should hold
+       the radio).
+    2. Delete what's there, paste the code from the Copy button (it has your secret
+       key built in), name it "Nenjac Radio", save.
+    3. Deploy → New deployment → ⚙️ → Web app. Execute as: Me. Who has access: Anyone.
+    4. Allow it (Advanced → Go to Nenjac Radio (unsafe) → Allow; it's your own script).
+    5. Copy the Web app URL (ends in /exec), paste it in the app, hit Connect.
+    Everything goes in a "Nenjac Radio" folder in your Drive. Noah doesn't do anything:
+    the link syncs to his app. Without Drive the radio still works on one device.
+
+  🛟 IMPROV UPGRADES
+    - Every device keeps a copy of every line (and the session). If the host's
+      laptop dies, the other device gets "🎙 Keep going on this device".
+    - If the app closes in the middle of an episode, it offers ⏯ Resume next time.
+    - On the laptop, finished episodes get re-transcribed with Whisper (a speech
+      model that runs in the browser; one-time ~80 MB download, then offline).
+      Lines you fixed by hand are left alone.
+    - Finished episodes go on the radio by themselves (98.7 WNJC → Improv Theater).
+
+  ⚡ FASTER LOADING
+    The app's code is its own file now (app.js), so the browser keeps it ready
+    instead of re-reading 5 MB of code every time the page opens.
+
 NEW IN 6.6: THE HANGOUT (the 🎉 button up top, or Play → 🎉 Hangout)
   Everything here works between your computer and phones over the live connection
   (same show, both apps open). When one of you starts something, it pops up on the
@@ -110,7 +179,7 @@ NEW IN 6.6: THE HANGOUT (the 🎉 button up top, or Play → 🎉 Hangout)
     - It writes down what you say (Chrome on Android, Safari on iPhone, Chrome on the
       computer). Tap any line to fix the words. If a phone can't record and transcribe
       at the same time, it notices, turns transcribing off, and asks for the line again.
-    - The AUDIO LIVES ON THE HOST (whoever started the session), so export there:
+    - Export from the host (whoever started the session):
       🎧 full episode WAV · 🎚 zip with the full mix + one track per character + sound
       effects + music (all the same length, so they line up in Premiere) · 🎙 podcast
       MP3 with an intro, outro and chapters · 🤦 blooper reel · 📄 send it to the

@@ -661,6 +661,213 @@ body.nj-shake{animation:njShake .7s linear}
 /* ===== [Writer 2.6] ===== */
 .wx-hgb.ping{animation:hgPing 1s ease-in-out infinite}@keyframes hgPing{50%{transform:scale(1.25) rotate(-8deg)}}
 .njh{z-index:99990}.njh-ghost{z-index:99995}
+/* ===== [6.7] 📻 Nenjac Radio ===== */
+.rdx{--wood1:#5a2f17;--wood2:#7a4422;--wood3:#3a1c0c;--brass:#d8b15a;--amber:#ffb347;--paper:#f3e6c8;--ink:#2b1f14;
+  position:fixed;inset:0;z-index:9400;display:flex;flex-direction:column;color:#f6ead6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:radial-gradient(900px 520px at 50% 18%,rgba(255,170,80,.16),transparent 70%),repeating-linear-gradient(90deg,#231a14 0 46px,#271d16 46px 92px),#1d1611}
+:where(.rdx) button{font:inherit;color:inherit;cursor:pointer}
+.rdx-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(10,6,3,.55);border-bottom:1px solid rgba(216,177,90,.25);flex:none}
+.rdx-t{font:700 17px Georgia,"Times New Roman",serif;letter-spacing:.02em;color:var(--brass);white-space:nowrap}
+.rdx-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.rdx-tabs button{display:flex;align-items:center;gap:6px;background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.rdx-tabs button b{font-weight:600;font-size:14px}
+.rdx-tabs button.on{background:rgba(216,177,90,.16);border-color:rgba(216,177,90,.45);color:#ffe2a6}
+.rdx-stat{font-size:12px;opacity:.75;flex:1;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rdx-x{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:50%;width:34px;height:34px;flex:none;font-size:15px}
+.rdx-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:620px){.rdx-t{display:none}.rdx-tabs button b{display:none}.rdx-tabs button{padding:7px 11px;font-size:18px}.rdx-stat{font-size:11px}}
+
+/* --- the room + radio --- */
+.rdo-room{max-width:900px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.rdo-radio{position:relative;width:100%;max-width:780px;padding:14px 18px 0;border-radius:34px 34px 18px 18px;
+  background:radial-gradient(120% 90% at 30% 0%,rgba(255,220,170,.18),transparent 55%),repeating-linear-gradient(97deg,rgba(0,0,0,.0) 0 7px,rgba(0,0,0,.09) 7px 9px,rgba(255,255,255,.03) 9px 13px),repeating-linear-gradient(93deg,var(--wood2) 0 23px,var(--wood1) 23px 31px,#6b3a1c 31px 52px),var(--wood1);
+  box-shadow:inset 0 2px 0 rgba(255,220,180,.25),inset 0 -10px 24px rgba(0,0,0,.45),0 28px 60px rgba(0,0,0,.6),0 0 0 3px #2a1407}
+.rdo-crown{display:flex;justify-content:center;margin:-2px 0 10px}
+.rdo-badge{font:italic 700 26px "Brush Script MT","Snell Roundhand","Segoe Script",cursive;color:var(--brass);text-shadow:0 1px 0 #2a1407,0 0 12px rgba(216,177,90,.25);text-align:center;line-height:1}
+.rdo-badge small{display:block;font:600 9px Georgia,serif;letter-spacing:.32em;color:rgba(216,177,90,.75);margin-top:4px;font-style:normal}
+.rdo-face{display:flex;gap:16px;padding:14px;border-radius:20px;background:linear-gradient(180deg,#2b170a,#1e0f05);box-shadow:inset 0 3px 10px rgba(0,0,0,.7),0 1px 0 rgba(255,220,180,.15)}
+.rdo-grille{position:relative;flex:0 0 38%;min-height:250px;border-radius:14px;overflow:hidden;background:#b9955f;box-shadow:inset 0 0 0 3px #2a1407,inset 0 6px 16px rgba(0,0,0,.55)}
+.rdo-cloth{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(80,50,20,.35) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(80,50,20,.3) 0 1px,transparent 1px 3px),radial-gradient(circle at 50% 45%,#d8b77e,#a47c45 75%)}
+.rdo-radio.on .rdo-cloth{animation:rdHum 2.2s ease-in-out infinite}
+@keyframes rdHum{50%{filter:brightness(1.04)}}
+.rdo-fret{position:absolute;inset:0;display:flex;justify-content:space-evenly;padding:8% 0}
+.rdo-fret b{width:7%;border-radius:999px;background:linear-gradient(90deg,#3a1c0c,#6b3a1c 45%,#3a1c0c);box-shadow:0 0 6px rgba(0,0,0,.6)}
+.rdo-right{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rdo-dial{position:relative;height:118px;border-radius:12px;overflow:hidden;cursor:ew-resize;touch-action:none;outline:none;
+  background:linear-gradient(180deg,#2a1a0b,#1a0f06);box-shadow:inset 0 0 0 3px #c7a050,inset 0 0 0 5px #3a220e,inset 0 6px 14px rgba(0,0,0,.8)}
+.rdo-radio.on .rdo-dial{background:radial-gradient(120% 140% at 50% 50%,#ffcf7a 0,#f0a040 45%,#a85c18 100%);animation:rdWarm 1.4s ease-out}
+@keyframes rdWarm{from{filter:brightness(.15) saturate(.3)}}
+.rdo-dial:focus-visible{box-shadow:inset 0 0 0 3px #fff,inset 0 6px 14px rgba(0,0,0,.6)}
+.rdo-scale{position:absolute;left:5%;right:5%;bottom:14px;height:44px}
+.rdo-scale i{position:absolute;bottom:0;padding:0;margin:0;border-radius:0;width:1px;height:8px;background:rgba(60,30,8,.55);transform:translateX(-50%)}
+.rdo-scale i.tk1{height:13px}.rdo-scale i.tk2{height:20px;width:2px;background:rgba(50,22,4,.85)}
+.rdo-scale span{position:absolute;bottom:22px;transform:translateX(-50%);font:700 12px Georgia,serif;color:rgba(50,22,4,.9)}
+.rdo-radio:not(.on) .rdo-scale i{background:rgba(230,200,150,.25)}.rdo-radio:not(.on) .rdo-scale span{color:rgba(230,200,150,.35)}
+.rdo-sts{position:absolute;left:5%;right:5%;top:8px;height:40px}
+.rdo-sts button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:2px 4px;font:700 11px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:rgba(70,30,4,.9)}
+.rdo-sts button::after{content:"";display:block;width:2px;height:12px;margin:2px auto 0;background:var(--c,#7a3a0c);border-radius:2px}
+.rdo-radio:not(.on) .rdo-sts button{color:rgba(230,200,150,.4)}
+.rdo-mhz{position:absolute;right:8px;bottom:6px;font:italic 700 10px Georgia,serif;color:rgba(60,30,8,.6)}
+.rdo-needle{position:absolute;top:6px;bottom:6px;width:3px;transform:translateX(-50%);background:linear-gradient(#e0201a,#9c0e0a);box-shadow:0 0 6px rgba(200,20,10,.6);border-radius:2px;transition:left .08s linear;pointer-events:none}
+.rdo-glass{position:absolute;inset:0;background:linear-gradient(170deg,rgba(255,255,255,.22),transparent 40%);pointer-events:none}
+.rdo-mid{display:flex;align-items:center;gap:14px}
+.rdo-eye{width:40px;height:40px;border-radius:50%;background:#0d1a0d;box-shadow:inset 0 0 0 3px #2a1407,0 0 0 2px #c7a050;position:relative;overflow:hidden;flex:none}
+.rdo-eye i{--s:0;position:absolute;inset:4px;border-radius:50%;background:conic-gradient(from calc(180deg - (1 - var(--s))*80deg),#0d1a0d 0 calc((1 - var(--s))*160deg),#56ff7a 0);opacity:.15;transition:opacity .4s}
+.rdo-radio.on .rdo-eye i{opacity:1;filter:drop-shadow(0 0 4px #56ff7a)}
+.rdo-freq{font:700 22px Georgia,serif;color:var(--brass);min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.rdo-lever{margin-left:auto;display:flex;align-items:center;gap:8px;background:#1a0e05;border:1px solid #6b4a1e;border-radius:999px;padding:6px 10px;font:700 10px Georgia,serif;letter-spacing:.14em;color:rgba(216,177,90,.5)}
+.rdo-lever i{width:34px;height:16px;border-radius:999px;background:#3a2410;position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)}
+.rdo-lever i::after{content:"";position:absolute;top:-3px;left:-2px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5e3b0,#b88a3a 60%,#6b4a1e);box-shadow:0 2px 4px rgba(0,0,0,.6);transition:left .2s}
+.rdo-lever.od i::after{left:14px}
+.rdo-lever span:first-child{color:var(--brass)}.rdo-lever.od span:first-child{color:rgba(216,177,90,.5)}.rdo-lever.od span:last-child{color:var(--brass)}
+.rdo-knobs{display:flex;justify-content:space-around;gap:20px;padding:4px 0 2px}
+.rdo-kw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rdo-kw small{font:700 9px Georgia,serif;letter-spacing:.2em;color:rgba(216,177,90,.75)}
+.rdo-knob{width:74px;height:74px;border-radius:50%;cursor:grab;touch-action:none;outline:none;position:relative;transition:transform .05s linear;
+  background:radial-gradient(circle at 50% 50%,#3a1e0c 0 38%,transparent 39%),repeating-conic-gradient(#2a1407 0 6deg,#4a2810 6deg 12deg);box-shadow:0 6px 12px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,220,180,.2),0 0 0 3px #1a0c04}
+.rdo-knob::before{content:"";position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f5e3b0,#c99a45 45%,#7a5420 100%);box-shadow:inset 0 -2px 4px rgba(0,0,0,.5)}
+.rdo-knob i{position:absolute;left:50%;top:6px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#f4e2b8;box-shadow:0 0 3px rgba(0,0,0,.6)}
+.rdo-knob:active{cursor:grabbing}.rdo-knob:focus-visible{box-shadow:0 0 0 3px #fff,0 6px 12px rgba(0,0,0,.6)}
+.rdo-feet{display:flex;justify-content:space-between;padding:0 40px;height:14px}
+.rdo-feet i{width:60px;height:14px;background:#1a0c04;border-radius:0 0 10px 10px;box-shadow:0 6px 10px rgba(0,0,0,.5)}
+.rdo-radio.odm .rdo-dial,.rdo-radio.odm #rdTune{opacity:.45;filter:saturate(.4)}
+@media (max-width:640px){.rdo-face{flex-direction:column;padding:10px;gap:10px}.rdo-grille{flex:none;min-height:70px;height:70px}.rdo-fret{flex-direction:column;padding:0 6%}.rdo-fret b{width:auto;height:6%}.rdo-dial{height:104px}.rdo-knob{width:66px;height:66px}.rdo-radio{padding:10px 10px 0;border-radius:26px 26px 14px 14px}.rdo-scale span{font-size:10px}.rdo-sts button{font-size:9px;letter-spacing:.02em}.rdo-lever{padding:5px 8px;font-size:9px}.rdo-freq{font-size:19px;min-width:52px}}
+
+/* --- the program card (typed on paper) --- */
+.rdo-card{width:100%;max-width:640px}
+.rdo-paper{background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),var(--paper);color:var(--ink);border-radius:4px;padding:16px 18px;font-family:"Courier New",Courier,monospace;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(-.4deg);position:relative}
+.rdo-paper::before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(255,240,190,.55);transform:rotate(2deg)}
+.rdo-paper b{font-weight:700}.rdo-paper small{display:block;opacity:.75;font-size:12px}
+.rdo-paper.off,.rdo-paper.static{text-align:center}.rdo-paper.static>b{font-size:20px;letter-spacing:.3em}
+.rdo-ptop{display:flex;align-items:center;gap:8px;margin-bottom:2px}.rdo-ptop small{display:inline;letter-spacing:.2em;font-weight:700}
+.rdo-lamp{width:11px;height:11px;border-radius:50%;background:#e2201a;box-shadow:0 0 8px #ff3a2a;animation:rdBlink 1.6s infinite}.rdo-lamp.dead{background:#777;box-shadow:none;animation:none}.rdo-lamp.od{background:#2a9a4a;box-shadow:0 0 8px #3aff7a}
+@keyframes rdBlink{50%{opacity:.45}}
+.rdo-tag{font-style:italic;margin-bottom:10px}
+.rdo-now{display:flex;gap:12px;align-items:center;margin:8px 0}.rdo-now>div>b{font-size:18px;display:block;line-height:1.2}
+.rdo-hosts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rdo-hosts span{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:rgba(0,0,0,.07);border-radius:999px;padding:2px 8px 2px 2px}
+.rdo-hosts .njh-av,.rdo-hosts .njh-av0{width:22px;height:22px;font-size:10px}
+.rdo-prog{height:6px;border-radius:3px;background:rgba(0,0,0,.12);overflow:hidden;margin:8px 0 4px}.rdo-prog i{display:block;height:100%;background:#8a3a10;width:0}
+.rdo-row{display:flex;align-items:center;gap:8px}.rdo-row small{display:inline}
+.rdo-next{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.3)}.rdo-next span{display:block;font-size:13px}
+.rdo-seek{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.rdo-seek button{background:#2b1f14;color:var(--paper);border:0;border-radius:50%;width:36px;height:36px;font-size:14px}.rdo-seek input{flex:1;min-width:120px;accent-color:#8a3a10}.rdo-seek small{display:inline}
+.rdo-cv{flex:none;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(160deg,var(--c,#8a3a10),#1a0c04);color:#fff;text-align:center;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rdo-cv b{font:700 10px system-ui;padding:0 4px;line-height:1.1;max-height:2.3em;overflow:hidden}
+.rdo-cv.sm{width:38px;height:38px}.rdo-cv.sm b{display:none}.rdo-cv.md{width:64px;height:64px}.rdo-cv.md b{font-size:8px}.rdo-cv.lg{width:100%;aspect-ratio:1;height:auto}.rdo-cv.lg b{font-size:14px}.rdo-cv.xl{width:180px;height:180px}.rdo-cv.xl b{font-size:16px}
+.rdo-cv .njh-av{width:55%;height:auto;max-height:60%}.rdo-cv.sm .njh-av{width:80%}.rdo-cv span{font-size:26px}.rdo-cv.id{font-size:28px}
+.rdo-cv.lg .njh-av0,.rdo-cv.xl .njh-av0{width:50%;height:50%;font-size:28px}
+.rdo-sub{font-size:13px;opacity:.8;margin:6px 0}
+.rdo-lnk{background:none;border:0;padding:0;text-decoration:underline;font:inherit;color:inherit;cursor:pointer}
+.rdo-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(216,177,90,.35);border-radius:999px;padding:8px 14px;font:600 14px system-ui;color:#f6ead6;cursor:pointer;white-space:nowrap}
+.rdo-btn.go{background:linear-gradient(180deg,#e0a845,#b07a22);border-color:#f0c060;color:#2a1407}.rdo-btn.sm{padding:5px 11px;font-size:13px}.rdo-btn:disabled{opacity:.45;cursor:default}
+.rdo-paper .rdo-btn{color:var(--ink);border-color:rgba(0,0,0,.3);margin-top:8px}
+.rdo-od{width:100%;max-width:640px}
+.rdo-h{font:700 16px Georgia,serif;color:var(--brass);margin:6px 0 10px}
+.rdo-ods{margin-bottom:14px}.rdo-ods>b{display:block;font:700 13px Georgia,serif;letter-spacing:.12em;color:var(--c);margin-bottom:6px}
+.rdo-odsh{background:rgba(0,0,0,.25);border:1px solid rgba(216,177,90,.18);border-radius:12px;margin-bottom:6px;overflow:hidden}
+.rdo-odsh summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none}.rdo-odsh summary::-webkit-details-marker{display:none}.rdo-odsh summary small{display:block;opacity:.7;font-size:12px}
+.rdo-odep{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.06);padding:9px 12px;text-align:left}.rdo-odep.on{background:rgba(216,177,90,.15)}.rdo-odep small{opacity:.7}
+
+/* --- mini player when the radio window is closed --- */
+.rd-mini{position:fixed;left:12px;bottom:12px;z-index:9300;display:flex;align-items:center;gap:8px;max-width:min(360px,calc(100vw - 24px));background:linear-gradient(180deg,#6b3a1c,#3a1c0c);color:#f6ead6;border:1px solid #c7a050;border-radius:14px;padding:7px 8px 7px 12px;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer;font:13px system-ui}
+.rd-mini b{display:block;font:700 13px Georgia,serif;color:#ffd58a}.rd-mini small{display:block;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.rd-mini button{background:rgba(0,0,0,.3);border:1px solid rgba(255,220,150,.3);color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer;flex:none}
+.rd-mlamp{width:9px;height:9px;border-radius:50%;background:#e2201a;box-shadow:0 0 6px #ff3a2a;flex:none;animation:rdBlink 1.6s infinite}
+
+/* --- shows --- */
+.rds{max-width:1000px;margin:0 auto;padding:16px 16px 70px}
+.rds-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px}
+.rds-st,.rds-sec{background:rgba(0,0,0,.22);border:1px solid rgba(216,177,90,.16);border-radius:16px;padding:14px;margin-bottom:14px}
+.rds-st{border-left:5px solid var(--c)}
+.rds-sth{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}.rds-sth>b{font:700 22px Georgia,serif;color:var(--c,#d8b15a)}.rds-sth>span{font-size:22px}.rds-sth h3{margin:0;font:700 17px Georgia,serif}.rds-sth small{display:block;opacity:.7;font-size:12px}
+.rds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.rds-card{display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;text-align:left}
+.rds-card>b{font-size:14px;line-height:1.2}.rds-card>small{opacity:.7;font-size:11px}
+.rds-card.rdadd{align-items:center;justify-content:center;min-height:150px;border-style:dashed;text-align:center;opacity:.8}.rds-card.rdadd span{font-size:28px}
+.rds-it{display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid rgba(255,255,255,.06)}.rds-it b{font-size:14px;outline:none}.rds-it b[contenteditable]:focus{background:rgba(255,255,255,.08);border-radius:4px}.rds-it small{display:block;opacity:.7;font-size:12px}
+.rds-pl,.rds-x{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}.rds-x{background:none;border:0;opacity:.6}
+.rds-head{display:flex;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.rds-cov{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}.rds-cov small{opacity:.8}
+.rds-form{display:flex;flex-direction:column;gap:6px;min-width:260px}.rds-form>label{font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:6px}.rds-form>label small{text-transform:none;letter-spacing:0}
+.rds-in{background:rgba(0,0,0,.35);border:1px solid rgba(216,177,90,.3);border-radius:10px;padding:9px 12px;color:#fff;font:15px system-ui;width:100%;box-sizing:border-box}.rds-in.big{font:700 22px Georgia,serif}textarea.rds-in{resize:vertical}
+.rds-chips{display:flex;flex-wrap:wrap;gap:6px}.rds-chips.center{justify-content:center}
+.rds-chips button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 11px;font:600 13px system-ui}
+.rds-chips button.on{background:var(--c,#d8b15a);border-color:var(--c,#d8b15a);color:#1a0c04}
+.rds-rng{width:100%;accent-color:#d8b15a}.rds-rl{display:flex;justify-content:space-between;font-size:11px;opacity:.6}
+.rds-hosts{display:flex;flex-wrap:wrap;gap:6px}.rds-host{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px 6px 3px 3px;font-size:13px}.rds-host button{background:none;border:0;opacity:.6}.rds-host.rdadd{padding:6px 12px;border:1px dashed rgba(255,255,255,.3)}
+.rds-add{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+@media (max-width:640px){.rds-head{flex-direction:column;align-items:center}.rdo-cv.xl{width:150px;height:150px}.rds-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}}
+
+/* --- modal, recorder, ideas, call, setup --- */
+.rdm{position:absolute;inset:0;background:rgba(10,5,2,.7);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:5}
+.rdm-box{width:100%;max-width:640px;background:linear-gradient(180deg,#3a2414,#22140a);border:1px solid rgba(216,177,90,.4);border-radius:18px;padding:16px 18px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.rdm-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.rdm-h h2{flex:1;margin:0;font:700 20px Georgia,serif;color:#ffd58a}
+.rdm-l{display:block;font:700 11px system-ui;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:12px 0 6px}
+.rdr{display:flex;align-items:center;gap:14px;margin:16px 0}
+.rdr-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:110px;height:110px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 30%,#ff6a5a,#b8160e);border:4px solid #3a0c08;box-shadow:0 8px 20px rgba(0,0,0,.5);color:#fff}
+.rdr-btn span{font-size:32px}.rdr-btn b{font-size:12px}.rdr-btn.rec{animation:rdRec 1s infinite}
+@keyframes rdRec{50%{box-shadow:0 0 0 12px rgba(255,60,40,.25),0 8px 20px rgba(0,0,0,.5)}}
+.rdr-meter{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.4);overflow:hidden}.rdr-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#56ff7a,#ffd84a 70%,#ff4a3a);transition:width .08s}
+.rdr-t{font:700 20px Georgia,serif;font-variant-numeric:tabular-nums;min-width:56px}
+#rdRecPrev audio{width:100%;margin:6px 0}
+.rdi-card{background:var(--paper);color:var(--ink);border-radius:6px;padding:14px 16px;font-family:"Courier New",monospace;margin-bottom:12px}
+.rdi-card h3{margin:4px 0 6px;font:700 20px Georgia,serif}.rdi-card small{letter-spacing:.14em;font-weight:700;opacity:.7}.rdi-card p{margin:6px 0}.rdi-card .rdo-btn{color:var(--ink);border-color:rgba(0,0,0,.3)}.rdi-card .rdo-btn.go{color:#2a1407}
+.rdi-card.sm{padding:10px 12px}.rdi-card.sm p{margin:4px 0;font-size:14px}
+.rdi-filt{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.rdi-list{max-height:50vh;overflow:auto}.rdi-row{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-top:1px solid rgba(255,255,255,.08)}.rdi-row small{display:block;opacity:.65;font-size:12px}.rdi-row p{margin:4px 0 0;font-size:13px;opacity:.9}
+.rdc{max-width:640px;margin:0 auto;padding:20px 16px 70px}
+.rdc-phone{text-align:center;background:rgba(0,0,0,.25);border:1px solid rgba(216,177,90,.2);border-radius:20px;padding:22px 16px}
+.rdc-dial{font-size:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}.rdc-phone h2{font:700 24px Georgia,serif;color:#ffd58a;margin:6px 0}.rdc-phone p{opacity:.85;margin:0 0 14px}
+.rdset-st{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.3);border:1px solid rgba(216,177,90,.25);border-radius:16px;padding:14px}.rdset-st>span{font-size:30px}.rdset-st small{display:block;opacity:.8;font-size:13px;margin-top:2px}.rdset-st.on{border-color:#56c27a}
+.rdset-how{margin-top:16px;background:rgba(0,0,0,.2);border-radius:14px;padding:12px 14px}.rdset-how summary{cursor:pointer;font-weight:700}
+.rdset-steps{padding-left:20px;line-height:1.5}.rdset-steps li{margin:10px 0}.rdset-steps a{color:#ffd58a}
+.rdset-code{width:100%;height:180px;font:11px ui-monospace,Menlo,monospace;background:#120a04;color:#e8d8b8;border:1px solid rgba(216,177,90,.3);border-radius:8px;padding:8px;box-sizing:border-box}
+
+/* --- 🎚 editor --- */
+.edx{position:fixed;inset:0;z-index:9450;display:flex;flex-direction:column;background:#17110c;color:#f2e8d8;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
+:where(.edx) button{font:inherit;color:inherit;cursor:pointer}
+.edx-bar,.edx-tr{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#24180f;border-bottom:1px solid #3a2a1a;flex-wrap:wrap}
+.edx-tr{background:#1d140d}
+.edx-b{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 10px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.edx-b.go{background:linear-gradient(180deg,#e0a845,#b07a22);color:#2a1407;border-color:#f0c060;font-weight:700}.edx-b.big{font-size:18px;width:42px;height:38px;justify-content:center;padding:0}.edx-b.rec{color:#ff5a4a}.edx-b.rec.on{background:#c0261a;color:#fff;animation:rdRec 1s infinite}.edx-b.wide{width:100%;justify-content:center;margin:4px 0}
+.edx-name{background:transparent;border:1px solid transparent;border-radius:8px;color:#ffd58a;font:700 17px Georgia,serif;padding:5px 8px;min-width:120px;flex:1 1 180px;max-width:360px}.edx-name:focus{border-color:#6b4a1e;outline:none}
+.edx-sel{background:#120a04;color:#f2e8d8;border:1px solid #4a3420;border-radius:8px;padding:6px;max-width:220px}
+.edx-time{font:700 18px ui-monospace,Menlo,monospace;min-width:76px;color:#ffd58a}
+.edx-vu{width:80px;height:8px;border-radius:4px;background:#000;overflow:hidden}.edx-vu i{display:block;height:100%;width:0;background:linear-gradient(90deg,#56ff7a,#ffd84a 75%,#ff4a3a)}.edx-vu i.hot{background:#ff3a2a}
+.edx-zoom{display:flex;align-items:center;gap:4px}.edx-zoom input{width:100px}
+.edx-main{flex:1;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+.edx-grid{position:relative;min-height:100%}
+.edx-row{display:flex;height:96px;border-bottom:1px solid #2c2016}
+.edx-row.ruler{height:26px;position:sticky;top:0;z-index:4;background:#120c08}.edx-row.rdadd{height:60px}
+.edx-head{position:sticky;left:0;z-index:3;width:var(--hw);flex:none;background:#21170f;border-right:3px solid var(--c,#3a2a1a);padding:5px 7px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px}
+.edx-row.ruler .edx-head{background:#120c08;border-right-color:#3a2a1a}
+.edx-tn{background:transparent;border:0;color:#fff;font:700 13px system-ui;width:100%;padding:2px}
+.edx-hb{display:flex;gap:3px}.edx-hb button{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:5px;font:700 11px system-ui;padding:3px 0}
+.edx-hb button.on{background:#d8b15a;color:#1a0c04}.edx-hb button.on.s{background:#5ab0f0}.edx-hb button.on.f{background:#c48af0}
+.edx-sl{display:flex;align-items:center;gap:4px;font-size:11px}.edx-sl input{flex:1;min-width:0;height:14px}
+.edx-lane{position:relative;flex:1;touch-action:pan-x pan-y}
+.edx-row.ruler .edx-lane span{position:absolute;top:5px;font:11px ui-monospace,monospace;opacity:.6;padding-left:3px;border-left:1px solid rgba(255,255,255,.25);height:20px;top:4px}
+.edx-hint{position:absolute;left:12px;top:20px;opacity:.55;font-size:12px;white-space:nowrap}
+.edx-clip{position:absolute;top:6px;bottom:6px;border-radius:7px;background:color-mix(in srgb,var(--c) 55%,#000);border:1px solid color-mix(in srgb,var(--c) 85%,#fff);overflow:hidden;touch-action:none;cursor:grab;box-sizing:border-box}
+.edx-clip.sel{box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.35);z-index:2}
+.edx-clip canvas{position:absolute;inset:6px 0 6px 0;width:100%;height:calc(100% - 12px);pointer-events:none;opacity:.9}
+.edx-clip small{position:absolute;right:6px;bottom:3px;font-size:10px;opacity:.8;pointer-events:none}
+.edx-fi,.edx-fo{position:absolute;top:0;bottom:0;pointer-events:none}.edx-fi{left:0;background:linear-gradient(to top right,rgba(0,0,0,.55) 50%,transparent 50%)}.edx-fo{right:0;background:linear-gradient(to top left,rgba(0,0,0,.55) 50%,transparent 50%)}
+.edx-h{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize;z-index:2}.edx-h.l{left:0}.edx-h.r{right:0}.edx-h:hover{background:rgba(255,255,255,.25)}
+.edx-f{position:absolute;top:1px;width:10px;height:10px;margin:0 -5px;background:#fff;border-radius:2px;cursor:ew-resize;z-index:3;opacity:.85}
+.edx-ph{position:absolute;top:0;bottom:0;width:2px;background:#ff4a3a;z-index:5;pointer-events:none;box-shadow:0 0 6px rgba(255,60,40,.6)}
+.edx-pop{position:fixed;z-index:9460;width:260px;max-height:70vh;overflow:auto;background:#2b1d12;border:1px solid #6b4a1e;border-radius:12px;padding:10px;box-shadow:0 16px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:6px}
+.edx-pop[hidden]{display:none}.edx-pop label{display:flex;align-items:center;gap:6px;font-size:13px}.edx-pop label input[type=range]{flex:1}.edx-pop label small{min-width:44px;text-align:right;opacity:.75}.edx-pop>small{opacity:.6;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.edx-pg{display:flex;flex-wrap:wrap;gap:4px}.edx-pg button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:5px 7px;font-size:12px}
+.edx-small{font-size:12px;opacity:.75;margin:0}
+.edx-msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#000c;border:1px solid #6b4a1e;color:#ffd58a;border-radius:999px;padding:8px 16px;z-index:9470;font-weight:600}.edx-msg[hidden],.edx-msg:empty{display:none}
+@media (max-width:700px){.edx-row{height:76px}.edx-sl{display:none}.edx-zoom input{width:70px}.edx-vu{display:none}.edx-b{padding:6px 8px}}
+
+/* --- improv: pick an episode back up --- */
+.njh-resume{position:fixed;right:14px;bottom:14px;z-index:9340;display:flex;align-items:center;gap:10px;max-width:min(460px,calc(100vw - 28px));background:linear-gradient(135deg,#3b2370,#1d1433);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-family:system-ui,-apple-system,sans-serif}
+.njh-resume>span{font-size:28px}.njh-resume b{display:block}.njh-resume small{display:block;opacity:.8;font-size:12px}.njh-resume .njh-chip.go{background:#7c5cff;border-color:#9d84ff}
+.njh-lost .njh-chip{margin-left:6px}
+/* ===== [Writer 2.7] ===== */
+.rdx{z-index:99991}.edx{z-index:99993}.edx-pop{z-index:99994}.edx-msg{z-index:99995}.rd-mini{z-index:99970;bottom:calc(74px + env(safe-area-inset-bottom))}.njh-resume{z-index:99975;bottom:calc(74px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -911,7 +1118,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=t=>{ if(!t) return ''; const d=(Date.now()-t)/1000; if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago'; if(d<86400*7) return Math.floor(d/86400)+'d ago'; return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const APP_VER='2.6';
+const APP_VER='2.7';
 Object.assign(GROUPS,{'Main Cast':'#4a86e8','Side Characters':'#e69138','Background Cast':'#9aa3b2','Real Life':'#c2255c','Classic Nenjac':'#a1887f','Fusions':'#cc5de8'});
 const PREF=Object.assign({view:'chat',alt:true,hints:true,fs:17,theme:'auto'},lsGet('nwriter.prefs',{}));
 function savePrefs(){ lsSet('nwriter.prefs',PREF); }
@@ -3166,11 +3373,11 @@ LV.msg.push((peer,m)=>{ if(!m||typeof m.k!=='string'||m.k.slice(0,2)!=='hg') ret
   if(fresh&&!HG.joined){ const tk=m.g+m.host+(m.s&&m.s.id); if(!HG.told[tk]){ HG.told[tk]=1; if(!hgOpenNow()) toast(`🎉 ${esc(m.hn)} started ${HGG[m.g]?.ico||''} ${HGG[m.g]?.name||'a game'}. Open the 🎉 Hangout to jump in.`); } }
   if(hgOpenNow()) hgPaint(); });
 setInterval(()=>{ if(HG.host&&HG.g&&Date.now()-HG.last>3500){ HG.last=Date.now(); hgSendState(); } },1000);
-setInterval(()=>{ if(!HG.g) return; if(HG.host){ const G=HGG[HG.g]; if(G&&G.tick&&G.tick(HG.s)) hgBcast(); } document.querySelectorAll('[data-hgt]').forEach(el=>{ el.textContent=hgFmt(+el.dataset.hgt-hgNow()); el.classList.toggle('low',+el.dataset.hgt-hgNow()<30e3); }); if(!HG.host&&HG.remote&&Date.now()-HG.remote.at>20e3){ const b=document.getElementById('njhLost'); if(b) b.hidden=false; } },500);
+setInterval(()=>{ if(!HG.g) return; if(HG.host){ const G=HGG[HG.g]; if(G&&G.tick&&G.tick(HG.s)) hgBcast(); } document.querySelectorAll('[data-hgt]').forEach(el=>{ el.textContent=hgFmt(+el.dataset.hgt-hgNow()); el.classList.toggle('low',+el.dataset.hgt-hgNow()<30e3); }); { const b=document.getElementById('njhLost'); if(b){ const lost=!HG.host&&!!HG.remote&&Date.now()-HG.remote.at>20e3; if(b.hidden===lost) b.hidden=!lost; const X=document.getElementById('njhLostX'); if(X){ const want=lost&&HG.g==='im'?'<button class="njh-chip" data-hgx="takeover">🎙 Keep going on this device</button>':''; if(X.innerHTML!==want) X.innerHTML=want; } } } },500);
 
 /* ---------- the overlay ---------- */
 const hgOpenNow=()=>!!document.getElementById('njHang');
-async function hgOpen(g,opts){ if(!hgOpenNow()){ document.body.insertAdjacentHTML('beforeend',`<div id="njHang" class="njh"><div class="njh-bar"><button class="njh-b" data-hgx="home" aria-label="Hangout home">🎉</button><b id="njhT">The Hangout</b><span class="njh-who" id="njhWho"></span><span class="grow"></span><button class="njh-b" data-hgx="close" aria-label="Close">✕</button></div><div class="njh-lost" id="njhLost" hidden>⚠️ Lost the other device. Waiting for it to come back…</div><div class="njh-body" id="njhBody"></div></div>`);
+async function hgOpen(g,opts){ if(!hgOpenNow()){ document.body.insertAdjacentHTML('beforeend',`<div id="njHang" class="njh"><div class="njh-bar"><button class="njh-b" data-hgx="home" aria-label="Hangout home">🎉</button><b id="njhT">The Hangout</b><span class="njh-who" id="njhWho"></span><span class="grow"></span><button class="njh-b" data-hgx="close" aria-label="Close">✕</button></div><div class="njh-lost" id="njhLost" hidden>⚠️ Lost the other device. Waiting for it to come back… <span id="njhLostX"></span></div><div class="njh-body" id="njhBody"></div></div>`);
     const H=document.getElementById('njHang'); H.addEventListener('click',hgClick); H.addEventListener('input',hgInput); H.addEventListener('change',hgInput); H.addEventListener('pointerdown',e=>HGG[HG.view]?.down?.(e)); }
   try{ lvSend({k:'hgq'}); }catch(e){} await hgFaces();
   if(g){ if(HG.g===g&&!HG.host&&HG.remote) hgJoin(); else if(HG.g===g&&HG.host) HG.view=g; else hgStart(g,opts); } else HG.view=HG.joined&&HG.g?HG.g:'home';
@@ -3192,7 +3399,7 @@ function hgHome(B){ HG.pk='home'; const P=hgPeers(), rem=HG.g&&!HG.host&&HG.remo
     <div class="njh-grid">${['sp','qp','tl','im'].filter(k=>HGG[k]).map(k=>`<button class="njh-tile" data-hgo="${k}"><span class="njh-big">${HGG[k].ico}</span><b>${HGG[k].name}</b><small>${HGG[k].desc}</small></button>`).join('')}</div>
     <div id="njhExtra"></div>`;
   const X=B.querySelector('#njhExtra'); ['tl','im'].forEach(k=>HGG[k]?.homeExtra?.(X)); }
-function hgClick(e){ const x=e.target.closest('[data-hgx]')?.dataset.hgx; if(x){ if(x==='close') return hgClose(); if(x==='home'){ HG.view='home'; HG.pk=''; return hgPaint(); } if(x==='join') return hgJoin(); if(x==='back'){ HG.view=HG.g; HG.pk=''; return hgPaint(); } if(x==='end'){ if(confirm('End this for everyone?')) hgEnd(); return; } }
+function hgClick(e){ const x=e.target.closest('[data-hgx]')?.dataset.hgx; if(x){ if(x==='close') return hgClose(); if(x==='home'){ HG.view='home'; HG.pk=''; return hgPaint(); } if(x==='join') return hgJoin(); if(x==='takeover'&&typeof impTakeover==='function') return impTakeover(); if(x==='back'){ HG.view=HG.g; HG.pk=''; return hgPaint(); } if(x==='end'){ if(confirm('End this for everyone?')) hgEnd(); return; } }
   const o=e.target.closest('[data-hgo]')?.dataset.hgo; if(o){ if(HG.g===o&&(HG.host||HG.remote)){ if(!HG.host) return hgJoin(); HG.view=o; HG.pk=''; return hgPaint(); } if(HG.g&&!HG.host&&HG.remote&&!confirm(`${HG.remote.hn} is running ${HGG[HG.g].name}. Start ${HGG[o].name} instead?`)) return; HG.remote=null; return HGG[o].open?HGG[o].open():hgStart(o); }
   const G=HGG[HG.view]; if(G&&G.click){ const el=e.target.closest('[data-h]'); if(el) G.click(el.dataset.h,el,e); } }
 function hgInput(e){ const G=HGG[HG.view]; if(!G||!G.input) return; if(e.type==='change'){ const ev={type:e.type,target:e.target}; setTimeout(()=>G.input(ev),0); } else G.input(e); }
@@ -3424,9 +3631,12 @@ const impSfxName=n=>(IMP_SFX.find(x=>x[0]===n)||[n,'🔊',n]);
 /* ---------- storage: sessions + audio live on the device that hosts ---------- */
 function impDb(){ return IMP.db||(IMP.db=new Promise((res,rej)=>{ const r=indexedDB.open('nenjac-improv',1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('sess')) d.createObjectStore('sess',{keyPath:'id'}); if(!d.objectStoreNames.contains('aud')) d.createObjectStore('aud'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); }
 async function impTx(store,mode,fn){ const d=await impDb(); return new Promise((res,rej)=>{ const t=d.transaction(store,mode), st=t.objectStore(store); let out; const rq=fn(st); if(rq) rq.onsuccess=()=>{ out=rq.result; }; t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); }
-const impPutAud=(id,blob)=>impTx('aud','readwrite',st=>st.put(blob,id));
+const impPutAud=(id,blob)=>impTx('aud','readwrite',st=>st.put(blob,id)).then(r=>{ impHave().then(H=>H.add(id)); return r; });
+/* [6.7] which lines' audio this device already has (every device keeps a copy now) */
+function impHave(){ return IMP.haveP||(IMP.haveP=impTx('aud','readonly',st=>st.getAllKeys()).then(K=>new Set(K||[])).catch(()=>new Set())); }
 const impGetAud=id=>impTx('aud','readonly',st=>st.get(id));
-const impPutSess=s=>impTx('sess','readwrite',st=>st.put(JSON.parse(JSON.stringify({...s,players:[]}))));
+const impPutSess=s=>impTx('sess','readwrite',st=>st.put(JSON.parse(JSON.stringify({...s,players:[],upd:Date.now()}))));
+const impGetSess=id=>impTx('sess','readonly',st=>st.get(id));
 const impAllSess=()=>impTx('sess','readonly',st=>st.getAll());
 async function impDelSess(s){ await impTx('aud','readwrite',st=>{ (s.items||[]).concat(s.blo||[]).filter(i=>i.k==='v').forEach(i=>st.delete(i.id)); }); await impTx('sess','readwrite',st=>st.delete(s.id)); }
 function impAC(){ try{ IMP.ac=IMP.ac||new (window.AudioContext||window.webkitAudioContext)(); if(IMP.ac.state==='suspended') IMP.ac.resume().catch(()=>{}); }catch(e){} return IMP.ac; }
@@ -3447,14 +3657,16 @@ function impRecStop(){ return new Promise(res=>{ if(!IREC.on) return res(null); 
 async function impPeak(blob){ try{ const b=await impAC().decodeAudioData(await blob.arrayBuffer()); let pk=0; for(let c=0;c<b.numberOfChannels;c++){ const d=b.getChannelData(c); for(let i=0;i<d.length;i+=7){ const v=Math.abs(d[i]); if(v>pk) pk=v; } } return pk; }catch(e){ return -1; } }
 async function impStopSend(){ const m=await impRecStop(); impMicUI(); if(!m){ toast('Too short. Hold the button while you talk (or tap once, talk, tap again).'); return; }
   if(IMP.tx&&m.text){ const pk=await impPeak(m.blob); if(pk>=0&&pk<.003){ IMP.tx=false; njLsS('nenjac.impTx',false); toast('🎙 That line came out silent. This phone can\'t record and transcribe at the same time, so transcribing is off here now. Say it again.','bad'); impMicUI(); return; } }
-  const c={id:uid(),who:IMP.who||'?',name:hgMe(),aud:m.aud,mime:m.mime,dur:m.dur,text:m.text,re:IMP.redo?IMP.lastMine:null}; IMP.redo=false; IMP.lastMine=c.id;
+  const c={id:uid(),who:IMP.who||'?',name:hgMe(),dk:hgK(),aud:m.aud,mime:m.mime,dur:m.dur,text:m.text,re:IMP.redo?IMP.lastMine:null}; IMP.redo=false; IMP.lastMine=c.id; impPutAud(c.id,m.blob).catch(()=>{});
   if(HG.host) await impAddClip(c); else { IMP.pend[c.id]={c,at:Date.now()}; try{ lvSend({k:'hgc',c}); }catch(e){} impMicUI(); } }
 setInterval(()=>{ const now=Date.now(); Object.values(IMP.pend).forEach(p=>{ if(HG.s&&(HG.s.items||[]).concat(HG.s.blo||[]).some(i=>i.id===p.c.id)){ delete IMP.pend[p.c.id]; return; } if(now-p.at>6000){ p.at=now; try{ lvSend({k:'hgc',c:p.c}); }catch(e){} } }); },2000);
 function impAck(m){ if(m&&m.id){ delete IMP.pend[m.id]; impMicUI(); } }
 async function impAddClip(c){ const s=HG.s; if(!s||HG.g!=='im'||!c||!c.id) return; const known=(s.items||[]).concat(s.blo||[]).some(i=>i.id===c.id);
-  if(!known){ try{ const blob=await (await fetch(c.aud)).blob(); await impPutAud(c.id,blob); }catch(e){ return; }
+  if(!known){ try{ const H=await impHave(); if(!H.has(c.id)){ const blob=await (await fetch(c.aud)).blob(); await impPutAud(c.id,blob); } }catch(e){ return; }
     const it={id:c.id,k:'v',who:c.who||'?',by:c.name||'',dur:c.dur||0,text:c.text||'',star:false,at:Date.now()};
-    if(c.re){ const i=s.items.findIndex(x=>x.id===c.re); if(i>=0){ s.blo=s.blo||[]; s.blo.push({...s.items[i],re:1}); s.items[i]=it; } else s.items.push(it); } else s.items.push(it); hgBcast(); }
+    if(c.re){ const i=s.items.findIndex(x=>x.id===c.re); if(i>=0){ s.blo=s.blo||[]; s.blo.push({...s.items[i],re:1}); s.items[i]=it; } else s.items.push(it); } else s.items.push(it); hgBcast();
+    /* [6.7] back it up on the other devices too, so nobody's laptop dying kills the episode */
+    if(c.dk===hgK()||!c.dk||(s.players||[]).length>2){ try{ lvSend({k:'hgb',c}); }catch(e){} } }
   try{ lvSend({k:'hgk',id:c.id}); }catch(e){} }
 function impRecvClip(c){ impAddClip(c); }
 
@@ -3464,8 +3676,8 @@ function impLines(s){ return (s.items||[]).filter(i=>i.k==='v'); }
 HGG.im={ico:'🎙',name:'Improv Episode',desc:'Improv an episode one line at a time. Think as long as you want between lines.',keep:true,
   init:(o)=>o.sess?{...o.sess,players:[]}:{phase:'setup',title:'',mode:'two',spin:hgSpin(2),first:'Cold Open',items:[],blo:[],music:'sitcom',pace:'natural',stings:true,twist:null,at:Date.now()},
   key:s=>s.phase==='setup'?'setup|'+s.v:s.phase==='done'?['done',s.pace,s.music,s.stings,impLines(s).length,(s.blo||[]).length].join('|'):s.phase,
-  saved(s){ clearTimeout(IMP.svT); IMP.svT=setTimeout(()=>impPutSess(s).catch(()=>{}),500); },
-  ending(s){ impPutSess(s).catch(()=>{}); },
+  saved(s){ clearTimeout(IMP.svT); IMP.svT=setTimeout(()=>impPutSess(s).catch(()=>{}),500); if(HG.host) njLsS('nenjac.impOpen',s.phase==='done'?'':s.id); },
+  ending(s){ impPutSess(s).catch(()=>{}); njLsS('nenjac.impOpen',''); },
   act(s,a,d,by,name){ const sc=impScene(s);
     if(a==='cfg'){ ['title','mode','music','pace','first'].forEach(k=>{ if(d[k]!=null) s[k]=String(d[k]).slice(0,80); }); if(d.stings!=null) s.stings=!!d.stings; return; }
     if(a==='respin'){ if(d.f==='where') s.spin.where=hgPick(HG_WHERE); else if(d.f==='what') s.spin.what=hgPick(HG_WHAT); else if(d.f==='who') s.spin.who=hgShuf(HG_MAIN).slice(0,Math.max(2,s.spin.who.length||2)); else s.spin=hgSpin(Math.max(2,s.spin.who.length||2)); return; }
@@ -3474,8 +3686,9 @@ HGG.im={ico:'🎙',name:'Improv Episode',desc:'Improv an episode one line at a t
     if(a==='scene'){ s.items.push({id:uid(),k:'sc',name:String(d.name||'Scene').slice(0,40),where:String(d.where||'').slice(0,120),what:String(d.what||'').slice(0,160),cast:(d.cast||sc?.cast||[]).slice(0,12)}); return; }
     if(a==='sfx'){ if(!IMP_SFX.find(x=>x[0]===d.n)) return false; s.items.push({id:uid(),k:'sfx',n:d.n,by:name||''}); return; }
     if(a==='twist'){ const used=new Set(s.items.filter(i=>i.k==='tw').map(i=>i.x)); let pool=HG_TWISTS.filter(x=>!used.has(x)); if(!pool.length) pool=HG_TWISTS; const x=hgPick(pool); s.items.push({id:uid(),k:'tw',x}); s.twist={x,at:Date.now()}; return; }
-    if(a==='star'||a==='txt'||a==='who'){ const it=s.items.find(i=>i.id===d.id); if(!it) return false; if(a==='star') it.star=!it.star; if(a==='txt') it.text=String(d.t||'').slice(0,2000); if(a==='who') it.who=String(d.who||'?').slice(0,40); return; }
+    if(a==='star'||a==='txt'||a==='who'){ const it=s.items.find(i=>i.id===d.id); if(!it) return false; if(a==='star') it.star=!it.star; if(a==='txt'){ it.text=String(d.t||'').slice(0,2000); it.ed=1; } if(a==='who') it.who=String(d.who||'?').slice(0,40); return; }
     if(a==='del'){ const i=s.items.findIndex(x=>x.id===d.id); if(i<0) return false; const it=s.items.splice(i,1)[0]; if(it.k==='v'){ s.blo=s.blo||[]; s.blo.push({...it,cut:1}); } return; }
+    if(a==='wtx'){ const it=s.items.find(i=>i.id===d.id)||(s.blo||[]).find(i=>i.id===d.id); if(!it) return false; if(!it.ed&&d.t) it.text=String(d.t).slice(0,2000); it.wt=1; return; }
     if(a==='fin'){ s.phase='done'; return; } if(a==='more'){ s.phase='rec'; return; } return false; },
   paint(s){ const host=HG.host;
     if(s.phase==='setup') return `<div class="njh-card"><h2>🎙 Improv Episode Maker</h2><p class="njh-sub">You record one line at a time, so take as long as you need to think. The export closes the gaps, so it sounds like you were firing back and forth.</p>
@@ -3503,8 +3716,8 @@ HGG.im={ico:'🎙',name:'Improv Episode',desc:'Improv an episode one line at a t
         <label class="njh-lab">Music under each scene</label><div class="njh-row">${IMP_MUSIC.map(m=>`<button class="njh-chip ${s.music===m[0]?'on':''}" data-h="music" data-v="${m[0]}">${m[1]}</button>`).join('')}<button class="njh-chip" data-h="hear">🔊 Hear it</button></div>
         <label class="njh-row"><input type="checkbox" data-hin="stings" ${s.stings?'checked':''}> Transition sting between scenes</label>
         <div class="njh-exp"><button class="njh-go sm" data-h="x-wav">🎧 Full episode (WAV)</button><button class="njh-go sm" data-h="x-zip">🎚 Episode + a track per character (.zip for Premiere)</button><button class="njh-go sm" data-h="x-mp3">🎙 Podcast MP3 (intro, outro, chapters)</button><button class="njh-go sm alt" data-h="x-blo" ${blo?'':'disabled'}>🤦 Blooper reel (${blo})</button><button class="njh-go sm alt" data-h="x-script">📄 Send to the Creator as a script</button><button class="njh-go sm alt" data-h="x-txt">📝 Transcript (.txt)</button></div>
-        <div class="njh-prog" id="imBar" hidden><i></i></div><p class="njh-sub" id="imMsg"></p>
-        <div class="njh-row"><button class="njh-chip" data-h="more">🎙 Keep recording</button><button class="njh-chip" data-h="playtop">▶ Play it</button><button class="njh-chip" data-h="stop">⏹</button><span class="grow"></span><button class="njh-chip" data-hgx="end">End session</button></div>`:`<p class="njh-sub">The audio lives on ${esc(HG.remote?.hn||'the host')}'s device, so exporting happens there.</p>`}
+        <div class="njh-prog" id="imBar" hidden><i></i></div><p class="njh-sub" id="imMsg"></p><p class="njh-sub" id="imWx"></p><p class="njh-sub" id="imAir"></p>
+        <div class="njh-row"><button class="njh-chip" data-h="more">🎙 Keep recording</button><button class="njh-chip" data-h="playtop">▶ Play it</button><button class="njh-chip" data-h="stop">⏹</button><span class="grow"></span><button class="njh-chip" data-hgx="end">End session</button></div>`:`<p class="njh-sub">${esc(HG.remote?.hn||'The host')} exports this one. You've got a backup copy of every line on this device too, so you can open it from 🎉 Hangout → Improv sessions later.</p><p class="njh-sub" id="imWx"></p>`}
         <h3 class="njh-h3">Transcript</h3><div class="njh-imtl static" id="imTl"></div></div>`; } return ''; },
   after(s,B){ this.update(s,B); const mic=B.querySelector('#imMic'); if(mic) impWireMic(mic); },
   update(s,B){ const tl=B.querySelector('#imTl'); if(tl){ const ae=document.activeElement; if(ae&&ae.dataset&&ae.dataset.imtx!=null&&tl.contains(ae)){ clearTimeout(IMP.upT); IMP.upT=setTimeout(()=>this.update(HG.s,document.getElementById('njhBody')),900); }
@@ -3569,27 +3782,27 @@ async function impHear(style){ if(style==='none') return; const ac=impAC(), a=aw
 
 /* ---------- synth: sound effects + music, made in code ---------- */
 async function impRender(dur,fn,sr=44100){ const key=fn.name; const oc=new OfflineAudioContext(1,Math.ceil(dur*sr),sr); fn(oc,oc.destination); const b=await oc.startRendering(); return impNorm(b.getChannelData(0).slice(),.9); }
-function oNoise(oc,d){ const n=Math.ceil(oc.sampleRate*d), b=oc.createBuffer(1,n,oc.sampleRate), x=b.getChannelData(0); for(let i=0;i<n;i++) x[i]=Math.random()*2-1; const s=oc.createBufferSource(); s.buffer=b; return s; }
+function impNoise(oc,d){ const n=Math.ceil(oc.sampleRate*d), b=oc.createBuffer(1,n,oc.sampleRate), x=b.getChannelData(0); for(let i=0;i<n;i++) x[i]=Math.random()*2-1; const s=oc.createBufferSource(); s.buffer=b; return s; }
 function oGain(oc,t,pts){ const g=oc.createGain(); g.gain.setValueAtTime(0,0); pts.forEach(([dt,v,lin])=>{ lin?g.gain.linearRampToValueAtTime(v,t+dt):g.gain.exponentialRampToValueAtTime(Math.max(v,1e-4),t+dt); }); return g; }
 function oHit(oc,dst,t,a,peak,d){ const g=oc.createGain(); g.gain.setValueAtTime(1e-4,t); g.gain.exponentialRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(1e-4,t+a+d); g.connect(dst); return g; }
 function oOsc(oc,type,f,t,d){ const o=oc.createOscillator(); o.type=type; o.frequency.setValueAtTime(f,t); o.start(t); o.stop(t+d+.05); return o; }
 function oF(oc,type,f,q=1){ const b=oc.createBiquadFilter(); b.type=type; b.frequency.value=f; b.Q.value=q; return b; }
 function oNote(oc,dst,{t,f,d,type='sawtooth',g=.2,lp=2000,q=1,a=.005,r=.12,lpEnv}){ const o=oOsc(oc,type,f,t,d+r); const fl=oF(oc,'lowpass',lp,q); if(lpEnv){ fl.frequency.setValueAtTime(lpEnv[0],t); fl.frequency.exponentialRampToValueAtTime(lpEnv[1],t+Math.min(d,lpEnv[2]||.2)); } const gn=oc.createGain(); gn.gain.setValueAtTime(1e-4,t); gn.gain.exponentialRampToValueAtTime(g,t+a); gn.gain.setValueAtTime(g,t+Math.max(a,d)); gn.gain.exponentialRampToValueAtTime(1e-4,t+Math.max(a,d)+r); o.connect(fl).connect(gn).connect(dst); return o; }
 function oKick(oc,dst,t,g=.9){ const o=oOsc(oc,'sine',130,t,.3); o.frequency.exponentialRampToValueAtTime(45,t+.22); o.connect(oHit(oc,dst,t,.002,g,.28)); }
-function oSnare(oc,dst,t,g=.45,f=1900){ const n=oNoise(oc,.2); n.connect(oF(oc,'bandpass',f,.8)).connect(oHit(oc,dst,t,.002,g,.15)); n.start(t); const o=oOsc(oc,'triangle',190,t,.1); o.connect(oHit(oc,dst,t,.002,g*.5,.08)); }
-function oHat(oc,dst,t,g=.12){ const n=oNoise(oc,.06); n.connect(oF(oc,'highpass',7500,.7)).connect(oHit(oc,dst,t,.001,g,.04)); n.start(t); }
+function oSnare(oc,dst,t,g=.45,f=1900){ const n=impNoise(oc,.2); n.connect(oF(oc,'bandpass',f,.8)).connect(oHit(oc,dst,t,.002,g,.15)); n.start(t); const o=oOsc(oc,'triangle',190,t,.1); o.connect(oHit(oc,dst,t,.002,g*.5,.08)); }
+function oHat(oc,dst,t,g=.12){ const n=impNoise(oc,.06); n.connect(oF(oc,'highpass',7500,.7)).connect(oHit(oc,dst,t,.001,g,.04)); n.start(t); }
 const IMP_SYNTH={
-  boom(oc,D){ const o=oOsc(oc,'sine',120,0,1.3); o.frequency.exponentialRampToValueAtTime(40,.9); const ws=oc.createWaveShaper(), c=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/512-1; c[i]=Math.tanh(3.2*x); } ws.curve=c; o.connect(ws).connect(oHit(oc,D,0,.004,.95,1.15)); const n=oNoise(oc,.25); n.connect(oF(oc,'lowpass',420)).connect(oHit(oc,D,0,.002,.8,.18)); n.start(0); },
-  door(oc,D){ const n=oNoise(oc,.45); n.connect(oF(oc,'lowpass',650)).connect(oHit(oc,D,0,.002,1,.28)); n.start(0); const o=oOsc(oc,'sine',85,0,.35); o.frequency.exponentialRampToValueAtTime(42,.25); o.connect(oHit(oc,D,0,.002,.9,.3)); const r=oNoise(oc,.6); r.connect(oF(oc,'bandpass',2600,3)).connect(oHit(oc,D,.03,.005,.22,.4)); r.start(.03); },
-  scratch(oc,D){ const n=oNoise(oc,.75), f=oF(oc,'bandpass',300,5); f.frequency.setValueAtTime(300,0); f.frequency.exponentialRampToValueAtTime(2600,.12); f.frequency.exponentialRampToValueAtTime(450,.3); f.frequency.exponentialRampToValueAtTime(2300,.44); f.frequency.exponentialRampToValueAtTime(380,.62);
+  boom(oc,D){ const o=oOsc(oc,'sine',120,0,1.3); o.frequency.exponentialRampToValueAtTime(40,.9); const ws=oc.createWaveShaper(), c=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/512-1; c[i]=Math.tanh(3.2*x); } ws.curve=c; o.connect(ws).connect(oHit(oc,D,0,.004,.95,1.15)); const n=impNoise(oc,.25); n.connect(oF(oc,'lowpass',420)).connect(oHit(oc,D,0,.002,.8,.18)); n.start(0); },
+  door(oc,D){ const n=impNoise(oc,.45); n.connect(oF(oc,'lowpass',650)).connect(oHit(oc,D,0,.002,1,.28)); n.start(0); const o=oOsc(oc,'sine',85,0,.35); o.frequency.exponentialRampToValueAtTime(42,.25); o.connect(oHit(oc,D,0,.002,.9,.3)); const r=impNoise(oc,.6); r.connect(oF(oc,'bandpass',2600,3)).connect(oHit(oc,D,.03,.005,.22,.4)); r.start(.03); },
+  scratch(oc,D){ const n=impNoise(oc,.75), f=oF(oc,'bandpass',300,5); f.frequency.setValueAtTime(300,0); f.frequency.exponentialRampToValueAtTime(2600,.12); f.frequency.exponentialRampToValueAtTime(450,.3); f.frequency.exponentialRampToValueAtTime(2300,.44); f.frequency.exponentialRampToValueAtTime(380,.62);
     const g=oGain(oc,0,[[.01,.9,1],[.13,.9,1],[.18,.25,1],[.3,.9,1],[.48,.9,1],[.64,.0001,1]]); n.connect(f).connect(g).connect(D); n.start(0); },
   laugh(oc,D){ const M=oc.createGain(); M.gain.setValueAtTime(0,0); M.gain.linearRampToValueAtTime(1,.25); M.gain.setValueAtTime(1,1.9); M.gain.linearRampToValueAtTime(0,2.7); M.connect(D);
     for(let v=0;v<13;v++){ const f0=140+Math.random()*190, o=oc.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(f0,0); const g=oc.createGain(); g.gain.setValueAtTime(0,0); const f1=oF(oc,'bandpass',650+Math.random()*250,4), f2=oF(oc,'bandpass',1100+Math.random()*300,5); const mix=oc.createGain(); mix.gain.value=.5; o.connect(g); g.connect(f1).connect(mix); g.connect(f2).connect(mix); mix.connect(M);
       const rate=4.3+Math.random()*1.8, st=Math.random()*.5, en=1.5+Math.random()*1.1, pk=.18+Math.random()*.2; let k=0; for(let t=st;t<en;t+=1/rate,k++){ o.frequency.setValueAtTime(f0*(1-.035*k)*(1+Math.random()*.06),t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(pk,t+.03); g.gain.linearRampToValueAtTime(0,t+.14); } o.start(0); o.stop(2.8); }
-    const b=oNoise(oc,2.7); b.connect(oF(oc,'bandpass',1600,.7)).connect(oGain(oc,0,[[.3,.07,1],[1.9,.07,1],[2.7,.0001,1]])).connect(D); b.start(0); },
+    const b=impNoise(oc,2.7); b.connect(oF(oc,'bandpass',1600,.7)).connect(oGain(oc,0,[[.3,.07,1],[1.9,.07,1],[2.7,.0001,1]])).connect(D); b.start(0); },
   crickets(oc,D){ [[4400,0],[4850,.27]].forEach(([f,off])=>{ const o=oc.createOscillator(); o.frequency.value=f; const g=oc.createGain(); g.gain.setValueAtTime(0,0); for(let t=off;t<2.8;t+=.55+Math.random()*.1){ for(let p=0;p<3;p++){ const s=t+p*.042; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.3,s+.006); g.gain.linearRampToValueAtTime(0,s+.02); } } o.connect(g).connect(D); o.start(0); o.stop(3); }); },
   rimshot(oc,D){ const t1=oOsc(oc,'sine',210,0,.3); t1.frequency.exponentialRampToValueAtTime(120,.18); t1.connect(oHit(oc,D,0,.002,.8,.25)); const t2=oOsc(oc,'sine',160,.2,.35); t2.frequency.exponentialRampToValueAtTime(88,.42); t2.connect(oHit(oc,D,.2,.002,.85,.3)); oSnare(oc,D,.2,.35);
-    const c=oNoise(oc,1.4); c.connect(oF(oc,'highpass',6500,.6)).connect(oHit(oc,D,.46,.002,.55,1.1)); c.start(.46); oSnare(oc,D,.46,.5,2500); },
+    const c=impNoise(oc,1.4); c.connect(oF(oc,'highpass',6500,.6)).connect(oHit(oc,D,.46,.002,.55,1.1)); c.start(.46); oSnare(oc,D,.46,.5,2500); },
   airhorn(oc,D){ const M=oc.createGain(); M.gain.setValueAtTime(0,0); [[0,.14],[.2,.34],[.42,1.28]].forEach(([a,b])=>{ M.gain.setValueAtTime(0,a); M.gain.linearRampToValueAtTime(1,a+.015); M.gain.setValueAtTime(1,b-.03); M.gain.linearRampToValueAtTime(0,b); }); const lp=oF(oc,'lowpass',3000,.8); lp.connect(M).connect(D);
     [[440,.3],[446,.3],[452,.25],[880,.12],[660,.08]].forEach(([f,g])=>{ const o=oOsc(oc,'sawtooth',f*.94,0,1.35); [0,.2,.42].forEach(t=>{ o.frequency.setValueAtTime(f*.94,t); o.frequency.exponentialRampToValueAtTime(f,t+.05); }); const gg=oc.createGain(); gg.gain.value=g; o.connect(gg).connect(lp); }); },
   sad(oc,D){ [[293.66,0,.36],[277.18,.42,.36],[261.63,.84,.36],[246.94,1.26,1.05]].forEach(([f,t,d],i)=>{ const o=oOsc(oc,'sawtooth',f,t,d+.1); if(i===3){ const l=oc.createOscillator(), lg=oc.createGain(); l.frequency.value=5.5; lg.gain.value=6; l.connect(lg).connect(o.frequency); l.start(t+.15); l.stop(t+d+.1); }
@@ -3605,7 +3818,7 @@ const IMP_STYLE={
   lofi:{len:60/80*16,fn(oc,D){ const b=60/80, bar=b*4, P=[[293.66,349.23,440,523.25],[246.94,293.66,349.23,392],[261.63,329.63,392,493.88],[220,261.63,329.63,392]], R=[73.42,98,65.41,55];
       P.forEach((ch,i)=>{ const t0=i*bar; ch.forEach(f=>oNote(oc,D,{t:t0,f,d:bar-.3,type:'triangle',g:.05,lp:1100,a:.25,r:.5})); oNote(oc,D,{t:t0,f:R[i],d:b*1.6,type:'sine',g:.4,lp:400,r:.2}); oNote(oc,D,{t:t0+b*2.5,f:R[i],d:b*1.2,type:'sine',g:.32,lp:400,r:.2});
         [0,2.5].forEach(x=>oKick(oc,D,t0+x*b,.55)); [1,3].forEach(x=>oSnare(oc,D,t0+x*b,.22,1400)); for(let h=0;h<8;h++) oHat(oc,D,t0+h*b/2+(h%2?b*.08:0),.045); });
-      const c=oNoise(oc,60/80*16); const g=oc.createGain(); g.gain.value=.012; c.connect(oF(oc,'highpass',2500)).connect(g).connect(D); c.start(0); }},
+      const c=impNoise(oc,60/80*16); const g=oc.createGain(); g.gain.value=.012; c.connect(oF(oc,'highpass',2500)).connect(g).connect(D); c.start(0); }},
   spooky:{len:60/70*16,fn(oc,D){ const b=60/70, L=b*16; [55,82.41].forEach(f=>{ const o=oOsc(oc,'sine',f,0,L); const g=oc.createGain(); g.gain.value=.16; const l=oc.createOscillator(), lg=oc.createGain(); l.frequency.value=.3; lg.gain.value=.06; l.connect(lg).connect(g.gain); l.start(0); l.stop(L); o.connect(g).connect(D); });
       const dl=oc.createDelay(1); dl.delayTime.value=b*.75; const fb=oc.createGain(); fb.gain.value=.35; dl.connect(fb).connect(dl); dl.connect(D); let seed=7; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647); const pent=[880,1046.5,1174.66,1318.51,1567.98];
       for(let x=0;x<64;x++){ if(rnd()<.2){ const f=pent[Math.floor(rnd()*5)]; const o=oOsc(oc,'triangle',f,x*b/4,.9); const g=oHit(oc,D,x*b/4,.004,.08,.8); o.connect(g); g.connect(dl); } } [0,4,8,12].forEach(x=>oKick(oc,D,x*b,.4)); }} };
@@ -3673,9 +3886,39 @@ async function impExport(kind){ const s=HG.s; if(!s||IMP.busy) return; const fn=
   catch(e){ if(msg) msg.textContent='⚠️ '+(e.message||e); } IMP.busy=false; }
 
 /* ---------- home: past sessions (they live on this device) ---------- */
-HGG.im.homeExtra=X=>{ impAllSess().then(L=>{ L=(L||[]).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12); if(!L.length) return; X.insertAdjacentHTML('beforeend',`<h3 class="njh-h3">🎙 Improv sessions on this device</h3><div class="njh-list" id="imSess">${L.map(s=>`<div class="njh-li"><button class="grow" data-imopen="${esc(s.id)}"><b>${esc(s.title||'Untitled improv')}</b><small>${new Date(s.at).toLocaleDateString()} · ${impLines(s).length} lines</small></button><button class="njh-chip" data-imdel="${esc(s.id)}" aria-label="Delete">🗑</button></div>`).join('')}</div>`);
+HGG.im.homeExtra=X=>{ impAllSess().then(L=>{ L=(L||[]).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12); if(!L.length) return; X.insertAdjacentHTML('beforeend',`<h3 class="njh-h3">🎙 Improv sessions on this device</h3><div class="njh-list" id="imSess">${L.map(s=>`<div class="njh-li"><button class="grow" data-imopen="${esc(s.id)}"><b>${esc(s.title||'Untitled improv')}</b><small>${new Date(s.at).toLocaleDateString()} · ${impLines(s).length} lines${s.phase==='rec'?' · ⏯ not finished':''}${s.copy?` · copy from ${esc(s.hn||'the other device')}`:''}</small></button><button class="njh-chip" data-imdel="${esc(s.id)}" aria-label="Delete">🗑</button></div>`).join('')}</div>`);
   X.querySelector('#imSess').onclick=async e=>{ const o=e.target.closest('[data-imopen]')?.dataset.imopen, d=e.target.closest('[data-imdel]')?.dataset.imdel; const s=L.find(x=>x.id===(o||d)); if(!s) return;
-    if(o){ hgStart('im',{sess:{...s,phase:s.phase==='setup'?'setup':'done'}}); } if(d&&confirm(`Delete "${s.title||'Untitled improv'}" and its audio from this device?`)){ await impDelSess(s); e.target.closest('.njh-li').remove(); } }; }).catch(()=>{}); };
+    if(o){ const H=await impHave(), miss=impLines(s).concat((s.blo||[]).filter(i=>i.k==='v')).filter(l=>!H.has(l.id)).length; if(miss&&!confirm(`${miss} line${miss===1?' isn\'t':'s aren\'t'} on this device. Open it anyway? (Those lines will be silent in exports.)`)) return; hgStart('im',{sess:{...s,copy:0,hn:'',phase:s.phase==='done'?'done':s.phase==='setup'?'setup':'rec',tk:Date.now()}}); } if(d&&confirm(`Delete "${s.title||'Untitled improv'}" and its audio from this device?`)){ await impDelSess(s); e.target.closest('.njh-li').remove(); } }; }).catch(()=>{}); };
+
+
+/* ===================================================================
+   [6.7] 🛟 Backups, resume and take-over
+   Every device keeps a copy of every line (and of the session), so if the
+   laptop dies or the tab closes, nothing's lost and anyone can keep going.
+   =================================================================== */
+IMP.ask={}; IMP.svC=0;
+async function impBackupClip(c){ if(!c||!c.id||!c.aud) return; try{ const H=await impHave(); if(H.has(c.id)) return; const blob=await (await fetch(c.aud)).blob(); await impPutAud(c.id,blob); }catch(e){} }
+async function impSendCopy(id){ try{ const b=await impGetAud(id); if(!b) return; const aud=await new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(b); }); lvSend({k:'hgb',c:{id,aud,mime:b.type}}); }catch(e){} }
+LV.msg.push((peer,m)=>{ if(!m||typeof m.k!=='string') return;
+  if(m.k==='hgb'){ impBackupClip(m.c); return; }
+  if(m.k==='hgr'){ impHave().then(H=>{ (m.ids||[]).slice(0,6).forEach(id=>{ if(H.has(id)) impSendCopy(id); }); }); return; }
+  if(m.k!=='hg'||m.g!=='im'||!m.s||m.host===hgK()) return;
+  /* someone kept the episode going while this device was away: hand over and rejoin */
+  if(HG.host&&HG.g==='im'&&HG.s&&m.s.id===HG.s.id&&(m.s.tk||0)>(HG.s.tk||0)){ HG.host=false; HG.remote={host:m.host,hn:m.hn,at:Date.now()}; HG.s=m.s; HG.joined=true; HG.view='im'; njLsS('nenjac.impOpen',''); toast(`🎙 ${m.hn||'The other device'} kept the episode going while you were gone. You're back in.`); if(hgOpenNow()) hgPaint(); return; }
+  /* keep a copy of the session on this device too */
+  if(!HG.host){ clearTimeout(IMP.cpT); IMP.cpT=setTimeout(()=>{ if(m.s.phase!=='setup') impPutSess({...m.s,copy:1,hn:m.hn||''}).catch(()=>{}); },1500); } });
+/* ask for any lines this device is missing (joined late, a message got lost, etc.) */
+setInterval(async()=>{ const s=HG.s; if(HG.g!=='im'||!s||s.phase==='setup') return; if(!HG.host&&!(HG.remote&&Date.now()-HG.remote.at<15e3)) return; if(HG.host&&!hgPeers().length) return;
+  const H=await impHave(), now=Date.now(), want=(s.items||[]).concat(s.blo||[]).filter(i=>i.k==='v'&&!H.has(i.id)&&!(IMP.ask[i.id]>now-20e3)&&!IMP.pend[i.id]).slice(0,4).map(i=>i.id);
+  if(want.length){ want.forEach(id=>IMP.ask[id]=now); try{ lvSend({k:'hgr',ids:want}); }catch(e){} } },7000);
+/* the host went quiet: carry on from this device with its copy */
+async function impTakeover(){ const s=HG.s; if(!s||HG.host||HG.g!=='im') return; const H=await impHave(), miss=impLines(s).filter(l=>!H.has(l.id)).length;
+  if(!confirm(`Keep the episode going on this device?${miss?` (${miss} line${miss===1?' is':'s are'} still only on the other device. ${miss===1?'It':'They'}'ll copy over when it's back.)`:' You have every line.'}`)) return;
+  const sess={...s,players:[],tk:Date.now(),copy:0,hn:''}; HG.g=null; HG.s=null; HG.remote=null; HG.joined=false; hgStart('im',{sess}); HG.view='im'; hgPaint(); toast('🎙 You\'re hosting now. Keep going!'); }
+/* the app closed in the middle of an episode: offer to pick it back up */
+setTimeout(async()=>{ const id=njLsG('nenjac.impOpen',''); if(!id||HG.g) return; let s; try{ s=await impGetSess(id); }catch(e){} if(!s||s.phase==='done'){ njLsS('nenjac.impOpen',''); return; } if(Date.now()-(s.upd||s.at||0)>3*864e5) return;
+  document.getElementById('imResume')?.remove(); document.body.insertAdjacentHTML('beforeend',`<div class="njh-resume" id="imResume"><span>🎙</span><div class="grow"><b>Pick your episode back up?</b><small>"${esc(s.title||'Untitled improv')}" stopped in the middle (${impLines(s).length} line${impLines(s).length===1?'':'s'}). Everything's saved.</small></div><button class="njh-chip go" data-r="go">⏯ Resume</button><button class="njh-chip" data-r="no">Later</button></div>`);
+  const R=document.getElementById('imResume'); R.onclick=e=>{ const r=e.target.closest('[data-r]')?.dataset.r; if(!r) return; R.remove(); if(r==='go') hgOpen('im',{sess:{...s,phase:s.phase==='setup'?'setup':'rec',tk:Date.now()}}); else njLsS('nenjac.impOpen',''); }; },3800);
 
 /* ===================================================================
    [Writer 2.6] phone side of Nenjac 6.6: 🎉 The Hangout
@@ -3692,6 +3935,793 @@ LV.msg.push((peer,m)=>{ if(m&&m.k==='hg'&&m.g&&!document.getElementById('njHang'
   b.insertAdjacentHTML('beforeend',`<div class="sec">New in 2.6</div><div class="list">${[['im','🎙','Improv Episode Maker','record lines, export audio'],['sp','✍️','Writing sprint','swap + punch up'],['qp','🎤','Nenjac Quiplash','a cast member judges'],['tl','📊','Tier list','rank the cast together']].map(([k,e,n,d])=>`<button class="w2-it" data-st66="${k}"><span>${e}</span><b class="grow">${n}</b><small>${d}</small></button>`).join('')}</div>`);
   b.addEventListener('click',e=>{ const k=e.target.closest('[data-st66]')?.dataset.st66; if(!k) return; tap(); closeSheet(); hgOpen(k); }); }; }
 setTimeout(()=>{ if(!PREF.seen26&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.6: 🎉 The Hangout (up top on Scripts): 🎙 improv an episode, ✍️ sprints, 🎤 Quiplash, 📊 tier lists.',''); PREF.seen26=PREF.seen26||!CFG; savePrefs(); },5200);
+
+/* [6.7] 📻 Nenjac Radio: idea bank. [name, genre, hosts, pitch, slot] slot: any|morning|day|night|late */
+const RD_IDEAS=[
+/* ---------- TALK ---------- */
+['Shut The Fuck Up, Nerd','talk','Deegs, Nerd','Nerd hosts a call-in science show. Deegs is his co-host whose only job is telling him to shut the fuck up. Nerd never finishes a sentence.','day'],
+['Smoke Break','talk','Warren','Warren "hosts" from the alley. 80% lighter clicks and long silences, 20% terrible life advice. Goes off-air mid-sentence because he wandered off.','any'],
+['Holy Hairy Balls','talk','Spencer','Spencer reviews his own lore like a sports analyst. Every week a new trauma, every trauma "HUGE for the arc."','day'],
+['Oh My Gay','talk','Elea','Elea\'s drama hotline. Callers bring the mess, Elea makes it worse, chugs a Red Bull on air and crowns a Chaos Queen of the week.','night'],
+['The Dean McQueen Hour (of Dean McQueen)','talk','Dean McQueen','Dean talks about Dean for an hour. Callers are only allowed to compliment him. Starr calls in every single episode.','morning'],
+['Starr Struck','talk','Starr','Starr\'s overly excited fan show about Dean, the theater, and anything that looked at him once. Ends every episode crying happy tears.','morning'],
+['Spleen Time','talk','Cas','Cas answers listener questions only with organ facts. Mostly made-up organ facts. Very calm about it.','late'],
+['Truncheon Talk','talk','Chief','Chief\'s law-and-order call-in show. Every caller ends up "stepping out of the vehicle."','day'],
+['Freeze! With McCormack','talk','McCormack','The saddest cop in Nenjac City takes calls about crimes he will never solve. Sometimes he just needs someone to talk to.','night'],
+['Rigatoni Radio','talk','Tony Morelli, Lorenzo, Gianni','The Morelli family\'s "totally legit" business advice show. Lorenzo keeps trying to shoot the callers. Gianni agrees with whatever the boss says.','day'],
+['Ask Dr. Doctor','talk','Dr. Doctor','Medical advice from a man who hates his job. Every diagnosis is "blablablaBLA." Plugs his truck savings fund constantly.','day'],
+['Ugh, Whatever','talk','Ciggy','Ciggy hosts a show she clearly doesn\'t want to host. Blackmails one caller per episode live on air.','night'],
+['Monoleg\'s War Stories','talk','Monoleg','Monoleg tells war stories. Nobody can tell which ones are real. Ends every story with "Jesus Christ."','late'],
+['We\'re! Hosting!','talk','Melissa & Marissa','The twins finally get lines. All of them. A whole show of finishing each other\'s sentences and demanding more airtime.','day'],
+['Mister Mayor Addresses The City','talk','Mister Mayor','Weekly speeches from the Mayor. Each one more unhinged. Mister Mayor Jr. sometimes takes the mic.','morning'],
+['Principal\'s Announcements','talk','Principal Schoolman','Nenjac High morning announcements broadcast citywide for some reason. Lunch menu, detention list, missing teachers (Mr. Chemistryman, again).','morning'],
+['I Like Football!','talk','Jeff','Jeff talks about football. That\'s it. He\'s really happy. Occasionally asks if Elea is listening.','any'],
+['Gina Is Cooked','talk','Gina','A weekly check-in on how cooked Gina is. The answer is always "more than last week."','night'],
+['Telepathy Hour','talk','Neen','Pure silence. Listeners report hearing things in their heads. Things that are deeply illegal. Don\'t tune in alone.','late'],
+['Daddy Deegs From Beyond','talk','Daddy Deegs, Deegs','Daddy Deegs haunts the frequency and gives fatherly advice from the afterlife. Deegs keeps trying to change the station.','late'],
+['Bananinem Needs A Grant','talk','Bananinem','Bananinem\'s fundraising telethon because the grant money ran out. Again. Pledge drive every episode.','day'],
+['The Igor Method','talk','Igor','Igor\'s acting masterclass on the radio. Exercises are increasingly dangerous. Trust falls are mandatory.','day'],
+['The Bomb Squad','talk','Deegs','Deegs\'s explosives Q&A. Every episode there\'s a ticking sound in the background and nobody knows where it\'s coming from.','night'],
+['Lore Dump','talk','Starr, Spencer','Two guys arguing about Nenjac lore with full confidence and zero accuracy. Starr gets meta. Spencer says "bro" 400 times.','any'],
+['The Brown Water Report','talk','Warren, Nerd','A weekly investigation into the brown water fountain. What is it? Nerd has calculations. Warren drank from it.','day'],
+['NenjChan Live','talk','Any','A radio version of a NenjChan livestream. Chat messages read aloud, donations, the streamer losing it.','night'],
+['Behind The Curtain','talk','Starr, Deegs','A behind-the-scenes podcast about putting on Nenjac Theater shows. Mostly about which disaster happened this week.','any'],
+['Trauma Dump With Spencer','talk','Spencer','Callers share their trauma. Spencer relates every single one back to his own lore.','late'],
+['Cast Party After Hours','talk','Whole cast','Recorded live at the cast party. Drunk confessions, someone crying in the bathroom, Warren already gone.','late'],
+['Two Guys One Mic','talk','Any two','Pick two random cast members who never talk and make them co-host. Awkward silences are the content.','any'],
+/* ---------- NEWS ---------- */
+['Nenjac City Nightly News','news','Mister Mayor, McCormack','The city\'s news: crimes, openings, sewer incidents. McCormack reports from the scene and is always late.','night'],
+['Breaking: Somebody Found The Vault Code','news','Nerd','Emergency news broadcast that airs every time anyone gets near the Magical Script vault. Includes the half digit.','any'],
+['Traffic & Weather Together','news','Travis','Travis reports traffic from his truck. Weather report is just "America\'s weather: FREE."','morning'],
+['Nenjac PD Blotter','news','Chief','Chief reads the police blotter. Suspiciously, every arrest is a homeless guy.','morning'],
+['Obituaries With Cas','news','Cas','Cas reads the obituaries with way too much interest in how everyone\'s organs were doing.','late'],
+['Health Inspection Watch','news','Dr. Doctor','Live updates as the theater tries to pass its health inspection. Spiders in the costume room are a "known issue."','day'],
+['Grand Opening Alert','news','Gianni','Gianni reports every grand opening in town. Mostly Gianni\'s Sweets. Asks the boss if he\'s doing a good job.','morning'],
+['The Morning Bombing','news','Deegs, Starr','A morning zoo show. Deegs does the "bits" (actual bombs). Starr does the horoscopes and the hype.','morning'],
+['Sewer Correspondent','news','Any','A reporter permanently stationed in the sewers under Nenjac City. Nobody remembers sending them down there.','any'],
+['Bermuda Triangle Cruise Line Update','news','Any','Updates from the cruise ship over the Bermuda Triangle. The ship is still out there. Signal getting weirder each week.','late'],
+/* ---------- MUSIC ---------- */
+['NWA Radio (Nenjacians With Attitude)','music','NWA','Diss tracks only. Every week someone new gets dissed. The theater responds with its own diss track.','night'],
+['The Akufathum Hour','music','Cast','Songs from Akufathum, cast recordings, bootleg rehearsal takes, and the version where nobody rehearsed.','any'],
+['Cas\'s Guitar Recital','music','Cas','Cas plays guitar. Some of it is good. Some of it is the recital that went wrong.','night'],
+['Banana Bars','music','Bananinem','Bananinem raps. Grant-funded bars. Every track is about the grant money.','night'],
+['CD Girl\'s Rotation','music','CD Girl','Pure music block, picked by CD Girl. Burned-CD energy, skips and all.','any'],
+['Lava Lamp Lounge','music','Lava Lamp Girl','Chill late-night music block. Slow, glowy, weed-friendly. Perfect for writing.','late'],
+['The Courtroom Shuffle Countdown','music','Starr','Top 10 countdown of Nenjac songs. The Courtroom Shuffle is somehow always #1.','day'],
+['Freedom FM','music','Travis','Country, eagles, more eagles. Interrupted by Travis yelling "RAHHH" over the outro.','day'],
+['Italian Dinner Music','music','Tony Morelli','The deli\'s background music. Romantic Italian songs, occasionally interrupted by threats.','night'],
+['Theme Song Remix Hour','music','Any','Every version of the Nenjac theme you make: lofi, metal, a cappella, one recorded in the bathroom.','any'],
+['Karaoke Night At Chili\'s','music','Cast','Live from the Nenjac City Chili\'s karaoke night. Terrible singing, great crowd.','night'],
+['Demo Tape','music','Any','Rough song demos, voice memos humming melodies, half-finished musical numbers. The raw stuff.','late'],
+/* ---------- DRAMA / STORY ---------- */
+['Nenjac Radio Theater','drama','Cast','Old-school radio dramas starring the cast. Spooky, noir, sci-fi, whatever genre you throw at it. Sound effects done live.','night'],
+['The Spiders In The Costume Room','drama','Any','A horror serial about the 10-foot spiders in the costume room. Each episode someone goes in. Not everyone comes out.','late'],
+['Survival Bunker Diaries','drama','Any','Audio diaries from someone stuck in the survival bunker. Day count goes up every episode.','late'],
+['Island Tapes','drama','Nate Deegan','Recordings from the island where Nate was hiding. Found-footage audio style.','late'],
+['Chief\'s Office Confessions','drama','Chief','Interrogation-room tapes. Each episode a different cast member is "questioned." Nobody leaves happy.','night'],
+['The McQueens Are Filming','drama','Johnny McQueen, Mia McQueen','Audio from the McQueens\' house. Cameras everywhere. Something\'s always off. Dean is not okay.','late'],
+['Ma\'s Farm Hour','drama','Ma','Down-home stories from Ma\'s farm. Starts cozy. Ends somewhere it absolutely should not end.','morning'],
+['Heroin Harry\'s Night Out','drama','Heroin Harry','Harry got tickets to the show again. A serial following his night through Nenjac City.','late'],
+['Rats In The Vents','drama','Any','A drama told from the perspective of the rats living in the theater vents. They know everything.','night'],
+['The Magical Script','drama','Any','A mystery serial: who wrote in the Magical Script, and what did they change? Each episode reality shifts a little.','night'],
+['Lighting Booth Whispers','drama','Any','Overheard conversations from the lighting booth during shows. Gossip, sabotage, someone eating a full meal.','any'],
+['Can\'t Die','drama','Main cast','The cast realizes they can\'t die and gets reckless. An audio action serial with increasingly stupid stunts.','night'],
+['Substitute Director','drama','Igor','Igor takes over the theater. Each episode another rehearsal disaster. A slow-burn audio sitcom.','day'],
+['Opening Night (Zero Rehearsal)','drama','Cast','Live-to-tape: the cast performs a show they never rehearsed. Real flubs stay in.','night'],
+['DNA Results','drama','Any','A soap-opera serial. Every episode someone opens an envelope and finds out something nobody wanted to know.','day'],
+/* ---------- CALL-IN ---------- */
+['Late Night Love Lines','call-in','Elea, Starr','Relationship advice for Nenjac City. Starr asks every caller if Dean has mentioned him. Elea makes it a mess.','late'],
+['The Complaint Department','call-in','Ciggy','Listeners call in to complain. Ciggy doesn\'t care. Hangs up. Blackmails the next one.','day'],
+['Confess To Neen','call-in','Neen','Call in and confess something. Neen responds telepathically. The silence is the answer.','late'],
+['Dear Warren','call-in','Warren','Advice column where Warren answers letters. Every answer is "go smoke" or "I don\'t give a shit."','night'],
+['Stump The Nerd','call-in','Nerd','Call in and stump Nerd. If you do, Deegs gets to blow something up.','day'],
+['Rate My Lore','call-in','Spencer','Callers pitch their life story. Spencer rates it out of 10 on lore potential.','any'],
+['Pledge Drive','call-in','Bananinem, Mister Mayor','A never-ending pledge drive. The station is always about to shut down. Callers pledge weird stuff.','any'],
+/* ---------- SPORTS ---------- */
+['Jeff\'s Football Hour','sports','Jeff, Travis','Football commentary from two guys who love it for completely different reasons. Travis keeps mentioning America.','day'],
+['Trust Fall Play-By-Play','sports','Spencer, Deegs','Sports commentary on a trust fall exercise going horribly wrong. Full replays. Slow-mo audio.','any'],
+['The Nenjac Olympics','sports','Cast','Live commentary of stupid competitions between cast members: who can stay in the costume room longest, etc.','day'],
+['Fight Night','sports','Lorenzo, Tony Morelli','Boxing-style commentary on fights that break out around the city. Lorenzo wants to shoot the ref.','night'],
+/* ---------- COMEDY / BITS ---------- */
+['Prank Calls','comedy','Deegs, Spencer','The boys prank call businesses around Nenjac City. Gianni falls for every single one.','night'],
+['Bad Impressions','comedy','Any','Cast members do impressions of each other. Everybody\'s Dean McQueen is just "Ladies, ladies."','any'],
+['Nenjac Roast','comedy','Cast','A full roast of one cast member per episode. Nobody survives. Nerd gets roasted every time even when it\'s not his turn.','late'],
+['Shower Thoughts','comedy','Starr','Starr reads his shower thoughts. Some are deep. Most are about Dean.','morning'],
+['The Bit That Never Ends','comedy','Any','One running bit that keeps going every episode. It never resolves. The station refuses to stop airing it.','any'],
+['Overheard In Nenjac City','comedy','Any','Random snippets "overheard" around town: the deli, the hospital, the town square. 10-second bits, back to back.','any'],
+['Rejected Pitches','comedy','Deegs, Starr','The worst Nenjac episode ideas, pitched in full, then rejected live.','late'],
+['Audio Bloopers','comedy','Any','The blooper reel from every improv session. Airs automatically when there\'s enough bloopers.','any'],
+['Erm Actually Quiz Show','comedy','Nerd','A game show where Nerd is the host and also answers every question himself before contestants can.','day'],
+['What\'s In The Box','comedy','Deegs','Deegs describes a box. Contestants guess what\'s in it. It\'s always a bomb. They play anyway.','night'],
+/* ---------- LATE NIGHT / WEIRD ---------- */
+['Dead Air','late night','Neen','Just static, breathing, and occasional numbers being read out. Nobody knows who\'s broadcasting.','late'],
+['3 AM In The Theater','late night','Any','Ambient recordings of the empty theater at 3am. Footsteps. Doors. Something singing Akufathum.','late'],
+['Conspiracy Corner','late night','Travis, Nerd','Travis has theories. Nerd has calculations. Together they figure out what\'s really going on with the brown water.','late'],
+['The Stoned Hour','late night','Warren, Cas','Two guys way too high trying to host a show. Long pauses. Deep realizations. Snacks.','late'],
+['Numbers Station 0420','late night','Unknown','An eerie numbers station. Somebody worked out the numbers are the vault code. One digit is a half.','late'],
+['Bedtime Stories With Chief','late night','Chief','Chief reads bedtime stories. They\'re all about beating people with a truncheon. Weirdly soothing.','late'],
+['ASMR With Dr. Doctor','late night','Dr. Doctor','Whispered medical procedures. "BlablablaBLA" whispered gently. Horrible.','late'],
+['Midnight Mass With Mister Mayor','late night','Mister Mayor','The Mayor gives a late-night sermon about the city. It turns into a campaign speech. Then a confession.','late'],
+/* ---------- META / BEHIND THE SCENES ---------- */
+['The Writers\' Room','talk','JC, Noah','You two talking about writing Nenjac: episode ideas, what\'s working, what\'s not. A real podcast about making the show.','any'],
+['Director\'s Commentary','talk','JC, Noah','Commentary tracks over finished episodes. Point out the jokes that almost didn\'t make it.','night'],
+['Character Interviews','talk','JC or Noah + any cast','One of you interviews a cast member, the other plays them. Doubles as a character bible session.','any'],
+['Voice Warmups Live','comedy','Cast','Every cast member doing their vocal warmup at the same time. Terrible. Iconic.','morning'],
+['Table Read Tapes','drama','JC, Noah','Raw table reads of new scripts before they\'re polished. Hear episodes before they exist.','any'],
+['Idea Dump','talk','JC, Noah','Voice memos of random ideas thrown at the wall. Five seconds to five minutes each.','any'],
+['Nenjac History','talk','Nerd','Nerd narrates the history of Nenjac City like a documentary. Erm, actually, it\'s mostly accurate.','day'],
+['Year In Review','talk','Starr, Deegs','A recap of everything that happened in Nenjac this year. Starr cries. Deegs threatens to blow up the recap.','any'],
+/* ---------- MORE ---------- */
+['Cooking With Gianni','talk','Gianni','Gianni bakes on the radio. Cannoli tutorials. Asks the boss if it\'s good every 30 seconds.','morning'],
+['Health Class','talk','Principal Schoolman, Dr. Doctor','A school health class, broadcast. Neither host should be teaching it.','day'],
+['Reckless Driving Hour','talk','Travis, Dr. Doctor','Travis drives, Dr. Doctor rides along talking about the truck he\'s saving for. Something always gets hit.','day'],
+['Inside The Mafia','talk','Lorenzo','Lorenzo leaks Morelli secrets on air. Then panics. Then says "CIAO MOTHERFUCKER" and hangs up.','night'],
+['Hospital Radio','talk','Dr. Doctor','The in-house radio for Dr. Doctor\'s hospital. Patient shoutouts, terrible news delivered gently.','any'],
+['Grant Writing 101','talk','Bananinem','How to write a grant, taught by a man who lost all of his grant money.','day'],
+['Detention Hall Radio','talk','Nenjac High students','Kids in detention take over the school radio. Total chaos for 20 minutes.','day'],
+['Ghosts Of Nenjac','late night','Daddy Deegs','Ghost stories about Nenjac City, told by an actual ghost.','late'],
+['Spider Facts','talk','Cas','Cas switches from organs to spider facts after visiting the costume room. Says spleen anyway.','late'],
+['Ma Calls In','call-in','Ma','Ma calls into other shows. Every show. She\'s just checking in.','any'],
+['Gertrude\'s Corner','talk','Gertrude','Gertrude\'s show. She has opinions about everyone in town, and she\'s sharing all of them.','morning'],
+['Sean Corbin Show','talk','Sean Corbin','Sean Corbin\'s own talk show. Ciggy keeps calling in.','night'],
+['Valentina Speaks','talk','Valentina','Valentina\'s advice show for handling the men in the Morelli family.','night'],
+['Monologue Mondays','drama','Cast','One cast member, one monologue. Dramatic. Way too long. Dean always goes over time.','day'],
+['Station Takeover','comedy','Random cast member','A random cast member hijacks the station for an episode. Nobody can stop them.','any'],
+['Choose The Ending','drama','Any','A radio drama that ends on a cliffhanger. You both pick the ending, then record it for next week.','night'],
+['Slow News Day','news','McCormack','McCormack reports the news when nothing has happened. Desperately stretching for 10 minutes.','day'],
+['Last Call','late night','Warren','The final show of the night. Warren closes the station and tells everyone to go home. He forgets to turn the mic off.','late']
+];
+/* fake Nenjac City ads for the ad pool */
+const RD_ADS=[
+['Gianni\'s Sweets','Grand opening! Again! Cannolis so good the boss says they\'re okay.'],
+['Morelli Deli','Family owned. Family operated. Don\'t ask about the family.'],
+['Dr. Doctor\'s Hospital','We\'re open. That\'s all we can promise. BlablablaBLA.'],
+['Nenjac City Chili\'s','Come for the riblets, stay because Warren is blocking the exit.'],
+['Travis\'s Truck Rentals','Rent the truck. Love the truck. Freedom not included (it\'s free).'],
+['Nenjac PD Recruitment','Join the force. Get a truncheon. Chief is waiting.'],
+['Nenjac Theater Season Tickets','See Akufathum! Rehearsals optional! Spiders included.'],
+['Brown Water Bottled Water','Straight from the fountain. Nerd has the calculations. Do not read them.'],
+['Bananinem Grant Fund','Help a rapper out. Seriously. He spent it all.'],
+['Mister Mayor Re-Election','Vote Mister Mayor. Or Jr. Whichever one\'s talking.'],
+['Igor\'s Acting School','Trust fall certified. Mostly.'],
+['Bermuda Triangle Cruises','A relaxing cruise! Return trip not guaranteed.'],
+['McQueen Home Security','Cameras in every room. Every. Room.'],
+['Ma\'s Farm Fresh Eggs','Farm fresh. Don\'t look in the barn.'],
+['Survival Bunker Realty','Prepare for the worst. Lease a bunker. Snacks sold separately.'],
+['Deegs\'s Demolition','Got something you need gone? Don\'t ask questions. Neither will Deegs.'],
+['Monoleg\'s Prosthetics','One leg? No problem. Jesus Christ, it\'s a deal.'],
+['Red Bull (Elea Edition)','Elea drinks four. You can too. (Please don\'t.)'],
+['NenjChan Premium','Ad-free livestreams. Except this ad.'],
+['Dean McQueen Fan Club','Join now and receive one (1) photo of Dean. Signed by Starr.']
+];
+
+/* ===================================================================
+   [6.7] 📻 NENJAC RADIO: the engine (shared by the computer and the phone)
+   Stations, shows and episodes live in one library. With Google Drive set
+   up, the library and the audio live in a "Nenjac Radio" folder in JC's
+   Drive (through a tiny Apps Script), so both of you hear the same thing.
+   Without it, the radio works on this device only.
+   Live mode works like real radio: the schedule for each station is worked
+   out the same way on every device from the clock, so everyone tuned in
+   hears the same thing at the same second.
+   =================================================================== */
+const RD={db:null,lib:null,local:new Set(),syncing:false,again:false,dl:{},urls:new Map(),stat:'',lastSync:0,sig:'',cache:{},listen:{},ac:null,changed:[],up:{}};
+const RD_GENRES=[['talk','🎙 Talk'],['news','📰 News'],['music','🎵 Music'],['drama','🎭 Drama'],['call-in','☎️ Call-in'],['sports','🏈 Sports'],['comedy','😂 Comedy'],['late night','🌙 Late night']];
+const RD_SLOTS=[['any','Any time'],['morning','🌅 Mornings (6am–noon)'],['day','☀️ Afternoons (noon–6pm)'],['night','🌆 Evenings (6pm–midnight)'],['late','🌙 Late night (midnight–6am)']];
+const RD_DEF_ST=[{id:'st_wnjc',name:'WNJC',freq:98.7,tag:'Nenjac City\'s #1 station',color:'#f0a23a'},{id:'st_vault',name:'The Vault',freq:104.3,tag:'Music, diss tracks and Akufathum',color:'#e2574c'},{id:'st_vents',name:'Vents FM',freq:91.3,tag:'Late night. Weird. Don\'t tune in alone.',color:'#7a6ff0'}];
+const RD_FMIN=88, RD_FMAX=108, RD_JD=5000, RD_RING=3200, RD_PART=4*1024*1024;
+const rdNow=()=>Date.now();
+
+/* ---------- local storage (IndexedDB) ---------- */
+function rdDb(){ return RD.db||(RD.db=new Promise((res,rej)=>{ const r=indexedDB.open('nenjac-radio',1); r.onupgradeneeded=()=>{ const d=r.result; ['kv','blob','asset'].forEach(n=>{ if(!d.objectStoreNames.contains(n)) d.createObjectStore(n); }); if(!d.objectStoreNames.contains('proj')) d.createObjectStore('proj',{keyPath:'id'}); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); })); }
+async function rdTx(store,mode,fn){ const d=await rdDb(); return new Promise((res,rej)=>{ const t=d.transaction(store,mode), st=t.objectStore(store); let out; const rq=fn(st); if(rq) rq.onsuccess=()=>{ out=rq.result; }; t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); }
+const rdKvGet=k=>rdTx('kv','readonly',st=>st.get(k)), rdKvPut=(k,v)=>rdTx('kv','readwrite',st=>st.put(v,k));
+const rdBlobGet=id=>rdTx('blob','readonly',st=>st.get(id));
+async function rdBlobPut(id,b){ await rdTx('blob','readwrite',st=>st.put(b,id)); RD.local.add(id); }
+async function rdBlobDel(id){ try{ await rdTx('blob','readwrite',st=>st.delete(id)); }catch(e){} RD.local.delete(id); }
+
+/* ---------- the library ---------- */
+function rdBlank(){ const L={stations:{},shows:{},items:{}}; RD_DEF_ST.forEach(s=>L.stations[s.id]={...s,upd:1}); return L; }
+function rdFix(L){ L=L&&typeof L==='object'?L:{}; ['stations','shows','items'].forEach(k=>{ if(!L[k]||typeof L[k]!=='object') L[k]={}; }); RD_DEF_ST.forEach(s=>{ if(!L.stations[s.id]) L.stations[s.id]={...s,upd:1}; }); return L; }
+async function rdLoad(){ if(RD.lib) return RD.lib; let L=null; try{ L=await rdKvGet('lib'); }catch(e){} RD.lib=rdFix(L||rdBlank()); try{ const K=await rdTx('blob','readonly',st=>st.getAllKeys()); RD.local=new Set(K||[]); }catch(e){} rdSigCalc(); return RD.lib; }
+async function rdSaveLocal(){ try{ await rdKvPut('lib',RD.lib); }catch(e){} }
+function rdTouch(o){ o.upd=rdNow(); o.by=o.by||hgMe(); return o; }
+/* change something, save it, sync it, tell the screens */
+async function rdCommit(){ rdSigCalc(); await rdSaveLocal(); rdChanged(); clearTimeout(RD.syncT); RD.syncT=setTimeout(()=>rdSync('change'),1200); }
+function rdChanged(){ RD.cache={}; RD.changed.forEach(f=>{ try{ f(); }catch(e){ console.warn(e); } }); }
+const rdLive=o=>o&&!o.del;
+const rdStations=()=>Object.values(RD.lib.stations).filter(rdLive).sort((a,b)=>a.freq-b.freq);
+const rdShows=st=>Object.values(RD.lib.shows).filter(s=>rdLive(s)&&(!st||s.station===st)).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+const rdItems=(f)=>Object.values(RD.lib.items).filter(i=>rdLive(i)&&(!f||f(i)));
+const rdEps=show=>rdItems(i=>i.kind==='ep'&&i.show===show).sort((a,b)=>(b.at||0)-(a.at||0));
+function rdMerge(L,R){ const M={stations:{},shows:{},items:{}}; L=rdFix(L); R=rdFix(R);
+  ['stations','shows','items'].forEach(k=>{ const ids=new Set([...Object.keys(L[k]),...Object.keys(R[k])]); ids.forEach(id=>{ const a=L[k][id], b=R[k][id]; let w=!a?b:!b?a:((a.upd||0)>=(b.upd||0)?a:b);
+      if(k==='items'&&a&&b){ const pa=(a.parts||[]).length, pb=(b.parts||[]).length; if(!(w.parts||[]).length&&(pa||pb)&&!w.del) w={...w,parts:(pa?a:b).parts}; }
+      M[k][id]=JSON.parse(JSON.stringify(w)); }); });
+  return M; }
+function rdJSON(o){ return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((m,x)=>(m[x]=v[x],m),{}):v); }
+
+/* ---------- Google Drive (through JC's Apps Script) ---------- */
+function rdCfg(){ try{ const c=NJP.radio?NJP.radio():{}; return c&&c.url?c:{}; }catch(e){ return {}; } }
+function rdKeyNew(){ const a=new Uint8Array(18); crypto.getRandomValues(a); return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join(''); }
+async function rdGas(op,q={},url,key){ const c=rdCfg(); url=url||c.url; key=key||c.key; if(!url) throw new Error('Drive isn\'t set up'); let r;
+  try{ r=await fetch(url,{method:'POST',body:JSON.stringify({...q,op,key}),redirect:'follow'}); }catch(e){ throw new Error('can\'t reach Google (offline?)'); }
+  let j; try{ j=await r.json(); }catch(e){ throw new Error(r.status===404?'that Drive link doesn\'t work (redeploy?)':'Google sent back something weird. Check the deployment is set to "Anyone"'); }
+  if(!j.ok&&!j.conflict) throw new Error(j.err==='wrong key'?'the Drive key doesn\'t match (paste the new script?)':(j.err||'Drive error')); return j; }
+const rdParse=s=>{ try{ return s?JSON.parse(s):null; }catch(e){ return null; } };
+function rdB64(blob){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(String(fr.result).split(',')[1]||''); fr.onerror=()=>rej(fr.error); fr.readAsDataURL(blob); }); }
+function rdUnB64(s){ const bin=atob(s), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+async function rdUpload(blob,it){ const parts=[]; const n=Math.max(1,Math.ceil(blob.size/RD_PART));
+  for(let i=0;i<n;i++){ RD.up[it.id]=i/n; rdStat(`☁️ Uploading "${it.title||'audio'}"${n>1?` (${i+1}/${n})`:''}…`); const b64=await rdB64(blob.slice(i*RD_PART,(i+1)*RD_PART)); const j=await rdGas('put',{name:`${it.id}.${i}`,mime:'application/octet-stream',b64}); parts.push(j.id); }
+  delete RD.up[it.id]; return parts; }
+async function rdSync(why){ const c=rdCfg(); if(!c.url) return false; if(RD.syncing){ RD.again=true; return false; } RD.syncing=true; let changed=false;
+  try{ await rdLoad(); rdStat('☁️ Syncing…'); let r=await rdGas('getIndex'), R=rdFix(rdParse(r.data)), M=rdMerge(RD.lib,R);
+    /* send up anything recorded here that isn't in Drive yet */
+    for(const it of Object.values(M.items)){ if(it.del||(it.parts||[]).length) continue; const b=RD.local.has(it.id)?await rdBlobGet(it.id):null; if(!b) continue;
+      try{ it.parts=await rdUpload(b,it); it.upd=rdNow(); RD.lib=rdMerge(RD.lib,{items:{[it.id]:it}}); RD.upChanged=true; await rdSaveLocal(); }catch(e){ delete RD.up[it.id]; throw e; } }
+    /* clean up audio for things you deleted */
+    for(const it of Object.values(M.items)){ if(it.del&&(it.parts||[]).length){ try{ await rdGas('del',{ids:it.parts}); it.parts=[]; it.upd=rdNow(); }catch(e){} } }
+    for(let k=0;k<4;k++){ const data=rdJSON(M); if(data===rdJSON(R)) break; const p=await rdGas('putIndex',{v:r.v,data}); if(p.ok){ r={v:p.v,data}; changed=true; break; } r=p; R=rdFix(rdParse(p.data)); M=rdMerge(M,R); }
+    const before=rdJSON(RD.lib); RD.lib=rdMerge(RD.lib,M); await rdSaveLocal(); if(rdJSON(RD.lib)!==rdJSON(M)) RD.again=true; const sig0=RD.sig; rdSigCalc(); if(RD.upChanged||before!==rdJSON(RD.lib)||sig0!==RD.sig){ RD.upChanged=false; rdChanged(); }
+    RD.lastSync=rdNow(); rdStat(''); if(changed){ try{ lvSend({k:'rdu'}); }catch(e){} } }
+  catch(e){ rdStat('⚠️ Drive: '+(e.message||e)); }
+  RD.syncing=false; if(RD.again){ RD.again=false; setTimeout(()=>rdSync('again'),400); } return changed; }
+function rdStat(t){ RD.stat=t; const el=document.getElementById('rdStat'); if(el) el.textContent=t; }
+/* the audio for one item: this device first, then Drive */
+async function rdBlob(id){ if(RD.local.has(id)){ try{ const b=await rdBlobGet(id); if(b) return b; }catch(e){} RD.local.delete(id); }
+  const it=RD.lib.items[id]; if(!it||!(it.parts||[]).length) return null; if(RD.dl[id]) return RD.dl[id];
+  RD.dl[id]=(async()=>{ const P=[]; for(const p of it.parts){ const j=await rdGas('get',{id:p}); P.push(rdUnB64(j.b64||'')); } const b=new Blob(P,{type:it.mime||'audio/mpeg'}); await rdBlobPut(id,b).catch(()=>{}); return b; })();
+  try{ return await RD.dl[id]; }catch(e){ console.warn('radio download',e); return null; } finally{ delete RD.dl[id]; } }
+function rdUrl(key,blob){ if(RD.urls.has(key)){ const u=RD.urls.get(key); RD.urls.delete(key); RD.urls.set(key,u); return u; } const u=URL.createObjectURL(blob); RD.urls.set(key,u);
+  while(RD.urls.size>8){ const [k,v]=RD.urls.entries().next().value; RD.urls.delete(k); try{ URL.revokeObjectURL(v); }catch(e){} } return u; }
+
+/* ---------- making audio files (everything is stored as MP3 so it plays everywhere) ---------- */
+function rdAC(){ try{ RD.ac=RD.ac||new (window.AudioContext||window.webkitAudioContext)(); if(RD.ac.state==='suspended') RD.ac.resume().catch(()=>{}); }catch(e){} return RD.ac; }
+async function rdDecode(blob){ const ab=await blob.arrayBuffer(); return await new Promise((res,rej)=>{ const p=rdAC().decodeAudioData(ab,res,rej); if(p&&p.then) p.then(res,rej); }); }
+function rdMetaDur(blob){ return new Promise(res=>{ const a=new Audio(), u=URL.createObjectURL(blob); let done=false; const fin=d=>{ if(done) return; done=true; URL.revokeObjectURL(u); res(d); };
+  a.preload='metadata'; a.onloadedmetadata=()=>{ if(isFinite(a.duration)&&a.duration>0) fin(a.duration); else { a.currentTime=1e7; a.ontimeupdate=()=>{ a.ontimeupdate=null; fin(a.duration); }; } }; a.onerror=()=>fin(0); a.src=u; setTimeout(()=>fin(0),8000); }); }
+async function rdEncode(chans,sr,kbps,onP){ await impLib(); const st=chans.length>1, enc=new lamejs.Mp3Encoder(st?2:1,sr,kbps), B=1152, out=[], n=chans[0].length;
+  const I=chans.map(a=>{ const x=new Int16Array(a.length); for(let i=0;i<a.length;i++){ const v=Math.max(-1,Math.min(1,a[i])); x[i]=v<0?v*32768:v*32767; } return x; });
+  for(let i=0;i<n;i+=B){ const mp=st?enc.encodeBuffer(I[0].subarray(i,i+B),I[1].subarray(i,i+B)):enc.encodeBuffer(I[0].subarray(i,i+B)); if(mp.length) out.push(new Uint8Array(mp)); if(i%(B*250)===0){ onP&&onP(i/n); await new Promise(r=>setTimeout(r,0)); } }
+  const f=enc.flush(); if(f.length) out.push(new Uint8Array(f)); return new Blob(out,{type:'audio/mpeg'}); }
+const RD_SR_OK=[48000,44100,32000,24000,22050,16000];
+async function rdResample(buf,sr,mono,fx){ const ch=mono?1:Math.min(2,buf.numberOfChannels), len=Math.ceil(buf.duration*sr); const oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(ch,Math.max(1,len),sr);
+  const src=oc.createBufferSource(); src.buffer=buf; let node=src;
+  if(fx==='phone'){ const hp=oc.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=420; const lp=oc.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3100; const pk=oc.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=1700; pk.gain.value=5;
+    const ws=oc.createWaveShaper(), cv=new Float32Array(1024); for(let i=0;i<1024;i++){ const x=i/511.5-1; cv[i]=Math.tanh(x*2.2)/Math.tanh(2.2); } ws.curve=cv; const cp=oc.createDynamicsCompressor(); cp.threshold.value=-26; cp.ratio.value=6;
+    node.connect(hp); hp.connect(lp); lp.connect(pk); pk.connect(ws); ws.connect(cp); node=cp; }
+  node.connect(oc.destination); src.start(0); const r=await oc.startRendering(); return Array.from({length:ch},(_,c)=>r.getChannelData(c)); }
+/* any recording or upload -> {blob (mp3), dur (s), mime} */
+async function rdMakeMp3(blob,{mono=false,fx=null,onP}={}){ if(!fx&&/mpeg|mp3/i.test(blob.type||'')){ const d=await rdMetaDur(blob); if(d>0) return {blob:new Blob([blob],{type:'audio/mpeg'}),dur:Math.round(d*100)/100,mime:'audio/mpeg'}; }
+  const buf=await rdDecode(blob); onP&&onP(.1); const m=mono||buf.numberOfChannels<2||!!fx, sr=44100; const ch=await rdResample(buf,sr,m,fx); onP&&onP(.2);
+  const out=await rdEncode(ch,sr,m?96:128,p=>onP&&onP(.2+p*.8)); return {blob:out,dur:Math.round(buf.duration*100)/100,mime:'audio/mpeg'}; }
+/* add a finished recording/upload to the library */
+async function rdAdd(kind,blob,meta,onP){ await rdLoad(); const m=await rdMakeMp3(blob,{mono:!!meta.mono,fx:meta.fx||null,onP}); const id=uid();
+  await rdBlobPut(id,m.blob); const it=rdTouch({id,kind,title:String(meta.title||'Untitled').slice(0,120),show:meta.show||null,station:meta.station||null,dur:m.dur,size:m.blob.size,mime:m.mime,parts:[],at:rdNow(),src:meta.src||'rec',sess:meta.sess||null,who:meta.who||'',by:hgMe()});
+  RD.lib.items[id]=it; await rdCommit(); return it; }
+async function rdDel(kind,id){ const o=RD.lib[kind][id]; if(!o) return; o.del=1; rdTouch(o); o.by=o.by||hgMe(); if(kind==='items') rdBlobDel(id);
+  if(kind==='shows') rdEps(id).forEach(e=>{ e.del=1; rdTouch(e); rdBlobDel(e.id); }); await rdCommit(); }
+
+/* ---------- the schedule (same on every device, worked out from the clock) ---------- */
+function rdHash(s){ let h=2166136261; s=String(s); for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rdRng(seed){ let a=seed>>>0; return ()=>{ a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function rdShuf(A,r){ const a=A.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function rdPlayable(it){ if(!rdLive(it)||!(it.dur>0.4)) return false; return rdCfg().url?(it.parts||[]).length>0:RD.local.has(it.id); }
+function rdSigCalc(){ if(!RD.lib) return; const L=RD.lib; RD.sig=String(rdHash(rdJSON({s:Object.values(L.shows).filter(rdLive).map(s=>[s.id,s.station,s.weight,s.slot,s.genre]).sort(),i:Object.values(L.items).filter(rdPlayable).map(i=>[i.id,i.kind,i.show,i.station,Math.round(i.dur*100)]).sort(),c:!!rdCfg().url}))); RD.cache={}; }
+function rdDay(t){ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+function rdSlot(t){ const h=new Date(t).getHours(); return h<6?'late':h<12?'morning':h<18?'day':'night'; }
+function rdSchedule(st,day){ const ck=st+'|'+day+'|'+RD.sig; if(RD.cache[ck]) return RD.cache[ck];
+  const L=RD.lib, shows=rdShows(st), eps={}; rdItems(i=>i.kind==='ep'&&rdPlayable(i)).forEach(i=>{ if(shows.some(s=>s.id===i.show)) (eps[i.show]=eps[i.show]||[]).push(i); });
+  Object.values(eps).forEach(a=>a.sort((x,y)=>x.id<y.id?-1:1)); const live=shows.filter(s=>eps[s.id]?.length);
+  const pool=k=>rdItems(i=>i.kind===k&&rdPlayable(i)&&(!i.station||i.station===st)).sort((x,y)=>x.id<y.id?-1:1);
+  const r=rdRng(rdHash(ck)), ads=rdShuf(pool('ad'),r), drops=rdShuf(pool('drop'),r), calls=rdShuf(pool('call'),r), order={}, ptr={}; live.forEach(s=>{ order[s.id]=rdShuf(eps[s.id],r); ptr[s.id]=0; });
+  const segs=[], end=rdDay(day+26*36e5); let t=day, prev=null, since=0, ai=0, di=0, ci=0, guard=0;
+  const push=(k,o,dur)=>{ dur=Math.max(1000,Math.round(dur)); segs.push({k,...o,t0:t,dur}); t+=dur; };
+  const ident=()=>{ if(drops.length&&r()<.55){ const d=drops[di++%drops.length]; push('drop',{id:d.id},d.dur*1000); } else push('jingle',{v:Math.floor(r()*3),st},RD_JD); };
+  if(!live.length&&!ads.length&&!drops.length&&!calls.length){ RD.cache[ck]=segs; return segs; }
+  while(t<end&&guard++<6000){
+    if(!live.length){ const k=r(); if(ads.length&&k<.45){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } else if(calls.length&&k<.7){ const c=calls[ci++%calls.length]; push('ring',{},RD_RING); push('call',{id:c.id},c.dur*1000); } else ident(); continue; }
+    const slot=rdSlot(t); let cand=live.filter(s=>!s.slot||s.slot==='any'||s.slot===slot); if(!cand.length) cand=live.filter(s=>!s.slot||s.slot==='any'); if(!cand.length) cand=live; if(cand.length>1&&prev) cand=cand.filter(s=>s.id!==prev);
+    let tot=cand.reduce((n,s)=>n+Math.max(1,+s.weight||5),0), x=r()*tot, show=cand[0]; for(const s of cand){ x-=Math.max(1,+s.weight||5); if(x<=0){ show=s; break; } }
+    if(calls.length&&/talk|call-in|late night|comedy|sports/.test(show.genre||'talk')&&r()<.4){ const c=calls[ci++%calls.length]; push('ring',{show:show.id},RD_RING); push('call',{id:c.id,show:show.id},c.dur*1000); }
+    const ep=order[show.id][ptr[show.id]++%order[show.id].length]; push('ep',{id:ep.id,show:show.id},ep.dur*1000); prev=show.id; since++;
+    if(ads.length&&(since>=2||ep.dur>900)){ since=0; const n=1+Math.floor(r()*Math.min(3,ads.length)); for(let k=0;k<n;k++){ const a=ads[ai++%ads.length]; push('ad',{id:a.id},a.dur*1000); } }
+    ident(); }
+  RD.cache[ck]=segs; return segs; }
+/* what's on a station right now (or at any time) */
+function rdAt(st,t){ const segs=rdSchedule(st,rdDay(t)); if(!segs.length) return null; let lo=0,hi=segs.length-1; while(lo<hi){ const m=(lo+hi+1)>>1; if(segs[m].t0<=t) lo=m; else hi=m-1; }
+  const s=segs[lo]; if(t<s.t0||t>=s.t0+s.dur) return null; return {seg:s,off:t-s.t0,i:lo,segs}; }
+function rdSegKey(s){ return s?s.k+'|'+(s.id||s.v||'')+'|'+s.t0:''; }
+function rdSegTitle(s){ if(!s) return ''; const it=s.id&&RD.lib.items[s.id], sh=s.show&&RD.lib.shows[s.show];
+  if(s.k==='ep') return {show:sh?.name||'Show',title:it?.title||'',hosts:sh?.hosts||[]}; if(s.k==='ad') return {show:'📣 A word from our sponsors',title:it?.title||'Ad',hosts:[]};
+  if(s.k==='call') return {show:sh?`☎️ Caller on ${sh.name}`:'☎️ Caller on the line',title:it?.title||'',hosts:it?.who?[it.who]:[]}; if(s.k==='ring') return {show:'☎️ We\'ve got a caller…',title:'',hosts:[]};
+  if(s.k==='drop') return {show:'📻 Station ID',title:it?.title||'',hosts:[]}; return {show:'📻 Station ID',title:'',hosts:[]}; }
+
+/* ---------- synth station IDs + the phone ring ---------- */
+async function rdJingle(st,v){ const k='j:'+st+':'+v; if(RD.cache2?.[k]) return RD.cache2[k]; RD.cache2=RD.cache2||{};
+  const h=rdHash(st+':'+v), scales=[[0,4,7,12,16],[0,3,7,10,12],[0,5,7,12,14],[0,4,7,11,14]], sc=scales[h%4], root=[196,220,246.94,261.63,293.66][(h>>3)%5], wave=['triangle','sine','square'][(h>>6)%3];
+  const a=await impRender(RD_JD/1000,function rdJ(oc,D){ const seq=[0,1,2,3,4].map(i=>sc[(i+(h>>9))%sc.length]); seq.sort((x,y)=>(h>>12)&1?y-x:x-y);
+    seq.forEach((n,i)=>{ const f=root*Math.pow(2,n/12), t=.25+i*.2; oNote(oc,D,{t,f,d:i===4?1.6:.32,type:wave,g:.16,lp:3200,r:.4}); oNote(oc,D,{t,f:f*2,d:i===4?1.4:.25,type:'sine',g:.07,lp:6000,r:.5}); });
+    oKick(oc,D,.25,.7); oKick(oc,D,1.05,.6); const n=impNoise(oc,1.2); n.connect(oF(oc,'bandpass',2400,.6)).connect(oHit(oc,D,.05,.3,.18,.7)); n.start(.05);
+    [0,7,12].forEach(n2=>oNote(oc,D,{t:1.05,f:root/2*Math.pow(2,n2/12),d:2.4,type:'sawtooth',g:.06,lp:900,r:1.2})); });
+  const b=new Blob([impWav(a,44100)],{type:'audio/wav'}); RD.cache2[k]=b; return b; }
+async function rdRingBlob(){ RD.cache2=RD.cache2||{}; if(RD.cache2.ring) return RD.cache2.ring;
+  const a=await impRender(RD_RING/1000,function rdR(oc,D){ [0,1.5].forEach(t0=>{ [440,480].forEach(f=>{ const o=oOsc(oc,'sine',f,t0,1); const g=oc.createGain(); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.12,t0+.02); g.gain.setValueAtTime(.12,t0+.95); g.gain.linearRampToValueAtTime(0,t0+1); o.connect(g); g.connect(D); }); });
+    const n=impNoise(oc,.08); n.connect(oF(oc,'bandpass',900,1)).connect(oHit(oc,D,2.9,.002,.5,.07)); n.start(2.9); });
+  const b=new Blob([impWav(a,44100)],{type:'audio/wav'}); RD.cache2.ring=b; return b; }
+async function rdSegBlob(s){ if(!s) return null; if(s.k==='jingle') return rdJingle(s.st||'x',s.v||0); if(s.k==='ring') return rdRingBlob(); return rdBlob(s.id); }
+
+/* ---------- other device changed the library / is listening ---------- */
+LV.msg.push((peer,m)=>{ if(!m) return; if(m.k==='rdu'){ clearTimeout(RD.syncT); RD.syncT=setTimeout(()=>rdSync('peer'),600); }
+  if(m.k==='rdl'&&m.n&&m.n!==hgMe()){ RD.listen[m.n]={st:m.st,at:rdNow()}; try{ rpCard&&rpCard(); }catch(e){} } });
+setInterval(()=>{ if(RD.lib&&rdCfg().url&&rdNow()-RD.lastSync>(document.getElementById('njRadio')||RDP.on?45e3:300e3)) rdSync('timer'); },15e3);
+
+/* ===================================================================
+   [6.7] 📻 NENJAC RADIO: the radio, the show maker, the call-in line
+   =================================================================== */
+const RDP={on:false,mode:njLsG('nenjac.rdMode','live'),freq:+njLsG('nenjac.rdFreq',98.7)||98.7,vol:+njLsG('nenjac.rdVol',.8),st:null,str:0,a:null,cur:null,curKey:'',curEnd:0,curSt:null,tok:0,q:[],qi:-1,tick:0,dead:false,miss:null,tab:'listen',view:null,warm:0,lastDrift:0,lastPing:0};
+const rdFreq=f=>(Math.round(f*10)/10).toFixed(1);
+const rdCol=s=>s&&s.color||['#f0a23a','#e2574c','#7a6ff0','#3aa6a0','#c8a24a','#d0608f'][rdHash(s&&s.id||'')%6];
+const rdMin=d=>{ d=Math.max(0,Math.round(d||0)); const h=Math.floor(d/3600), m=Math.floor(d%3600/60), s=d%60; return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`; };
+
+/* ---------- the player ---------- */
+function rpEl(){ if(RDP.a) return RDP.a; const a=document.createElement('audio'); a.preload='auto'; a.setAttribute('playsinline',''); a.style.display='none'; document.body.appendChild(a); RDP.a=a;
+  a.addEventListener('ended',()=>{ if(RDP.mode==='od') rpOdStep(1); else rpCard(); }); a.addEventListener('timeupdate',()=>{ if(RDP.mode==='od') rpOdBar(); }); return a; }
+function rpStatic(on){ const ac=rdAC(); if(!ac) return; if(!RDP.noise){ const n=ac.sampleRate*2, b=ac.createBuffer(1,n,ac.sampleRate), d=b.getChannelData(0); let last=0; for(let i=0;i<n;i++){ const w=Math.random()*2-1; last=(last+.04*w)/1.04; d[i]=w*.55+last*2.2+(Math.random()<.0007?(Math.random()*2-1)*3:0); }
+    const src=ac.createBufferSource(); src.buffer=b; src.loop=true; const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1700; bp.Q.value=.45; const g=ac.createGain(); g.gain.value=0; src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start(); RDP.noise={src,g}; }
+  if(!on){ try{ RDP.noise.g.gain.setTargetAtTime(0,ac.currentTime,.05); }catch(e){} } }
+function rpStaticLevel(v){ if(!RDP.noise) return; const ac=rdAC(); try{ RDP.noise.g.gain.setTargetAtTime(v,ac.currentTime,.06); }catch(e){} }
+function rpTuneInfo(){ const S=rdStations(); let best=null, bd=9; S.forEach(s=>{ const d=Math.abs(s.freq-RDP.freq); if(d<bd){ bd=d; best=s; } }); if(!best||bd>.4) return {st:null,str:0}; return {st:best,str:bd<.07?1:Math.pow(1-(bd-.07)/.33,1.4)}; }
+async function rpPower(on){ if(on===RDP.on) return; RDP.on=on; if(on){ await rdLoad(); rdAC(); rpEl(); rpStatic(true); RDP.warm=rdNow(); RDP.curKey=''; RDP.st=null; clearInterval(RDP.tick); RDP.tick=setInterval(rdpTick,400); rdpTick(); try{ imSound&&imSound('click'); }catch(e){} }
+  else { clearInterval(RDP.tick); RDP.tok++; try{ RDP.a&&RDP.a.pause(); }catch(e){} rpStatic(false); RDP.cur=null; RDP.curKey=''; RDP.st=null; }
+  document.getElementById('rdRadio')?.classList.toggle('on',on); rpCard(); rpMini(); }
+function rdpTick(){ if(!RDP.on) return; const now=rdNow(), warm=Math.min(1,(now-RDP.warm)/1400), a=rpEl();
+  if(RDP.mode==='od'){ rpStaticLevel(0); a.volume=RDP.vol*warm; return; }
+  const {st,str}=rpTuneInfo(); RDP.str=str; rpStaticLevel((1-str*warm)*.32*RDP.vol+.012*RDP.vol); a.volume=Math.max(0,Math.min(1,RDP.vol*Math.pow(str,1.3)*warm)); rpEye(str*warm);
+  if(!st){ if(RDP.st){ RDP.st=null; RDP.tok++; a.pause(); RDP.cur=null; RDP.curKey=''; rpCard(); } return; }
+  if(!RDP.st||RDP.st.id!==st.id){ RDP.st=st; RDP.cur=null; RDP.curKey=''; RDP.tok++; a.pause(); }
+  const at=rdAt(st.id,now); if(!at){ if(!RDP.dead){ RDP.dead=true; a.pause(); RDP.cur=null; RDP.curKey=''; rpCard(); } return; } RDP.dead=false;
+  const key=rdSegKey(at.seg);
+  if(key!==RDP.curKey){ const keep=RDP.cur&&RDP.curSt===st.id&&now<RDP.curEnd-250&&!a.paused&&!a.ended; if(!keep) rpStart(at.seg,st.id,at); return; }
+  if(now-RDP.lastDrift>4000&&!a.paused&&a.readyState>2){ RDP.lastDrift=now; const want=(now-at.seg.t0)/1000; if(Math.abs(a.currentTime-want)>1.6&&want<(a.duration||1e9)-.5) a.currentTime=want; }
+  if(now-RDP.lastPing>25e3){ RDP.lastPing=now; try{ lvSend({k:'rdl',st:st.id,n:hgMe()}); }catch(e){} } }
+async function rpStart(seg,stId,at){ const a=rpEl(), tok=++RDP.tok; RDP.cur=seg; RDP.curKey=rdSegKey(seg); RDP.curEnd=seg.t0+seg.dur; RDP.curSt=stId; RDP.miss=null; rpCard();
+  const blob=await rdSegBlob(seg); if(tok!==RDP.tok) return; if(!blob){ RDP.miss=seg; a.pause(); rpCard(); return; }
+  a.src=rdUrl(seg.k+':'+(seg.id||seg.st+seg.v),blob); await new Promise(r=>{ if(a.readyState>=1) return r(); const f=()=>{ a.removeEventListener('loadedmetadata',f); r(); }; a.addEventListener('loadedmetadata',f); setTimeout(r,4000); }); if(tok!==RDP.tok) return;
+  const off=(rdNow()-seg.t0)/1000; if(isFinite(a.duration)&&off>a.duration-.3){ return; } try{ a.currentTime=Math.max(0,off); }catch(e){} a.play().catch(()=>{ RDP.blocked=true; rpCard(); }); rpMeta();
+  (at?at.segs.slice(at.i+1,at.i+4):[]).forEach(s=>{ if(s.id&&!RD.local.has(s.id)) rdBlob(s.id); }); }
+/* on demand: pick an episode and it plays the rest of the show after it */
+async function rpOd(ids,i){ await rdLoad(); if(!RDP.on){ RDP.mode='od'; await rpPower(true); } RDP.mode='od'; njLsS('nenjac.rdMode','od'); RDP.q=ids; RDP.qi=i; rpOdPlay(); rpPaintMode(); }
+async function rpOdPlay(){ const a=rpEl(), id=RDP.q[RDP.qi], tok=++RDP.tok; if(!id){ a.pause(); RDP.cur=null; rpCard(); return; } RDP.cur={k:'od',id,t0:rdNow(),dur:(RD.lib.items[id]?.dur||0)*1000}; RDP.curKey='od|'+id; rpCard();
+  const b=await rdBlob(id); if(tok!==RDP.tok) return; if(!b){ toast('Couldn\'t load that one (offline?)','bad'); return; } a.src=rdUrl('od:'+id,b); a.currentTime=0; a.play().catch(()=>{}); rpMeta(); rpCard(); }
+function rpOdStep(d){ if(!RDP.q.length) return; RDP.qi+=d; if(RDP.qi<0) RDP.qi=0; if(RDP.qi>=RDP.q.length){ RDP.qi=RDP.q.length; try{ RDP.a.pause(); }catch(e){} RDP.cur=null; rpCard(); return; } rpOdPlay(); }
+function rpOdBar(){ const b=document.getElementById('rdSeek'), a=RDP.a; if(b&&a&&isFinite(a.duration)&&!b.matches(':active')){ b.max=a.duration; b.value=a.currentTime; const t=document.getElementById('rdSeekT'); if(t) t.textContent=rdMin(a.currentTime)+' / '+rdMin(a.duration); } }
+function rpMeta(){ try{ if(!('mediaSession' in navigator)) return; const s=RDP.cur; if(!s) return; const it=s.id&&RD.lib.items[s.id], sh=RDP.mode==='od'?(it&&RD.lib.shows[it.show]):(s.show&&RD.lib.shows[s.show]), T=RDP.mode==='od'?{show:sh?.name||'',title:it?.title||''}:rdSegTitle(s);
+    navigator.mediaSession.metadata=new MediaMetadata({title:T.title||T.show,artist:RDP.mode==='od'?(sh?.name||'Nenjac Radio'):(T.show+' · '+(RDP.st?rdFreq(RDP.st.freq)+' '+RDP.st.name:'')),album:'Nenjac Radio',artwork:sh&&sh.cover?[{src:sh.cover,sizes:'300x300',type:'image/jpeg'}]:[]});
+    navigator.mediaSession.setActionHandler('play',()=>RDP.a.play()); navigator.mediaSession.setActionHandler('pause',()=>RDP.a.pause());
+    navigator.mediaSession.setActionHandler('nexttrack',RDP.mode==='od'?()=>rpOdStep(1):null); navigator.mediaSession.setActionHandler('previoustrack',RDP.mode==='od'?()=>rpOdStep(-1):null); }catch(e){} }
+
+/* ---------- the overlay ---------- */
+const rdOpenNow=()=>!!document.getElementById('njRadio');
+async function rdOpen(tab){ await rdLoad(); if(!rdOpenNow()){ document.body.insertAdjacentHTML('beforeend',`<div id="njRadio" class="rdx"><div class="rdx-bar"><b class="rdx-t">📻 Nenjac Radio</b><nav class="rdx-tabs">${[['listen','📻','Listen'],['shows','🎙','Shows'],['call','☎️','Call in'],['setup','⚙️','Setup']].map(([k,e,l])=>`<button data-rt="${k}"><span>${e}</span><b>${l}</b></button>`).join('')}</nav><span class="rdx-stat" id="rdStat"></span><button class="rdx-x" data-rx="close" aria-label="Close">✕</button></div><div class="rdx-body" id="rdBody"></div></div>`);
+    const X=document.getElementById('njRadio'); X.addEventListener('click',rdClick); X.addEventListener('input',rdInput); X.addEventListener('change',rdInput); X.addEventListener('pointerdown',rdDown); X.addEventListener('wheel',rdWheel,{passive:false}); X.addEventListener('keydown',rdKey); }
+  RDP.tab=tab||RDP.tab||'listen'; if(tab) RDP.view=null; rdPaint(); rdStat(RD.stat); rpMini(); if(rdCfg().url&&rdNow()-RD.lastSync>20e3) rdSync('open'); }
+function rdClose(){ document.getElementById('njRadio')?.remove(); document.getElementById('rdModal')?.remove(); rpMini(); }
+RD.changed.push(()=>{ if(rdOpenNow()&&!document.getElementById('rdModal')&&!document.activeElement?.closest?.('#njRadio input,#njRadio textarea,#njRadio [contenteditable]')) rdPaint(); rpCard(); });
+function rdPaint(){ const B=document.getElementById('rdBody'); if(!B) return; document.querySelectorAll('#njRadio [data-rt]').forEach(b=>b.classList.toggle('on',b.dataset.rt===RDP.tab));
+  if(RDP.tab==='listen'){ B.innerHTML=rdListenHTML(); rpDial(); rpCard(); rpPaintMode(); } else if(RDP.tab==='shows') B.innerHTML=RDP.view?rdShowHTML(RDP.view):rdShowsHTML(); else if(RDP.tab==='call') B.innerHTML=rdCallHTML(); else if(RDP.tab==='setup') B.innerHTML=rdSetupHTML();
+  if(RDP.tab==='shows'&&!RDP.view) rdProjList(); }
+
+/* ---------- 📻 the tube radio ---------- */
+function rdListenHTML(){ const ticks=[]; for(let f=RD_FMIN;f<=RD_FMAX;f+=.5){ const big=f%2===0, x=(f-RD_FMIN)/(RD_FMAX-RD_FMIN)*100; ticks.push(`<i class="${big?'tk2':(f%1===0?'tk1':'')}" style="left:${x}%"></i>${big?`<span style="left:${x}%">${f}</span>`:''}`); }
+  return `<div class="rdo-room"><div class="rdo-radio ${RDP.on?'on':''}" id="rdRadio">
+    <div class="rdo-crown"><div class="rdo-badge">Nenjac<small>MODEL 98 · NENJAC CITY</small></div></div>
+    <div class="rdo-face"><div class="rdo-grille"><div class="rdo-cloth"></div><div class="rdo-fret"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+      <div class="rdo-right"><div class="rdo-dial" id="rdDial" data-rd="dial" tabindex="0" aria-label="Tuning dial"><div class="rdo-sts" id="rdSts"></div><div class="rdo-scale">${ticks.join('')}</div><div class="rdo-mhz">MC</div><div class="rdo-needle" id="rdNeedle"></div><div class="rdo-glass"></div></div>
+        <div class="rdo-mid"><div class="rdo-eye" id="rdEye" title="Tuning eye"><i></i></div><div class="rdo-freq" id="rdFreqTxt">${rdFreq(RDP.freq)}</div><button class="rdo-lever ${RDP.mode==='od'?'od':''}" data-rd="mode" id="rdMode" aria-label="Live or on demand"><span>LIVE</span><i></i><span>ON DEMAND</span></button></div>
+        <div class="rdo-knobs"><div class="rdo-kw"><div class="rdo-knob" id="rdVol" data-knob="vol" tabindex="0" aria-label="Volume and power"><i></i></div><small>OFF · VOLUME</small></div><div class="rdo-kw"><div class="rdo-knob" id="rdTune" data-knob="tune" tabindex="0" aria-label="Tuning"><i></i></div><small>TUNING</small></div></div></div></div>
+    <div class="rdo-feet"><i></i><i></i></div></div>
+    <div class="rdo-card" id="rdCard"></div><div class="rdo-od" id="rdOD"></div></div>`; }
+function rpDial(){ const S=document.getElementById('rdSts'); if(S) S.innerHTML=rdStations().map(s=>`<button style="left:${(s.freq-RD_FMIN)/(RD_FMAX-RD_FMIN)*100}%;--c:${rdCol(s)}" data-rdst="${esc(s.id)}">${esc(s.name)}</button>`).join(''); rpNeedle(); rpKnobs(); }
+function rpNeedle(){ const n=document.getElementById('rdNeedle'); if(n) n.style.left=(5+(RDP.freq-RD_FMIN)/(RD_FMAX-RD_FMIN)*90)+'%'; const t=document.getElementById('rdFreqTxt'); if(t) t.textContent=rdFreq(RDP.freq); }
+function rpKnobs(){ const v=document.querySelector('#rdVol i'), t=document.querySelector('#rdTune i'); if(v) v.parentNode.style.transform=`rotate(${RDP.on?-140+RDP.vol*280:-150}deg)`; if(t) t.parentNode.style.transform=`rotate(${(RDP.freq-RD_FMIN)/(RD_FMAX-RD_FMIN)*600}deg)`; }
+function rpEye(s){ const e=document.querySelector('#rdEye i'); if(e) e.style.setProperty('--s',(RDP.on?s:0).toFixed(2)); }
+function rpSetFreq(f,snap){ f=Math.max(RD_FMIN,Math.min(RD_FMAX,f)); if(snap){ const S=rdStations(); const n=S.reduce((b,s)=>Math.abs(s.freq-f)<Math.abs((b?.freq??1e9)-f)?s:b,null); if(n&&Math.abs(n.freq-f)<.3) f=n.freq; } RDP.freq=Math.round(f*100)/100; njLsS('nenjac.rdFreq',RDP.freq); rpNeedle(); rpKnobs(); if(RDP.on&&RDP.mode==='live') rdpTick(); }
+function rpPaintMode(){ const m=document.getElementById('rdMode'); if(m) m.classList.toggle('od',RDP.mode==='od'); document.getElementById('rdRadio')?.classList.toggle('odm',RDP.mode==='od'); const O=document.getElementById('rdOD'); if(O) O.innerHTML=RDP.mode==='od'?rdOdHTML():''; }
+function rdOdHTML(){ const S=rdStations(); return `<h3 class="rdo-h">🎧 On demand: pick an episode</h3>${S.map(st=>{ const sh=rdShows(st.id).filter(s=>rdEps(s.id).length); if(!sh.length) return ''; return `<div class="rdo-ods"><b style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b>${sh.map(s=>`<details class="rdo-odsh"><summary>${rdCover(s,'sm')}<span class="grow"><b>${esc(s.name)}</b><small>${rdEps(s.id).length} episode${rdEps(s.id).length===1?'':'s'}</small></span></summary>${rdEps(s.id).map((e,i)=>`<button class="rdo-odep ${RDP.mode==='od'&&RDP.q[RDP.qi]===e.id?'on':''}" data-rdod="${esc(s.id)}" data-i="${i}"><span>▶</span><b class="grow">${esc(e.title)}</b><small>${rdMin(e.dur)}</small></button>`).join('')}</details>`).join('')}</div>`; }).join('')||'<p class="rdo-sub">No episodes yet. Make a show in 🎙 Shows and add something to it.</p>'}`; }
+function rpCard(){ const C=document.getElementById('rdCard'); const T=RDP.cur&&(RDP.mode==='od'?(()=>{ const it=RD.lib.items[RDP.cur.id], sh=it&&RD.lib.shows[it.show]; return {show:sh?.name||'',title:it?.title||'',hosts:sh?.hosts||[],sh}; })():rdSegTitle(RDP.cur));
+  rpMini(); if(!C) return; const st=RDP.st, ear=Object.entries(RD.listen).filter(([n,l])=>rdNow()-l.at<70e3&&st&&l.st===st.id).map(([n])=>n);
+  if(!RDP.on){ C.innerHTML=`<div class="rdo-paper off"><b>The radio's off.</b><small>Turn the <b>volume</b> knob (or tap it) to switch on. Drag the <b>tuning</b> knob or tap a station on the dial.</small></div>`; return; }
+  if(RDP.mode==='od'){ const it=RDP.cur&&RD.lib.items[RDP.cur.id]; C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp od"></span><small>ON DEMAND</small></div>${it?`<div class="rdo-now">${T.sh?rdCover(T.sh,'md'):''}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title)}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>
+      <div class="rdo-seek"><button data-rd="prev">⏮</button><button data-rd="pp">${RDP.a&&!RDP.a.paused?'⏸':'▶'}</button><button data-rd="next">⏭</button><input type="range" id="rdSeek" min="0" max="1" step=".1" value="0" data-rd="seek"><small id="rdSeekT"></small></div>`:'<small>Pick an episode below.</small>'}</div>`; rpOdBar(); return; }
+  if(!st){ C.innerHTML=`<div class="rdo-paper static"><b>~ static ~</b><small>Nothing on ${rdFreq(RDP.freq)}. Stations: ${rdStations().map(s=>`<button class="rdo-lnk" data-rdst="${esc(s.id)}">${rdFreq(s.freq)} ${esc(s.name)}</button>`).join(' · ')}</small></div>`; return; }
+  const now=rdNow(), at=rdAt(st.id,now); let nx=''; if(at){ const n=at.segs.slice(at.i+1).find(s=>s.k==='ep'); if(n){ const ti=rdSegTitle(n); nx=`<div class="rdo-next"><small>UP NEXT · ${new Date(n.t0).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</small><b>${esc(ti.show)}</b>${ti.title?`<span>${esc(ti.title)}</span>`:''}</div>`; } }
+  const sh=RDP.cur&&RDP.cur.show&&RD.lib.shows[RDP.cur.show];
+  C.innerHTML=`<div class="rdo-paper"><div class="rdo-ptop"><span class="rdo-lamp ${at?'':'dead'}"></span><small>${at?'ON THE AIR':'DEAD AIR'}</small><span class="grow"></span><b style="color:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</b></div><small class="rdo-tag">${esc(st.tag||'')}</small>
+    ${!at?`<p class="rdo-sub">Nothing on ${esc(st.name)} yet. Go to 🎙 Shows, make a show for this station and add an episode. Ad breaks and station IDs fill the gaps.</p>`:RDP.miss?`<p class="rdo-sub">⚠️ Couldn't load this part (offline, or it's still uploading). It'll pick back up on the next one.</p>`:
+    `<div class="rdo-now">${sh?rdCover(sh,'md'):'<div class="rdo-cv md id">📻</div>'}<div class="grow"><small>${esc(T.show)}</small><b>${esc(T.title||'')}</b><div class="rdo-hosts">${(T.hosts||[]).map(h=>`<span>${hgAv(h)}${esc(h)}</span>`).join('')}</div></div></div>
+    <div class="rdo-prog"><i id="rdProg"></i></div><div class="rdo-row"><small id="rdLeft"></small><span class="grow"></span>${ear.length?`<small>👂 ${esc(ear.join(', '))} ${ear.length>1?'are':'is'} tuned in too</small>`:''}</div>${RDP.blocked?'<button class="rdo-btn" data-rd="unblock">▶ Tap to start the sound</button>':''}`}${nx}</div>`; rpProg(); }
+function rpProg(){ const p=document.getElementById('rdProg'); if(!p||!RDP.cur||RDP.mode==='od') return; const now=rdNow(), f=Math.min(1,(now-RDP.cur.t0)/RDP.cur.dur); p.style.width=(f*100)+'%'; const l=document.getElementById('rdLeft'); if(l) l.textContent=rdMin((RDP.cur.t0+RDP.cur.dur-now)/1000)+' left'; }
+setInterval(()=>{ if(RDP.on&&rdOpenNow()) rpProg(); },1000);
+function rpMini(){ let M=document.getElementById('rdMini'); const show=RDP.on&&!rdOpenNow(); if(!show){ M&&M.remove(); return; }
+  if(!M){ document.body.insertAdjacentHTML('beforeend','<div id="rdMini" class="rd-mini"></div>'); M=document.getElementById('rdMini'); M.onclick=e=>{ const b=e.target.closest('[data-rm]')?.dataset.rm; if(b==='pp'){ if(RDP.a.paused) RDP.a.play(); else RDP.a.pause(); return rpMini(); } if(b==='off') return rpPower(false); rdOpen('listen'); }; }
+  const T=RDP.cur?(RDP.mode==='od'?{show:RD.lib.items[RDP.cur.id]?.title||''}:rdSegTitle(RDP.cur)):null;
+  M.innerHTML=`<span class="rd-mlamp"></span><span class="grow"><b>${RDP.mode==='od'?'On demand':RDP.st?rdFreq(RDP.st.freq)+' '+esc(RDP.st.name):'~ static ~'}</b><small>${esc(T?(T.show+(T.title?' · '+T.title:'')):'')}</small></span><button data-rm="pp" aria-label="Pause">${RDP.a&&!RDP.a.paused?'⏸':'▶'}</button><button data-rm="off" aria-label="Turn off">⏻</button>`; }
+
+/* knobs: drag, wheel, keys, or tap the dial */
+function rdDown(e){ const k=e.target.closest('[data-knob]'), dial=e.target.closest('[data-rd="dial"]'); if(!k&&!dial) return; if(e.target.closest('[data-rdst]')) return; e.preventDefault();
+  const sx=e.clientX, sy=e.clientY, f0=RDP.freq, v0=RDP.vol; let moved=false; const el=k||dial; try{ el.setPointerCapture(e.pointerId); }catch(x){}
+  if(dial&&!k){ const r=dial.getBoundingClientRect(); const f=x=>RD_FMIN+((x-r.left)/r.width-.05)/.9*(RD_FMAX-RD_FMIN); if(RDP.mode==='od') return; rpSetFreq(f(e.clientX)); const mv=ev=>{ moved=true; rpSetFreq(f(ev.clientX)); }, up=()=>{ el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up); rpSetFreq(RDP.freq,true); }; el.addEventListener('pointermove',mv); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); if(!RDP.on) rpPower(true); return; }
+  const mv=ev=>{ const d=(ev.clientX-sx)-(ev.clientY-sy); if(Math.abs(d)>4) moved=true; if(!moved) return;
+    if(k.dataset.knob==='tune'){ if(RDP.mode==='od') return; rpSetFreq(f0+d*.025); } else { const v=Math.max(0,Math.min(1,v0+d/180)); if(v<.02){ if(RDP.on) rpPower(false); RDP.vol=0; } else { RDP.vol=v; njLsS('nenjac.rdVol',v); if(!RDP.on) rpPower(true); } rpKnobs(); rdpTick(); } };
+  const up=()=>{ el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up); if(!moved&&k.dataset.knob==='vol'){ if(!RDP.on&&RDP.vol<.1) RDP.vol=.7; rpPower(!RDP.on); } if(k.dataset.knob==='tune') rpSetFreq(RDP.freq,true); };
+  el.addEventListener('pointermove',mv); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); }
+function rdWheel(e){ const k=e.target.closest('[data-knob],[data-rd="dial"]'); if(!k) return; e.preventDefault(); const d=e.deltaY<0?1:-1; if(k.dataset.knob==='vol'){ RDP.vol=Math.max(0,Math.min(1,RDP.vol+d*.05)); njLsS('nenjac.rdVol',RDP.vol); if(RDP.vol<.02) rpPower(false); else if(!RDP.on) rpPower(true); rpKnobs(); rdpTick(); } else if(RDP.mode==='live'){ rpSetFreq(RDP.freq+d*.1); clearTimeout(RDP.snapT); RDP.snapT=setTimeout(()=>rpSetFreq(RDP.freq,true),500); } }
+function rdKey(e){ const k=e.target.closest('[data-knob],[data-rd="dial"]'); if(!k||!/^Arrow/.test(e.key)) return; e.preventDefault(); const d=/Right|Up/.test(e.key)?1:-1; if(k.dataset.knob==='vol'){ RDP.vol=Math.max(0,Math.min(1,RDP.vol+d*.05)); if(!RDP.on&&RDP.vol>.02) rpPower(true); rpKnobs(); rdpTick(); } else rpSetFreq(RDP.freq+d*.1); }
+
+/* ---------- covers ---------- */
+function rdCover(s,sz){ if(s&&s.cover) return `<img class="rdo-cv ${sz}" src="${esc(s.cover)}" alt="">`; const c=rdCol({id:s&&s.id}), h=(s&&s.hosts||[])[0]; return `<div class="rdo-cv ${sz}" style="--c:${c}">${h?hgAv(h):'<span>📻</span>'}<b>${esc((s&&s.name||'').slice(0,28))}</b></div>`; }
+
+/* ---------- 🎙 show maker ---------- */
+function rdShowsHTML(){ const S=rdStations(), ads=rdItems(i=>i.kind==='ad'), drops=rdItems(i=>i.kind==='drop'), calls=rdItems(i=>i.kind==='call').sort((a,b)=>(b.at||0)-(a.at||0));
+  const row=(it,extra='')=>`<div class="rds-it"><button class="rds-pl" data-rdplay="${esc(it.id)}">▶</button><span class="grow"><b>${esc(it.title)}</b><small>${rdMin(it.dur)}${it.station?' · '+esc(RD.lib.stations[it.station]?.name||''):' · every station'}${it.who?' · '+esc(it.who):''} · ${rdUpTxt(it)}</small></span>${extra}<button class="rds-x" data-rddel="${esc(it.id)}" aria-label="Delete">🗑</button></div>`;
+  return `<div class="rds"><div class="rds-top"><button class="rdo-btn go" data-rd="newshow">➕ New show</button><button class="rdo-btn" data-rd="ideas">🎲 Need an idea?</button><button class="rdo-btn" data-rd="newproj">🎚 Open the editor</button><span class="grow"></span><button class="rdo-btn" data-rd="newst">📡 Add a station</button></div>
+  ${S.map(st=>`<section class="rds-st" style="--c:${rdCol(st)}"><div class="rds-sth"><b>${rdFreq(st.freq)}</b><div class="grow"><h3>${esc(st.name)}</h3><small>${esc(st.tag||'')}</small></div><button class="rdo-btn sm" data-rdste="${esc(st.id)}">✏️ Edit</button></div>
+    <div class="rds-grid">${rdShows(st.id).map(s=>`<button class="rds-card" data-rdshow="${esc(s.id)}">${rdCover(s,'lg')}<b>${esc(s.name)}</b><small>${esc((RD_GENRES.find(g=>g[0]===s.genre)||['',''])[1])} · ${rdEps(s.id).length} ep${rdEps(s.id).length===1?'':'s'}</small></button>`).join('')}<button class="rds-card rdadd" data-rd="newshow" data-st="${esc(st.id)}"><span>➕</span><b>New show on ${esc(st.name)}</b></button></div></section>`).join('')}
+  <section class="rds-sec"><div class="rds-sth"><span>📣</span><div class="grow"><h3>Ad breaks</h3><small>Fake Nenjac City ads. The station drops 1–3 of them between shows.</small></div><button class="rdo-btn sm" data-rdrec="ad">🎙 Record an ad</button><button class="rdo-btn sm" data-rdup="ad">⬆ Upload</button></div>${ads.map(a=>row(a)).join('')||'<p class="rdo-sub">No ads yet. Hit record and it\'ll give you an ad idea.</p>'}</section>
+  <section class="rds-sec"><div class="rds-sth"><span>📻</span><div class="grow"><h3>Station IDs</h3><small>"You're listening to WNJC…" drops. Without any, the station plays its own jingle.</small></div><button class="rdo-btn sm" data-rdrec="drop">🎙 Record one</button><button class="rdo-btn sm" data-rdup="drop">⬆ Upload</button></div>${drops.map(a=>row(a)).join('')||''}</section>
+  <section class="rds-sec"><div class="rds-sth"><span>☎️</span><div class="grow"><h3>Calls</h3><small>Listener calls from the ☎️ Call in tab. They get mixed into talk shows.</small></div><button class="rdo-btn sm" data-rt="call">☎️ Call in</button></div>${calls.map(a=>row(a)).join('')||''}</section>
+  <section class="rds-sec"><div class="rds-sth"><span>🎚</span><div class="grow"><h3>Editor projects</h3><small>Multitrack projects on this device.</small></div><button class="rdo-btn sm" data-rd="newproj">➕ New project</button></div><div id="rdProjs"></div></section></div>`; }
+function rdUpTxt(it){ if(RD.up[it.id]!=null) return '⏳ uploading'; if((it.parts||[]).length) return '☁️ in Drive'; return rdCfg().url?'⏳ waiting to upload':'📱 this device only'; }
+async function rdProjList(){ const P=document.getElementById('rdProjs'); if(!P) return; let L=[]; try{ L=await rdTx('proj','readonly',st=>st.getAll()); }catch(e){} L=(L||[]).sort((a,b)=>(b.upd||0)-(a.upd||0));
+  P.innerHTML=L.map(p=>`<div class="rds-it"><button class="rds-pl" data-rdproj="${esc(p.id)}">🎚</button><span class="grow"><b>${esc(p.name||'Untitled project')}</b><small>${(p.tracks||[]).length} track${(p.tracks||[]).length===1?'':'s'} · ${new Date(p.upd||Date.now()).toLocaleDateString()}${p.show&&RD.lib.shows[p.show]?' · for '+esc(RD.lib.shows[p.show].name):''}</small></span><button class="rds-x" data-rdprojdel="${esc(p.id)}" aria-label="Delete">🗑</button></div>`).join('')||'<p class="rdo-sub">Nothing yet.</p>'; }
+function rdShowHTML(id){ const s=RD.lib.shows[id]; if(!s||s.del){ RDP.view=null; return rdShowsHTML(); } const E=rdEps(id), S=rdStations(), hosts=s.hosts||[];
+  return `<div class="rds rds-one"><div class="rds-top"><button class="rdo-btn" data-rd="back">← All shows</button><span class="grow"></span><button class="rdo-btn" data-rd="delshow">🗑 Delete show</button></div>
+  <div class="rds-head"><label class="rds-cov">${rdCover(s,'xl')}<input type="file" accept="image/*" data-rdf="cover" hidden><small>📷 Change cover</small>${s.cover?'<button class="rdo-lnk" data-rd="nocover">Remove</button>':''}</label>
+    <div class="grow rds-form"><input class="rds-in big" data-rdf="name" value="${esc(s.name)}" placeholder="Show name" maxlength="80"><textarea class="rds-in" data-rdf="desc" placeholder="What's the show? (optional)" rows="2" maxlength="500">${esc(s.desc||'')}</textarea>
+      <label>Station</label><div class="rds-chips">${S.map(st=>`<button class="${s.station===st.id?'on':''}" data-rdset="station" data-v="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>
+      <label>Genre</label><div class="rds-chips">${RD_GENRES.map(g=>`<button class="${s.genre===g[0]?'on':''}" data-rdset="genre" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
+      <label>When it airs</label><div class="rds-chips">${RD_SLOTS.map(g=>`<button class="${(s.slot||'any')===g[0]?'on':''}" data-rdset="slot" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
+      <label>How often <small>(${s.weight||5}/10)</small></label><input type="range" min="1" max="10" step="1" value="${s.weight||5}" data-rdf="weight" class="rds-rng"><div class="rds-rl"><small>Once in a while</small><small>All the time</small></div>
+      <label>Hosts</label><div class="rds-hosts">${hosts.map(h=>`<span class="rds-host">${hgAv(h)}${esc(h)}<button data-rdhost="${esc(h)}" aria-label="Remove">✕</button></span>`).join('')}<button class="rds-host rdadd" data-rd="addhost">➕ Add a host</button></div><div id="rdHostPick"></div></div></div>
+  <div class="rds-sth"><span>🎧</span><div class="grow"><h3>Episodes</h3><small>${E.length} episode${E.length===1?'':'s'} · ${rdMin(E.reduce((n,e)=>n+e.dur,0))} total</small></div></div>
+  <div class="rds-add"><label class="rdo-btn go">⬆ Upload audio<input type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac" multiple data-rdf="upload" hidden></label><button class="rdo-btn go" data-rdrec="ep">🎙 Record an episode</button><button class="rdo-btn go" data-rd="newproj" data-show="${esc(id)}">🎚 Make one in the editor</button></div>
+  <div class="rds-eps">${E.map(e=>`<div class="rds-it"><button class="rds-pl" data-rdplay="${esc(e.id)}">▶</button><span class="grow"><b contenteditable="true" spellcheck="false" data-rdtitle="${esc(e.id)}">${esc(e.title)}</b><small>${rdMin(e.dur)} · ${new Date(e.at).toLocaleDateString()}${e.src==='improv'?' · 🎙 from Improv':''} · ${rdUpTxt(e)}</small></span><button class="rds-x" data-rddel="${esc(e.id)}" aria-label="Delete">🗑</button></div>`).join('')||'<p class="rdo-sub">No episodes yet. Upload something, record one, or make it in the editor.</p>'}</div></div>`; }
+async function rdNewShow(o={}){ await rdLoad(); const id=uid(), S=rdStations(); RD.lib.shows[id]=rdTouch({id,name:o.name||'New show',desc:o.desc||'',genre:o.genre||'talk',hosts:o.hosts||[],station:o.station||S[0]?.id,weight:o.weight||5,slot:o.slot||'any',cover:'',at:rdNow()}); await rdCommit(); RDP.tab='shows'; RDP.view=id; rdPaint(); return id; }
+
+/* ---------- 🎲 idea bank ---------- */
+function rdIdeaToShow(I){ const [name,genre,hosts,desc,slot]=I, S=rdStations(); const H=hosts.split(/,\s*/).filter(h=>HG_CAST.includes(h)||/^(JC|Noah)$/.test(h)); const st=genre==='music'?S.find(s=>s.id==='st_vault'):/late/.test(genre)||slot==='late'?S.find(s=>s.id==='st_vents'):S.find(s=>s.id==='st_wnjc');
+  return {name,genre:RD_GENRES.some(g=>g[0]===genre)?genre:'talk',hosts:H,desc,slot:slot||'any',station:(st||S[0])?.id}; }
+function rdIdeas(){ RDP.idea=Math.floor(Math.random()*RD_IDEAS.length); RDP.ideaG=RDP.ideaG||'all'; rdModal(rdIdeasHTML()); }
+function rdIdeasHTML(){ const I=RD_IDEAS[RDP.idea], q=(RDP.ideaQ||'').toLowerCase(), L=RD_IDEAS.map((x,i)=>[x,i]).filter(([x])=>(RDP.ideaG==='all'||x[1]===RDP.ideaG)&&(!q||x.join(' ').toLowerCase().includes(q)));
+  const G=[...new Set(RD_IDEAS.map(x=>x[1]))];
+  return `<div class="rdm-h"><h2>🎲 Radio show ideas</h2><button class="rdx-x" data-rx="modal">✕</button></div>
+  <div class="rdi-card"><small>${esc(I[1].toUpperCase())} · ${esc((RD_SLOTS.find(s=>s[0]===I[4])||RD_SLOTS[0])[1])}</small><h3>${esc(I[0])}</h3><p>${esc(I[3])}</p><div class="rdo-hosts">${I[2].split(/,\s*/).map(h=>`<span>${HG_CAST.includes(h)?hgAv(h):''}${esc(h)}</span>`).join('')}</div>
+    <div class="rds-top"><button class="rdo-btn" data-rd="idea-roll">🎲 Another one</button><button class="rdo-btn go" data-rdidea="${RDP.idea}">✅ Make this show</button></div></div>
+  <div class="rdi-filt"><input class="rds-in" placeholder="Search ${RD_IDEAS.length} ideas…" data-rdf="ideaq" value="${esc(RDP.ideaQ||'')}"><div class="rds-chips">${['all',...G].map(g=>`<button class="${RDP.ideaG===g?'on':''}" data-rdig="${esc(g)}">${g==='all'?'All':esc(g)}</button>`).join('')}</div></div>
+  <div class="rdi-list">${L.map(([x,i])=>`<div class="rdi-row"><div class="grow"><b>${esc(x[0])}</b><small>${esc(x[1])} · ${esc(x[2])}</small><p>${esc(x[3])}</p></div><button class="rdo-btn sm" data-rdidea="${i}">Make it</button></div>`).join('')||'<p class="rdo-sub">Nothing matches.</p>'}</div>`; }
+
+/* ---------- modal + recorder ---------- */
+function rdModal(html){ let M=document.getElementById('rdModal'); if(!M){ document.getElementById('njRadio').insertAdjacentHTML('beforeend','<div class="rdm" id="rdModal"><div class="rdm-box" id="rdModalBox"></div></div>'); M=document.getElementById('rdModal'); } document.getElementById('rdModalBox').innerHTML=html; }
+function rdModalClose(){ rdRecKill(); document.getElementById('rdModal')?.remove(); rdPaint(); }
+const RR={rec:null,stream:null,chunks:[],t0:0,timer:0,an:null,blob:null,kind:'ep'};
+function rdRecKill(){ try{ RR.rec&&RR.rec.state!=='inactive'&&RR.rec.stop(); }catch(e){} try{ RR.stream&&RR.stream.getTracks().forEach(t=>t.stop()); }catch(e){} clearInterval(RR.timer); RR.rec=null; RR.stream=null; }
+const RD_REC_TXT={ep:['🎙 Record an episode','Episode title'],ad:['📣 Record an ad','Ad name (like "Gianni\'s Sweets")'],drop:['📻 Record a station ID','What it says'],call:['☎️ Call the station','Caller name (who are you playing?)']};
+function rdRecOpen(kind,o={}){ RR.kind=kind; RR.blob=null; RR.o=o; const [h,ph]=RD_REC_TXT[kind]; const S=rdStations();
+  const idea=kind==='ad'?RD_ADS[Math.floor(Math.random()*RD_ADS.length)]:null;
+  rdModal(`<div class="rdm-h"><h2>${h}</h2><button class="rdx-x" data-rx="modal">✕</button></div>
+    ${kind==='ad'?`<div class="rdi-card sm"><small>AD IDEA</small><b id="rdAdN">${esc(idea[0])}</b><p id="rdAdT">${esc(idea[1])}</p><button class="rdo-lnk" data-rd="adroll">🎲 Another</button></div>`:''}
+    ${kind==='drop'?`<div class="rdi-card sm"><small>SAY SOMETHING LIKE</small><p>"You're listening to ${esc((S.find(s=>s.id===o.station)||S[0])?.name||'WNJC')}, ${esc((S.find(s=>s.id===o.station)||S[0])?.tag||'')}…"</p></div>`:''}
+    ${kind==='call'?'<p class="rdo-sub">Your call gets the phone-line sound and drops into talk shows between segments.</p>':''}
+    <input class="rds-in" id="rdRecT" placeholder="${esc(ph)}" maxlength="120" value="${esc(o.title||(idea?idea[0]:''))}">
+    ${kind!=='ep'?`<label class="rdm-l">Which station?</label><div class="rds-chips" id="rdRecSt"><button class="${!o.station&&kind!=='call'?'on':''}" data-rdrst="">Every station</button>${S.map(st=>`<button class="${o.station===st.id||(kind==='call'&&!o.station&&st===S[0])?'on':''}" data-rdrst="${esc(st.id)}" style="--c:${rdCol(st)}">${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div>`:''}
+    <div class="rdr"><button class="rdr-btn" id="rdRecB" data-rd="recgo"><span>⏺</span><b>Tap to record</b></button><div class="rdr-meter"><i id="rdRecM"></i></div><b class="rdr-t" id="rdRecTm">0:00</b></div>
+    <div id="rdRecPrev"></div><div class="rds-top"><span class="grow"></span><label class="rdo-btn">⬆ Upload a file instead<input type="file" accept="audio/*" data-rdf="recup" hidden></label><button class="rdo-btn go" data-rd="recsave" id="rdRecS" disabled>💾 Save</button></div><p class="rdo-sub" id="rdRecMsg"></p>`);
+  if(kind==='call'&&!o.station) RR.o.station=S[0]?.id; }
+async function rdRecGo(){ const B=document.getElementById('rdRecB'); if(RR.rec){ RR.rec.stop(); return; }
+  try{ RR.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }catch(e){ return toast('Mic blocked. Allow the microphone for this site and try again.','bad'); }
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t))||''; RR.chunks=[]; RR.rec=new MediaRecorder(RR.stream,mt?{mimeType:mt,audioBitsPerSecond:128000}:{});
+  RR.rec.ondataavailable=e=>{ if(e.data&&e.data.size) RR.chunks.push(e.data); };
+  RR.rec.onstop=()=>{ clearInterval(RR.timer); try{ RR.stream.getTracks().forEach(t=>t.stop()); }catch(e){} RR.blob=new Blob(RR.chunks,{type:RR.rec.mimeType||'audio/webm'}); RR.rec=null; if(B) B.innerHTML='<span>⏺</span><b>Record again</b>'; B&&B.classList.remove('rec'); rdRecPrev(); };
+  const ac=rdAC(), src=ac.createMediaStreamSource(RR.stream); RR.an=ac.createAnalyser(); RR.an.fftSize=512; src.connect(RR.an); const buf=new Uint8Array(512);
+  RR.rec.start(250); RR.t0=Date.now(); B.innerHTML='<span>⏹</span><b>Tap to stop</b>'; B.classList.add('rec');
+  RR.timer=setInterval(()=>{ const t=document.getElementById('rdRecTm'), m=document.getElementById('rdRecM'); if(t) t.textContent=rdMin((Date.now()-RR.t0)/1000); if(m&&RR.an){ RR.an.getByteTimeDomainData(buf); let pk=0; for(const v of buf) pk=Math.max(pk,Math.abs(v-128)); m.style.width=Math.min(100,pk/1.1)+'%'; } if(RR.kind==='call'&&Date.now()-RR.t0>180e3) RR.rec&&RR.rec.stop(); },80); }
+function rdRecPrev(){ const P=document.getElementById('rdRecPrev'); if(!P||!RR.blob) return; P.innerHTML=`<audio controls src="${URL.createObjectURL(RR.blob)}"></audio>`; const s=document.getElementById('rdRecS'); if(s) s.disabled=false; }
+async function rdRecSave(){ if(!RR.blob) return; const btn=document.getElementById('rdRecS'), msg=document.getElementById('rdRecMsg'); btn.disabled=true; const title=(document.getElementById('rdRecT')?.value||'').trim();
+  const k=RR.kind, o=RR.o||{}; const meta={title:title||(k==='ep'?'Episode '+(rdEps(o.show).length+1):k==='call'?'A caller':k==='ad'?'An ad':'Station ID'),show:o.show||null,station:k==='ep'?null:(o.station||null),fx:k==='call'?'phone':null,mono:k!=='ep',who:k==='call'?title:'',src:'rec'};
+  try{ await rdAdd(k,RR.blob,meta,p=>{ if(msg) msg.textContent=`Saving… ${Math.round(p*100)}%`; }); toast(k==='call'?'☎️ Your call is in the queue':'💾 Saved'+(rdCfg().url?'. Uploading to Drive…':''),'good'); RR.blob=null; rdModalClose(); }
+  catch(e){ if(msg) msg.textContent='⚠️ '+(e.message||e); btn.disabled=false; } }
+async function rdUploadFiles(files,kind,o={}){ const L=[...files]; let n=0; for(const f of L){ rdStat(`Adding ${f.name}… (${++n}/${L.length})`);
+    try{ await rdAdd(kind,f,{title:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[_]+/g,' ').slice(0,120),show:o.show||null,station:o.station||null,src:'up'},p=>rdStat(`Adding ${f.name}… ${Math.round(p*100)}%`)); }
+    catch(e){ toast(`Couldn't add ${f.name}: ${e.message||e}`,'bad'); } } rdStat(''); }
+
+/* ---------- ☎️ call in ---------- */
+function rdCallHTML(){ const S=rdStations(), mine=rdItems(i=>i.kind==='call'&&i.by===hgMe()).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,8);
+  return `<div class="rdc"><div class="rdc-phone"><div class="rdc-dial">☎️</div><h2>Call the station</h2><p>Pick a station, record a caller (as yourself or any character), and it'll get mixed into talk shows like a real listener call.</p>
+    <div class="rds-chips center">${S.map(st=>`<button data-rdcall="${esc(st.id)}" style="--c:${rdCol(st)}">📞 ${rdFreq(st.freq)} ${esc(st.name)}</button>`).join('')}</div></div>
+    ${mine.length?`<h3 class="rdo-h">Your calls</h3>${mine.map(it=>`<div class="rds-it"><button class="rds-pl" data-rdplay="${esc(it.id)}">▶</button><span class="grow"><b>${esc(it.title)}</b><small>${esc(RD.lib.stations[it.station]?.name||'Every station')} · ${rdMin(it.dur)} · ${rdUpTxt(it)}</small></span><button class="rds-x" data-rddel="${esc(it.id)}">🗑</button></div>`).join('')}`:''}</div>`; }
+
+/* ---------- ⚙️ setup (Google Drive) ---------- */
+function rdGasCode(key){ return `/* Nenjac Radio storage. Paste this whole thing into a new Apps Script project, then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone). */
+const KEY='${key}';
+function out(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function folder_(name,parent){ const it=parent?parent.getFoldersByName(name):DriveApp.getFoldersByName(name); return it.hasNext()?it.next():(parent?parent.createFolder(name):DriveApp.createFolder(name)); }
+function root_(){ const P=PropertiesService.getScriptProperties(); const id=P.getProperty('root'); if(id){ try{ const f=DriveApp.getFolderById(id); if(!f.isTrashed()) return f; }catch(e){} } const f=folder_('Nenjac Radio'); P.setProperty('root',f.getId()); return f; }
+function audio_(){ const P=PropertiesService.getScriptProperties(); const id=P.getProperty('audio'); if(id){ try{ const f=DriveApp.getFolderById(id); if(!f.isTrashed()) return f; }catch(e){} } const f=folder_('audio',root_()); P.setProperty('audio',f.getId()); return f; }
+function mine_(fileId){ const f=DriveApp.getFileById(fileId), a=audio_().getId(), ps=f.getParents(); while(ps.hasNext()){ if(ps.next().getId()===a) return f; } throw new Error('not a Nenjac Radio file'); }
+function idx_(){ const it=root_().getFilesByName('radio.json'); return it.hasNext()?it.next().getBlob().getDataAsString():''; }
+function writeIdx_(s){ const r=root_(), it=r.getFilesByName('radio.json'); if(it.hasNext()) it.next().setContent(s); else r.createFile('radio.json',s,'application/json'); }
+function doGet(){ return out({ok:true,app:'nenjac-radio'}); }
+function doPost(e){ let q; try{ q=JSON.parse(e.postData.contents); }catch(err){ return out({ok:false,err:'bad request'}); }
+  if(q.key!==KEY) return out({ok:false,err:'wrong key'}); const P=PropertiesService.getScriptProperties();
+  try{
+    if(q.op==='ping'){ const r=root_(); return out({ok:true,folder:r.getName(),url:r.getUrl()}); }
+    if(q.op==='getIndex') return out({ok:true,v:+(P.getProperty('v')||0),data:idx_()});
+    if(q.op==='putIndex'){ const L=LockService.getScriptLock(); L.waitLock(20000); try{ const v=+(P.getProperty('v')||0); if(q.v!==v) return out({ok:false,conflict:true,v:v,data:idx_()}); writeIdx_(String(q.data||'')); P.setProperty('v',String(v+1)); return out({ok:true,v:v+1}); } finally { L.releaseLock(); } }
+    if(q.op==='put'){ const f=audio_().createFile(Utilities.newBlob(Utilities.base64Decode(q.b64||''),'application/octet-stream',String(q.name||'part'))); return out({ok:true,id:f.getId()}); }
+    if(q.op==='get') return out({ok:true,b64:Utilities.base64Encode(mine_(q.id).getBlob().getBytes())});
+    if(q.op==='del'){ (q.ids||[]).forEach(function(id){ try{ mine_(id).setTrashed(true); }catch(err){} }); return out({ok:true}); }
+    return out({ok:false,err:'unknown op'});
+  }catch(err){ return out({ok:false,err:String(err&&err.message||err)}); } }
+`; }
+function rdSetupHTML(){ const c=rdCfg(), on=!!c.url; let key=njLsG('nenjac.rdKeyNew',''); if(!key){ key=rdKeyNew(); njLsS('nenjac.rdKeyNew',key); }
+  const n=rdItems().length, mb=rdItems().reduce((a,i)=>a+(i.size||0),0)/1048576;
+  return `<div class="rdc rdset"><div class="rdset-st ${on?'on':''}"><span>${on?'☁️':'📱'}</span><div class="grow"><b>${on?'Connected to Google Drive':'This device only (for now)'}</b><small>${on?`Everything saves to the "Nenjac Radio" folder in your Drive. ${RD.lastSync?'Last synced '+new Date(RD.lastSync).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.':''} Noah's app picks up the link by itself.`:'The radio works right now, but only on this device. Connect Google Drive so you and Noah share the same stations, shows and audio.'}</small></div>${on?'<button class="rdo-btn" data-rd="syncnow">🔄 Sync now</button>':''}</div>
+    <p class="rdo-sub">${n} thing${n===1?'':'s'} on the air · ${mb.toFixed(1)} MB of audio${on?' · <button class="rdo-lnk" data-rd="dlall">⬇ Download everything to this device (for offline)</button>':''}</p>
+    <details class="rdset-how" ${on?'':'open'}><summary>${on?'Reconnect or move to a different Google account':'🔌 Connect Google Drive (about 3 minutes, one time)'}</summary>
+    <ol class="rdset-steps">
+      <li><b>Open Apps Script.</b> <a href="https://script.new" target="_blank" rel="noopener">script.new</a> opens a new project in your Google account (the one whose Drive should hold the radio).</li>
+      <li><b>Paste the code.</b> Delete what's in there, then paste this. It has a secret key just for your radio built in. <div class="rds-top"><button class="rdo-btn go" data-rd="copygas">📋 Copy the code</button><button class="rdo-lnk" data-rd="showgas">show it</button></div><textarea class="rdset-code" id="rdGas" readonly hidden>${esc(rdGasCode(key))}</textarea> Name the project something like <i>Nenjac Radio</i> and hit 💾.</li>
+      <li><b>Deploy it.</b> Top right: <b>Deploy → New deployment</b>. Click the ⚙️ next to "Select type" and pick <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Hit <b>Deploy</b>.</li>
+      <li><b>Allow it.</b> Google asks for permission: pick your account. It'll say "Google hasn't verified this app" because it's your own script: click <b>Advanced → Go to Nenjac Radio (unsafe) → Allow</b>.</li>
+      <li><b>Paste the link here.</b> Copy the <b>Web app URL</b> (ends in <code>/exec</code>).<div class="rds-top"><input class="rds-in grow" id="rdGasUrl" placeholder="https://script.google.com/macros/s/…/exec"><button class="rdo-btn go" data-rd="connect">🔌 Connect</button></div><p class="rdo-sub" id="rdConnMsg"></p></li></ol>
+    <p class="rdo-sub">Noah doesn't do any of this. The link syncs to his app by itself, and his recordings save into your Drive.</p></details>
+    ${on?'<p class="rdo-sub"><button class="rdo-lnk" data-rd="disconnect">Disconnect Drive</button> (nothing gets deleted; this just stops syncing)</p>':''}</div>`; }
+async function rdConnect(){ const u=(document.getElementById('rdGasUrl')?.value||'').trim(), msg=document.getElementById('rdConnMsg'), key=njLsG('nenjac.rdKeyNew','');
+  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u)){ msg.textContent='⚠️ That doesn\'t look like the Web app URL. It starts with https://script.google.com/macros/s/ and ends in /exec.'; return; }
+  msg.textContent='Checking…'; try{ const j=await rdGas('ping',{},u,key); const c=NJP.radio(); Object.assign(c,{url:u,key,at:rdNow()}); NJP.save(); njLsS('nenjac.rdKeyNew',''); rdSigCalc(); msg.textContent=`✅ Connected to "${j.folder}". Syncing…`; toast('☁️ Nenjac Radio is connected to Google Drive','good'); await rdSync('connect'); rdPaint(); }
+  catch(e){ msg.textContent='⚠️ '+(e.message||e); } }
+
+/* ---------- clicks + inputs ---------- */
+async function rdClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttribute(a);
+  const rt=g('data-rt'); if(rt){ RDP.tab=rt; RDP.view=null; if(document.getElementById('rdModal')) rdModalClose(); else rdPaint(); return; }
+  const rx=g('data-rx'); if(rx==='close') return rdClose(); if(rx==='modal') return rdModalClose();
+  if(t.id==='rdModal') return rdModalClose();
+  const st=g('data-rdst'); if(st){ const s=RD.lib.stations[st]; if(s){ if(RDP.tab!=='listen'){ RDP.tab='listen'; rdPaint(); } if(RDP.mode==='od'){ RDP.mode='live'; njLsS('nenjac.rdMode','live'); RDP.tok++; RDP.cur=null; rpPaintMode(); } rpSetFreq(s.freq); if(!RDP.on) rpPower(true); } return; }
+  const od=g('data-rdod'); if(od){ const ids=rdEps(od).map(x=>x.id); return rpOd(ids,+t.closest('[data-i]').dataset.i); }
+  const pl=g('data-rdplay'); if(pl){ const it=RD.lib.items[pl]; const ids=it.kind==='ep'?rdEps(it.show).map(x=>x.id):[pl]; return rpOd(ids,Math.max(0,ids.indexOf(pl))); }
+  const sh=g('data-rdshow'); if(sh){ RDP.view=sh; return rdPaint(); }
+  const ste=g('data-rdste'); if(ste) return rdStEdit(ste);
+  const del=g('data-rddel'); if(del){ const it=RD.lib.items[del]; if(it&&confirm(`Delete "${it.title}"? It comes off the air for everyone.`)){ await rdDel('items',del); rdPaint(); } return; }
+  const set=g('data-rdset'); if(set){ const s=RD.lib.shows[RDP.view]; s[set]=t.closest('[data-v]').dataset.v; rdTouch(s); await rdCommit(); return rdPaint(); }
+  const host=g('data-rdhost'); if(host){ const s=RD.lib.shows[RDP.view]; s.hosts=(s.hosts||[]).filter(h=>h!==host); rdTouch(s); await rdCommit(); return rdPaint(); }
+  const hp=g('data-rdhp'); if(hp){ const s=RD.lib.shows[RDP.view]; let n=hp; if(n==='__new'){ n=(prompt('Host name?')||'').trim(); if(!n) return; } s.hosts=[...new Set([...(s.hosts||[]),n])].slice(0,8); rdTouch(s); await rdCommit(); return rdPaint(); }
+  const idea=g('data-rdidea'); if(idea!=null){ document.getElementById('rdModal')?.remove(); await rdNewShow(rdIdeaToShow(RD_IDEAS[+idea])); toast('🎙 Show made. Now give it some episodes.','good'); return; }
+  const ig=g('data-rdig'); if(ig){ RDP.ideaG=ig; return rdModal(rdIdeasHTML()); }
+  const rec=g('data-rdrec'); if(rec) return rdRecOpen(rec,{show:RDP.view||null});
+  const up=g('data-rdup'); if(up){ const i=document.createElement('input'); i.type='file'; i.accept='audio/*'; i.multiple=true; i.onchange=()=>rdUploadFiles(i.files,up,{}); i.click(); return; }
+  const call=g('data-rdcall'); if(call) return rdRecOpen('call',{station:call});
+  const rrs=g('data-rdrst'); if(rrs!=null){ RR.o.station=rrs||null; document.querySelectorAll('#rdRecSt button').forEach(b=>b.classList.toggle('on',b.dataset.rdrst===rrs)); return; }
+  const pj=g('data-rdproj'); if(pj) return edOpen(pj);
+  const pjd=g('data-rdprojdel'); if(pjd){ if(confirm('Delete this editor project from this device? (Episodes you already bounced stay on the air.)')){ await edDelProj(pjd); rdProjList(); } return; }
+  const a=g('data-rd'); if(!a) return;
+  if(a==='mode'){ RDP.mode=RDP.mode==='live'?'od':'live'; njLsS('nenjac.rdMode',RDP.mode); RDP.tok++; RDP.cur=null; RDP.curKey=''; try{ RDP.a&&RDP.a.pause(); }catch(x){} if(!RDP.on) await rpPower(true); rpPaintMode(); rdpTick(); rpCard(); return; }
+  if(a==='pp'){ if(RDP.a.paused) RDP.a.play(); else RDP.a.pause(); return rpCard(); } if(a==='next') return rpOdStep(1); if(a==='prev') return rpOdStep(-1);
+  if(a==='unblock'){ RDP.blocked=false; RDP.a.play().catch(()=>{}); return rpCard(); }
+  if(a==='newshow') return rdNewShow({station:t.closest('[data-st]')?.dataset.st}); if(a==='ideas') return rdIdeas(); if(a==='idea-roll'){ RDP.idea=Math.floor(Math.random()*RD_IDEAS.length); return rdModal(rdIdeasHTML()); }
+  if(a==='back'){ RDP.view=null; return rdPaint(); }
+  if(a==='delshow'){ const s=RD.lib.shows[RDP.view]; if(s&&confirm(`Delete "${s.name}" and all ${rdEps(s.id).length} of its episodes? This takes them off the air for everyone.`)){ await rdDel('shows',s.id); RDP.view=null; rdPaint(); } return; }
+  if(a==='nocover'){ e.preventDefault(); const s=RD.lib.shows[RDP.view]; s.cover=''; rdTouch(s); await rdCommit(); return rdPaint(); }
+  if(a==='addhost'){ const P=document.getElementById('rdHostPick'); if(P.innerHTML){ P.innerHTML=''; return; } const have=RD.lib.shows[RDP.view].hosts||[]; P.innerHTML=`<div class="njh-pick">${['JC','Noah',...HG_CAST].filter(n=>!have.includes(n)).map(n=>`<button data-rdhp="${esc(n)}">${HG_CAST.includes(n)?hgAv(n):''}<span>${esc(n)}</span></button>`).join('')}<button data-rdhp="__new">✏️ Someone else…</button></div>`; return; }
+  if(a==='newst'){ const name=(prompt('Station name? (like "Morelli FM")')||'').trim(); if(!name) return; const used=rdStations().map(s=>s.freq); let f=88.5; while(used.some(u=>Math.abs(u-f)<1)&&f<107.5) f+=1.2; const id=uid(); RD.lib.stations[id]=rdTouch({id,name:name.slice(0,30),freq:Math.round(f*10)/10,tag:'',color:''}); await rdCommit(); rdPaint(); return rdStEdit(id); }
+  if(a==='newproj') return edOpen(null,{show:t.closest('[data-show]')?.dataset.show||RDP.view||null});
+  if(a==='recgo') return rdRecGo(); if(a==='recsave') return rdRecSave();
+  if(a==='adroll'){ const i=RD_ADS[Math.floor(Math.random()*RD_ADS.length)]; document.getElementById('rdAdN').textContent=i[0]; document.getElementById('rdAdT').textContent=i[1]; const T=document.getElementById('rdRecT'); if(T) T.value=i[0]; return; }
+  if(a==='copygas'){ const v=document.getElementById('rdGas').value; try{ await navigator.clipboard.writeText(v); toast('📋 Copied. Paste it into Apps Script.','good'); }catch(x){ document.getElementById('rdGas').hidden=false; document.getElementById('rdGas').select(); toast('Select all and copy it from the box'); } return; }
+  if(a==='showgas'){ const G=document.getElementById('rdGas'); G.hidden=!G.hidden; return; }
+  if(a==='connect') return rdConnect();
+  if(a==='syncnow'){ await rdSync('manual'); return rdPaint(); }
+  if(a==='disconnect'){ if(!confirm('Stop syncing with Drive? Nothing in Drive gets deleted.')) return; const c=NJP.radio(); delete c.url; delete c.key; c.at=rdNow(); NJP.save(); rdSigCalc(); rdChanged(); return rdPaint(); }
+  if(a==='dlall'){ const L=rdItems(i=>(i.parts||[]).length&&!RD.local.has(i.id)); let n=0; for(const it of L){ rdStat(`⬇ Downloading ${++n}/${L.length}…`); await rdBlob(it.id); } rdStat(''); toast(`⬇ ${L.length} file${L.length===1?'':'s'} saved on this device`,'good'); return; } }
+async function rdInput(e){ const t=e.target, f=t.dataset.rdf, s=RDP.view&&RD.lib.shows[RDP.view];
+  if(t.dataset.rdtitle&&e.type==='input'){ clearTimeout(RDP.tT); RDP.tT=setTimeout(async()=>{ const it=RD.lib.items[t.dataset.rdtitle]; if(it){ it.title=t.textContent.trim().slice(0,120)||'Untitled'; rdTouch(it); await rdSaveLocal(); clearTimeout(RD.syncT); RD.syncT=setTimeout(()=>rdSync('title'),1500); } },600); return; }
+  if(t.dataset.rd==='seek'&&e.type==='input'){ try{ RDP.a.currentTime=+t.value; }catch(x){} return; }
+  if(f==='ideaq'&&e.type==='input'){ RDP.ideaQ=t.value; const pos=t.selectionStart; rdModal(rdIdeasHTML()); const n=document.querySelector('[data-rdf="ideaq"]'); n.focus(); n.setSelectionRange(pos,pos); return; }
+  if(f==='upload'&&e.type==='change'){ await rdUploadFiles(t.files,'ep',{show:RDP.view}); return rdPaint(); }
+  if(f==='recup'&&e.type==='change'){ RR.blob=t.files[0]; return rdRecPrev(); }
+  if(!s) return;
+  if((f==='name'||f==='desc')&&e.type==='change'){ s[f]=t.value.slice(0,f==='name'?80:500); rdTouch(s); await rdCommit(); return; }
+  if(f==='weight'){ s.weight=+t.value; const lb=t.previousElementSibling?.querySelector('small'); if(lb) lb.textContent=`(${s.weight}/10)`; if(e.type==='change'){ rdTouch(s); await rdCommit(); } return; }
+  if(f==='cover'&&e.type==='change'){ const file=t.files[0]; if(!file) return; try{ s.cover=await rdThumb(file,300); rdTouch(s); await rdCommit(); rdPaint(); }catch(x){ toast('Couldn\'t read that picture','bad'); } } }
+function rdThumb(file,px){ return new Promise((res,rej)=>{ const img=new Image(), u=URL.createObjectURL(file); img.onload=()=>{ const c=document.createElement('canvas'); c.width=c.height=px; const g=c.getContext('2d'), s=Math.min(img.width,img.height); g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,px,px); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg',.82)); }; img.onerror=rej; img.src=u; }); }
+async function rdStEdit(id){ const s=RD.lib.stations[id]; if(!s) return;
+  rdModal(`<div class="rdm-h"><h2>📡 ${esc(s.name)}</h2><button class="rdx-x" data-rx="modal">✕</button></div><label class="rdm-l">Name</label><input class="rds-in" id="rdStN" value="${esc(s.name)}" maxlength="30"><label class="rdm-l">Slogan</label><input class="rds-in" id="rdStT" value="${esc(s.tag||'')}" maxlength="80"><label class="rdm-l">Frequency (88–108)</label><input class="rds-in" id="rdStF" type="number" min="88" max="108" step=".1" value="${s.freq}"><label class="rdm-l">Color</label><input type="color" id="rdStC" value="${rdCol(s)}">
+    <div class="rds-top"><button class="rdo-btn" id="rdStDel">🗑 Delete station</button><span class="grow"></span><button class="rdo-btn go" id="rdStOk">💾 Save</button></div>`);
+  document.getElementById('rdStOk').onclick=async()=>{ const f=Math.max(88,Math.min(108,+document.getElementById('rdStF').value||s.freq)); if(rdStations().some(x=>x.id!==id&&Math.abs(x.freq-f)<.8)) return toast('Too close to another station. Keep them at least 0.8 apart.','bad'); s.name=document.getElementById('rdStN').value.trim().slice(0,30)||s.name; s.tag=document.getElementById('rdStT').value.trim().slice(0,80); s.freq=Math.round(f*10)/10; s.color=document.getElementById('rdStC').value; rdTouch(s); await rdCommit(); rdModalClose(); };
+  document.getElementById('rdStDel').onclick=async()=>{ if(rdStations().length<2) return toast('Keep at least one station','bad'); if(!confirm(`Delete ${s.name}? Its shows stay in the library but go off the air until you move them to another station.`)) return; s.del=1; rdTouch(s); await rdCommit(); rdModalClose(); }; }
+
+/* ---------- 🎙 improv episodes go on the air by themselves ---------- */
+async function rdAirImprov(s,force){ if(!s||!HG.host) return; const L=impLines(s); if(!L.length) return; const done=JSON.parse(njLsG('nenjac.rdAired','{}')||'{}'); const sig=L.length+'|'+s.pace+'|'+s.music+'|'+s.stings;
+  if(!force&&done[s.id]===sig) return rdAirMsg(s); const el=()=>document.getElementById('imAir');
+  try{ await rdLoad(); const set=t=>{ const x=el(); if(x) x.innerHTML=t; }; set('📻 Getting it ready for Nenjac Radio…');
+    const m=await impMix(s,{pace:s.pace,music:s.music,stings:s.stings}); const mp3=await rdEncode([m.master],m.sr,96,p=>set(`📻 Getting it ready for Nenjac Radio… ${Math.round(p*100)}%`));
+    let show=RD.lib.shows.sh_improv; if(!show||show.del){ show=RD.lib.shows.sh_improv=rdTouch({id:'sh_improv',name:'Improv Theater',desc:'Episodes you improvised in the Hangout. They go on the air by themselves.',genre:'comedy',hosts:[],station:'st_wnjc',weight:6,slot:'any',cover:'',at:rdNow()}); show.del=0; }
+    rdItems(i=>i.sess===s.id&&i.kind==='ep').forEach(i=>{ i.del=1; rdTouch(i); rdBlobDel(i.id); });
+    const id=uid(); await rdBlobPut(id,mp3); RD.lib.items[id]=rdTouch({id,kind:'ep',title:s.title||('Improv · '+new Date(s.at||Date.now()).toLocaleDateString()),show:'sh_improv',station:null,dur:Math.round(m.len/m.sr*100)/100,size:mp3.size,mime:'audio/mpeg',parts:[],at:rdNow(),src:'improv',sess:s.id,by:hgMe()});
+    await rdCommit(); done[s.id]=sig; njLsS('nenjac.rdAired',JSON.stringify(done)); rdAirMsg(s); }
+  catch(e){ const x=el(); if(x) x.innerHTML=`📻 Couldn't put it on the radio (${esc(e.message||String(e))}). <button class="njh-chip" data-h="reair">Try again</button>`; } }
+function rdAirMsg(s){ const x=document.getElementById('imAir'); if(!x) return; const show=RD.lib&&RD.lib.shows.sh_improv, st=show&&RD.lib.stations[show.station]; x.innerHTML=`📻 On the air: ${st?esc(rdFreq(st.freq)+' '+st.name):'Nenjac Radio'} → ${esc(show?.name||'Improv Theater')}. <button class="njh-chip" data-h="reair">Re-air with these settings</button> <button class="njh-chip" data-h="radio">Listen</button>`; }
+{ const _c=HGG.im.click; HGG.im.click=function(a,el){ if(a==='reair') return rdAirImprov(HG.s,true); if(a==='radio'){ document.getElementById('njHang')?.remove(); return rdOpen('listen'); } return _c.call(this,a,el); }; }
+setInterval(()=>{ if(HG.host&&HG.g==='im'&&HG.s&&HG.s.phase==='done'&&!IMP.busy){ const x=document.getElementById('imAir'); if(x&&!x.innerHTML&&!RDP.airing){ RDP.airing=1; rdAirImprov(HG.s).finally(()=>{ RDP.airing=0; }); } } },2500);
+
+/* ===================================================================
+   [6.7] 🎚 THE MULTITRACK EDITOR (Audacity-plus, made for radio shows)
+   Unlimited tracks, record over playback, cut/split/move/trim, fades,
+   volume + pan, reverb, 3-band EQ and an old-radio filter per track,
+   undo/redo. Bounce it straight onto a show.
+   =================================================================== */
+const EDX={p:null,A:new Map(),sel:null,zoom:60,ph:0,playing:false,run:null,rec:null,undo:[],redo:[],lat:+njLsG('nenjac.edLat',.12)||0,svT:0,raf:0,ir:null};
+const ED_COLS=['#f0a23a','#5ab0f0','#e2574c','#7ed36b','#c48af0','#f0d04a','#4ad0c0','#f07ab0'];
+const edOpenNow=()=>!!document.getElementById('njEd');
+const edPut=p=>rdTx('proj','readwrite',st=>st.put(JSON.parse(JSON.stringify(p))));
+const edAssetPut=(id,b)=>rdTx('asset','readwrite',st=>st.put(b,id));
+const edAssetGet=id=>rdTx('asset','readonly',st=>st.get(id));
+async function edDelProj(id){ let p; try{ p=await rdTx('proj','readonly',st=>st.get(id)); }catch(e){} if(p){ const ids=new Set(p.tracks.flatMap(t=>t.clips.map(c=>c.a))); await rdTx('asset','readwrite',st=>{ ids.forEach(a=>st.delete(a)); }); } await rdTx('proj','readwrite',st=>st.delete(id)); }
+function edNewTrack(name){ const p=EDX.p; const t={id:uid(),name:name||('Track '+(p.tracks.length+1)),color:ED_COLS[p.tracks.length%ED_COLS.length],vol:1,pan:0,mute:0,solo:0,fx:{rev:0,lo:0,mid:0,hi:0,radio:0},clips:[]}; p.tracks.push(t); return t; }
+const edDurA=a=>EDX.A.get(a)?.buf.duration||0;
+const edEnd=()=>Math.max(0,...EDX.p.tracks.flatMap(t=>t.clips.map(c=>c.t+c.len)));
+const edClip=id=>{ for(const t of EDX.p.tracks){ const c=t.clips.find(c=>c.id===id); if(c) return {t,c}; } return null; };
+
+/* ---------- assets: decode + waveform peaks ---------- */
+async function edLoadAsset(id,blob){ if(EDX.A.has(id)) return EDX.A.get(id); blob=blob||await edAssetGet(id); if(!blob) return null; const buf=await rdDecode(blob); const per=Math.max(1,Math.floor(buf.sampleRate/200)), n=Math.ceil(buf.length/per), pk=new Float32Array(n);
+  const chs=Array.from({length:buf.numberOfChannels},(_,c)=>buf.getChannelData(c)); for(let i=0;i<n;i++){ let m=0; const a=i*per, b=Math.min(buf.length,a+per); for(const d of chs) for(let j=a;j<b;j+=2){ const v=Math.abs(d[j]); if(v>m) m=v; } pk[i]=m; }
+  const o={buf,pk,pps:buf.sampleRate/per}; EDX.A.set(id,o); return o; }
+async function edAddBlob(blob,o={}){ const id=uid(); await edAssetPut(id,blob); const A=await edLoadAsset(id,blob); edSnap(); const t=o.track||edNewTrack(o.name); t.clips.push({id:uid(),a:id,t:o.at!=null?o.at:EDX.ph,off:o.off||0,len:Math.max(.05,A.buf.duration-(o.off||0)),fi:0,fo:0,g:1}); edSave(); edPaint(); return t; }
+
+/* ---------- open / save ---------- */
+async function edOpen(id,o={}){ await rdLoad(); let p=null; if(id){ try{ p=await rdTx('proj','readonly',st=>st.get(id)); }catch(e){} }
+  if(!p){ p={id:uid(),name:o.show&&RD.lib.shows[o.show]?RD.lib.shows[o.show].name+' · new episode':'Untitled project',show:o.show||null,tracks:[],upd:Date.now()}; EDX.p=p; edNewTrack('Voice'); await edPut(p); } EDX.p=p;
+  EDX.sel=null; EDX.ph=0; EDX.undo=[]; EDX.redo=[]; document.getElementById('njEd')?.remove();
+  document.body.insertAdjacentHTML('beforeend',`<div id="njEd" class="edx"><div class="edx-bar"><button class="edx-b" data-ed="close">← Back</button><input class="edx-name" id="edName" value="${esc(p.name)}" maxlength="80"><select class="edx-sel" id="edShow"><option value="">(pick a show to bounce to)</option>${rdShows().map(s=>`<option value="${esc(s.id)}" ${s.id===p.show?'selected':''}>${esc(s.name)}</option>`).join('')}</select><span class="grow"></span><button class="edx-b" data-ed="undo" title="Undo (Ctrl+Z)">↶</button><button class="edx-b" data-ed="redo" title="Redo (Ctrl+Shift+Z)">↷</button><button class="edx-b" data-ed="wav">⬇ WAV</button><button class="edx-b go" data-ed="bounce">📻 Put it on the show</button></div>
+    <div class="edx-tr"><button class="edx-b" data-ed="home" title="Back to the start">⏮</button><button class="edx-b big" data-ed="play" id="edPlay" title="Play (space)">▶</button><button class="edx-b big rec" data-ed="rec" id="edRec" title="Record a new track over what's playing">⏺</button><b class="edx-time" id="edTime">0:00.0</b><span class="edx-vu"><i id="edVu"></i></span>
+      <span class="grow"></span><button class="edx-b" data-ed="split" title="Split at the playhead (S)">✂ Split</button><button class="edx-b" data-ed="dup" title="Duplicate (Ctrl+D)">⧉</button><button class="edx-b" data-ed="del" title="Delete (Del)">🗑</button>
+      <label class="edx-zoom">🔍<input type="range" min="8" max="400" value="${EDX.zoom}" id="edZoom"></label><button class="edx-b" data-ed="add">➕ Add ▾</button><button class="edx-b" data-ed="set" title="Settings">⚙️</button></div>
+    <div class="edx-main" id="edMain"><div class="edx-grid" id="edGrid"></div></div><div class="edx-pop" id="edPop" hidden></div><div class="edx-msg" id="edMsg"></div></div>`);
+  const E=document.getElementById('njEd'); E.addEventListener('click',edClick); E.addEventListener('input',edInput); E.addEventListener('change',edInput); E.addEventListener('pointerdown',edDown);
+  document.addEventListener('keydown',edKey); edMsg('Loading audio…'); for(const t of p.tracks) for(const c of t.clips){ try{ await edLoadAsset(c.a); }catch(e){} } edMsg(''); edPaint(); }
+function edClose(){ edStop(); edRecStop(true); document.removeEventListener('keydown',edKey); edSave(true); document.getElementById('njEd')?.remove(); EDX.A.clear(); if(rdOpenNow()) rdPaint(); }
+function edSave(now){ if(!EDX.p) return; EDX.p.upd=Date.now(); clearTimeout(EDX.svT); const go=()=>edPut(EDX.p).catch(()=>{}); if(now) go(); else EDX.svT=setTimeout(go,700); }
+function edSnap(){ EDX.undo.push(JSON.stringify(EDX.p.tracks)); if(EDX.undo.length>80) EDX.undo.shift(); EDX.redo=[]; }
+function edUndo(r){ const from=r?EDX.redo:EDX.undo, to=r?EDX.undo:EDX.redo; if(!from.length) return; to.push(JSON.stringify(EDX.p.tracks)); EDX.p.tracks=JSON.parse(from.pop()); if(EDX.playing) edPlay(true); edSave(); edPaint(); }
+function edMsg(t){ const m=document.getElementById('edMsg'); if(m){ m.textContent=t; m.hidden=!t; } }
+
+/* ---------- drawing ---------- */
+const edHW=()=>innerWidth<700?118:196;
+function edPaint(){ const G=document.getElementById('edGrid'); if(!G) return; const p=EDX.p, z=EDX.zoom, W=Math.max(innerWidth,(edEnd()+30)*z), hw=edHW(); G.style.setProperty('--hw',hw+'px'); G.style.width=(W+hw)+'px';
+  let ruler=''; const step=z>=120?1:z>=40?5:z>=15?10:30; for(let s=0;s*z<W;s+=step) ruler+=`<span style="left:${s*z}px">${rdMin(s)}</span>`;
+  G.innerHTML=`<div class="edx-row ruler"><div class="edx-head"></div><div class="edx-lane" data-lane="ruler">${ruler}</div></div>`+p.tracks.map((t,i)=>`<div class="edx-row" data-tr="${esc(t.id)}" style="--c:${t.color}"><div class="edx-head"><input class="edx-tn" data-tn="${esc(t.id)}" value="${esc(t.name)}" maxlength="30"><div class="edx-hb"><button class="${t.mute?'on':''}" data-edm="${esc(t.id)}" title="Mute">M</button><button class="${t.solo?'on s':''}" data-eds="${esc(t.id)}" title="Solo">S</button><button class="${Object.entries(t.fx).some(([k,v])=>v)?'on f':''}" data-edfx="${esc(t.id)}" title="Effects">FX</button><button data-edx="${esc(t.id)}" title="Delete track">✕</button></div>
+      <label class="edx-sl">🔊<input type="range" min="0" max="1.5" step=".01" value="${t.vol}" data-edv="${esc(t.id)}"></label><label class="edx-sl">↔<input type="range" min="-1" max="1" step=".05" value="${t.pan}" data-edp="${esc(t.id)}"></label></div>
+      <div class="edx-lane" data-lane="${esc(t.id)}">${t.clips.map(c=>edClipHTML(c,t)).join('')}</div></div>`).join('')+`<div class="edx-row rdadd"><div class="edx-head"><button class="edx-b" data-ed="addtrack">➕ Track</button></div><div class="edx-lane"><small class="edx-hint">${p.tracks.some(t=>t.clips.length)?'Drag clips to move them, drag the edges to trim, drag the little squares for fades. Tap empty space to move the playhead.':'Hit ⏺ to record, ➕ Add for sound effects and music, or drop audio files here.'}</small></div></div><div class="edx-ph" id="edPh"></div>`;
+  G.querySelectorAll('canvas[data-cv]').forEach(cv=>edDrawWave(cv)); edPh(); }
+function edClipHTML(c,t){ const z=EDX.zoom, w=Math.max(4,c.len*z); return `<div class="edx-clip ${EDX.sel===c.id?'sel':''}" data-clip="${esc(c.id)}" style="left:${c.t*z}px;width:${w}px"><canvas data-cv="${esc(c.id)}" width="${Math.min(4000,Math.ceil(w))}" height="60"></canvas>
+  <i class="edx-fi" style="width:${c.fi*z}px"></i><i class="edx-fo" style="width:${c.fo*z}px"></i><b class="edx-h l" data-h="l"></b><b class="edx-h r" data-h="r"></b><b class="edx-f fi" data-h="fi" style="left:${c.fi*z}px"></b><b class="edx-f fo" data-h="fo" style="right:${c.fo*z}px"></b><small>${c.g!==1?`${Math.round(20*Math.log10(c.g))}dB`:''}</small></div>`; }
+function edDrawWave(cv){ const x=edClip(cv.dataset.cv); if(!x) return; const {c,t}=x, A=EDX.A.get(c.a); const g=cv.getContext('2d'), W=cv.width, H=cv.height; g.clearRect(0,0,W,H); if(!A){ g.fillStyle='#fff4'; g.fillText('missing audio',6,34); return; }
+  g.fillStyle='rgba(255,255,255,.85)'; const a0=c.off*A.pps, span=c.len*A.pps; for(let i=0;i<W;i++){ const j0=Math.floor(a0+i/W*span), j1=Math.max(j0+1,Math.floor(a0+(i+1)/W*span)); let m=0; for(let j=j0;j<j1&&j<A.pk.length;j++) if(A.pk[j]>m) m=A.pk[j]; m=Math.min(1,m*c.g); const h=Math.max(1,m*(H-6)); g.fillRect(i,(H-h)/2,1,h); } }
+function edPh(){ const el=document.getElementById('edPh'); if(el) el.style.left=(edHW()+EDX.ph*EDX.zoom)+'px'; const t=document.getElementById('edTime'); if(t){ const s=EDX.ph; t.textContent=rdMin(Math.floor(s))+'.'+Math.floor(s*10%10); } }
+
+/* ---------- mouse/touch: move, trim, fade, playhead ---------- */
+function edDown(e){ if(e.button>0) return; const lane=e.target.closest('[data-lane]'); if(!lane) return; const ce=e.target.closest('[data-clip]'), z=EDX.zoom;
+  if(!ce){ const sx=e.clientX, sy=e.clientY; const up=ev=>{ document.removeEventListener('pointerup',up); if(Math.abs(ev.clientX-sx)<6&&Math.abs(ev.clientY-sy)<6){ const r=lane.getBoundingClientRect(); EDX.ph=Math.max(0,(ev.clientX-r.left)/z); EDX.sel=null; document.querySelectorAll('.edx-clip.sel').forEach(x=>x.classList.remove('sel')); edPh(); if(EDX.playing) edPlay(true); } }; document.addEventListener('pointerup',up); return; }
+  e.preventDefault(); const x=edClip(ce.dataset.clip); if(!x) return; const {c}=x, h=e.target.dataset.h||'move', sx=e.clientX, sy=e.clientY, o={...c}, maxLen=edDurA(c.a); let moved=false, tr=x.t;
+  EDX.sel=c.id; document.querySelectorAll('.edx-clip').forEach(el=>el.classList.toggle('sel',el===ce)); const snapshot=JSON.stringify(EDX.p.tracks);
+  const edges=EDX.p.tracks.flatMap(t=>t.clips.filter(k=>k.id!==c.id).flatMap(k=>[k.t,k.t+k.len])).concat([EDX.ph,0]); const snap=v=>{ for(const s of edges) if(Math.abs(s-v)*z<7) return s; return v; };
+  try{ ce.setPointerCapture(e.pointerId); }catch(x){}
+  const mv=ev=>{ const dx=(ev.clientX-sx)/z; if(Math.abs(ev.clientX-sx)>3||Math.abs(ev.clientY-sy)>3) moved=true; if(!moved) return;
+    if(h==='move'){ let nt=Math.max(0,o.t+dx); const a=snap(nt), b=snap(nt+o.len)-o.len; nt=a!==nt?a:b!==nt?Math.max(0,b):nt; c.t=nt;
+      const row=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-tr]'); if(row&&row.dataset.tr!==tr.id){ const nt2=EDX.p.tracks.find(t=>t.id===row.dataset.tr); if(nt2){ tr.clips=tr.clips.filter(k=>k!==c); nt2.clips.push(c); tr=nt2; row.querySelector('[data-lane]').appendChild(ce); } } }
+    if(h==='l'){ const d=Math.max(-o.off,Math.min(o.len-.05,dx)); const nt=snap(o.t+d); const dd=nt-o.t; if(o.off+dd>=0&&o.len-dd>=.05){ c.t=nt; c.off=o.off+dd; c.len=o.len-dd; } }
+    if(h==='r'){ let ne=snap(o.t+o.len+dx); c.len=Math.max(.05,Math.min(maxLen-o.off,ne-o.t)); }
+    if(h==='fi') c.fi=Math.max(0,Math.min(c.len-c.fo,o.fi+dx)); if(h==='fo') c.fo=Math.max(0,Math.min(c.len-c.fi,o.fo-dx));
+    ce.style.left=c.t*z+'px'; ce.style.width=Math.max(4,c.len*z)+'px'; ce.querySelector('.edx-fi').style.width=c.fi*z+'px'; ce.querySelector('.edx-fo').style.width=c.fo*z+'px'; ce.querySelector('[data-h="fi"]').style.left=c.fi*z+'px'; ce.querySelector('[data-h="fo"]').style.right=c.fo*z+'px'; if(h==='l'||h==='r'){ const cv=ce.querySelector('canvas'); cv.width=Math.min(4000,Math.ceil(c.len*z)); edDrawWave(cv); } };
+  const up=()=>{ ce.removeEventListener('pointermove',mv); ce.removeEventListener('pointerup',up); ce.removeEventListener('pointercancel',up); if(moved){ EDX.undo.push(snapshot); EDX.redo=[]; edSave(); edPaint(); if(EDX.playing) edPlay(true); } };
+  ce.addEventListener('pointermove',mv); ce.addEventListener('pointerup',up); ce.addEventListener('pointercancel',up); }
+function edKey(e){ if(!edOpenNow()||e.target.closest('input,textarea,select,[contenteditable]')) return; const k=e.key.toLowerCase(), mod=e.ctrlKey||e.metaKey;
+  if(k===' '){ e.preventDefault(); return EDX.playing?edStop():edPlay(); } if(mod&&k==='z'){ e.preventDefault(); return edUndo(e.shiftKey); } if(mod&&k==='y'){ e.preventDefault(); return edUndo(true); }
+  if(mod&&k==='d'){ e.preventDefault(); return edDup(); } if(!mod&&k==='s'){ e.preventDefault(); return edSplit(); } if(k==='delete'||k==='backspace'){ e.preventDefault(); return edDelSel(); } if(k==='home'){ EDX.ph=0; edPh(); } }
+function edSplit(){ const x=EDX.sel&&edClip(EDX.sel); const tgt=x?[x]:EDX.p.tracks.flatMap(t=>t.clips.filter(c=>EDX.ph>c.t+.02&&EDX.ph<c.t+c.len-.02).map(c=>({t,c}))); const ok=tgt.filter(({c})=>EDX.ph>c.t+.02&&EDX.ph<c.t+c.len-.02); if(!ok.length) return toast('Put the playhead over a clip to split it');
+  edSnap(); ok.forEach(({t,c})=>{ const cut=EDX.ph-c.t, b={...c,id:uid(),t:EDX.ph,off:c.off+cut,len:c.len-cut,fi:0}; c.len=cut; c.fo=0; t.clips.push(b); EDX.sel=b.id; }); edSave(); edPaint(); }
+function edDup(){ const x=EDX.sel&&edClip(EDX.sel); if(!x) return; edSnap(); const n={...x.c,id:uid(),t:x.c.t+x.c.len}; x.t.clips.push(n); EDX.sel=n.id; edSave(); edPaint(); }
+function edDelSel(){ const x=EDX.sel&&edClip(EDX.sel); if(!x) return; edSnap(); x.t.clips=x.t.clips.filter(c=>c.id!==x.c.id); EDX.sel=null; edSave(); edPaint(); if(EDX.playing) edPlay(true); }
+
+/* ---------- the sound: one graph for playing and bouncing ---------- */
+function edIR(ctx){ const sr=ctx.sampleRate, n=Math.round(sr*2.4), b=ctx.createBuffer(2,n,sr); for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)*(i<sr*.012?i/(sr*.012):1); } return b; }
+function edGraph(ctx,dst,from,when){ const p=EDX.p, anySolo=p.tracks.some(t=>t.solo), rev=ctx.createConvolver(); rev.buffer=edIR(ctx); const rg=ctx.createGain(); rg.gain.value=.9; rev.connect(rg); rg.connect(dst); const T={}, src=[];
+  p.tracks.forEach(t=>{ const inp=ctx.createGain(), lo=ctx.createBiquadFilter(), mid=ctx.createBiquadFilter(), hi=ctx.createBiquadFilter(); lo.type='lowshelf'; lo.frequency.value=250; mid.type='peaking'; mid.frequency.value=1200; mid.Q.value=.8; hi.type='highshelf'; hi.frequency.value=4500;
+    const hp=ctx.createBiquadFilter(), lp=ctx.createBiquadFilter(), ws=ctx.createWaveShaper(); hp.type='highpass'; lp.type='lowpass'; const cv=new Float32Array(512); for(let i=0;i<512;i++){ const x=i/255.5-1; cv[i]=Math.tanh(x*1.8)/Math.tanh(1.8); } ws.curve=cv;
+    const pan=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain(), vol=ctx.createGain(), send=ctx.createGain();
+    inp.connect(lo); lo.connect(mid); mid.connect(hi); hi.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(pan); pan.connect(vol); vol.connect(dst); vol.connect(send); send.connect(rev);
+    T[t.id]={lo,mid,hi,hp,lp,pan,vol,send}; edMixSet(t,T[t.id],anySolo);
+    t.clips.forEach(c=>{ const A=EDX.A.get(c.a); if(!A) return; const end=c.t+c.len; if(end<=from) return; const skip=Math.max(0,from-c.t), at=when+Math.max(0,c.t-from), dur=c.len-skip; if(dur<=0) return;
+      const s=ctx.createBufferSource(); s.buffer=A.buf; const g=ctx.createGain(); s.connect(g); g.connect(inp); const G=g.gain, gv=c.g||1;
+      const fiEnd=at+Math.max(0,c.fi-skip), foStart=at+dur-Math.min(c.fo,dur); G.setValueAtTime(c.fi>skip?gv*(skip/c.fi):gv,at); if(c.fi>skip) G.linearRampToValueAtTime(gv,fiEnd); if(c.fo>0){ G.setValueAtTime(gv,Math.max(at,foStart)); G.linearRampToValueAtTime(0,at+dur); }
+      s.start(at,c.off+skip,dur); src.push(s); }); });
+  return {T,src}; }
+function edMixSet(t,n,anySolo){ const on=!t.mute&&(!anySolo||t.solo), f=t.fx; n.vol.gain.value=on?t.vol:0; if(n.pan.pan) n.pan.pan.value=t.pan; n.lo.gain.value=f.lo||0; n.mid.gain.value=f.mid||0; n.hi.gain.value=f.hi||0; n.send.gain.value=(f.rev||0)*.6;
+  n.hp.frequency.value=f.radio?380:10; n.lp.frequency.value=f.radio?3300:20000; n.hp.Q.value=n.lp.Q.value=f.radio?1.1:.7; }
+function edMixLive(){ if(!EDX.run) return; const anySolo=EDX.p.tracks.some(t=>t.solo); EDX.p.tracks.forEach(t=>{ const n=EDX.run.T[t.id]; if(n) edMixSet(t,n,anySolo); }); }
+function edPlay(restart){ if(EDX.playing) edStop(true); const ac=rdAC(); if(!ac) return; const master=ac.createGain(), an=ac.createAnalyser(); an.fftSize=1024; master.connect(an); an.connect(ac.destination);
+  const when=ac.currentTime+.06, from=EDX.ph; EDX.run={...edGraph(ac,master,from,when),master,an,when,from}; EDX.playing=true; const b=document.getElementById('edPlay'); if(b) b.textContent='⏸'; const buf=new Float32Array(1024), end=edEnd();
+  const loop=()=>{ if(!EDX.playing) return; EDX.ph=Math.max(0,from+(ac.currentTime-when)); edPh(); an.getFloatTimeDomainData(buf); let pk=0; for(const v of buf) pk=Math.max(pk,Math.abs(v)); const vu=document.getElementById('edVu'); if(vu){ vu.style.width=Math.min(100,pk*100)+'%'; vu.classList.toggle('hot',pk>.98); }
+    if(!EDX.rec&&EDX.ph>end+.5){ edStop(); return; } const M=document.getElementById('edMain'); if(M){ const x=edHW()+EDX.ph*EDX.zoom; if(x>M.scrollLeft+M.clientWidth-40) M.scrollLeft=x-edHW()-40; } EDX.raf=requestAnimationFrame(loop); }; loop(); }
+function edStop(keep){ cancelAnimationFrame(EDX.raf); if(EDX.run){ EDX.run.src.forEach(s=>{ try{ s.stop(); }catch(e){} }); try{ EDX.run.master.disconnect(); }catch(e){} } EDX.run=null; EDX.playing=false; const b=document.getElementById('edPlay'); if(b) b.textContent='▶'; if(!keep&&EDX.rec) edRecStop(); }
+
+/* ---------- record a new track over what's playing ---------- */
+async function edRec(){ if(EDX.rec) return edRecStop(); let stream; try{ stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }catch(e){ return toast('Mic blocked. Allow the microphone for this site and try again.','bad'); }
+  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported?.(t))||''; const rec=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:160000}:{}), ch=[]; rec.ondataavailable=e=>{ if(e.data&&e.data.size) ch.push(e.data); };
+  const at=EDX.ph; EDX.rec={rec,stream,at,ch}; rec.onstop=async()=>{ try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){} const blob=new Blob(ch,{type:rec.mimeType||'audio/webm'}); if(!blob.size) return; edMsg('Adding the take…');
+    try{ const n=EDX.p.tracks.filter(t=>/^Take /.test(t.name)).length+1; await edAddBlob(blob,{name:'Take '+n,at,off:EDX.lat}); }catch(e){ toast('Couldn\'t read the recording: '+(e.message||e),'bad'); } edMsg(''); };
+  rec.start(250); document.getElementById('edRec')?.classList.add('on'); edPlay(); }
+function edRecStop(quiet){ if(!EDX.rec) return; const r=EDX.rec; EDX.rec=null; try{ r.rec.state!=='inactive'&&r.rec.stop(); }catch(e){} document.getElementById('edRec')?.classList.remove('on'); if(EDX.playing) edStop(true); }
+
+/* ---------- bounce ---------- */
+async function edRender(){ const len=edEnd()+.4; if(len<.5) throw new Error('Nothing to bounce yet'); const sr=44100, oc=new OfflineAudioContext(2,Math.ceil(len*sr),sr); const m=oc.createGain(); m.connect(oc.destination); edGraph(oc,m,0,0); const r=await oc.startRendering();
+  const L=r.getChannelData(0), R=r.getChannelData(1); let pk=0; for(let i=0;i<L.length;i++) pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i])); if(pk>.98){ const g=.98/pk; for(let i=0;i<L.length;i++){ L[i]*=g; R[i]*=g; } } return {L,R,sr}; }
+function edWav(L,R,sr){ const n=L.length, b=new ArrayBuffer(44+n*4), v=new DataView(b), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); }; w(0,'RIFF'); v.setUint32(4,36+n*4,true); w(8,'WAVEfmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,2,true); v.setUint32(24,sr,true); v.setUint32(28,sr*4,true); v.setUint16(32,4,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*4,true);
+  let o=44; for(let i=0;i<n;i++){ for(const a of [L,R]){ const x=Math.max(-1,Math.min(1,a[i])); v.setInt16(o,x<0?x*32768:x*32767,true); o+=2; } } return new Blob([b],{type:'audio/wav'}); }
+async function edBounce(kind){ edStop(); try{ edMsg('Mixing…'); const {L,R,sr}=await edRender(); const name=(EDX.p.name||'Episode').trim();
+    if(kind==='wav'){ hgDl(name.replace(/[^\w .'-]/g,'').slice(0,60)+'.wav',edWav(L,R,sr)); edMsg(''); return; }
+    const show=EDX.p.show&&RD.lib.shows[EDX.p.show]; if(!show||show.del){ edMsg(''); toast('Pick which show it goes on (top bar) first','bad'); document.getElementById('edShow')?.focus(); return; }
+    const mp3=await rdEncode([L,R],sr,128,p=>edMsg(`Making the MP3… ${Math.round(p*100)}%`)); await rdAdd('ep',mp3,{title:name,show:show.id,src:'edit'}); edMsg(''); toast(`📻 "${name}" is on ${show.name} now`,'good'); }
+  catch(e){ edMsg(''); toast('⚠️ '+(e.message||e),'bad'); } }
+
+/* ---------- buttons, sliders, add menu ---------- */
+async function edClick(e){ const t=e.target, g=a=>t.closest(`[${a}]`)?.getAttribute(a); const P=document.getElementById('edPop');
+  const tr=id=>EDX.p.tracks.find(x=>x.id===id);
+  const m=g('data-edm'); if(m){ const x=tr(m); x.mute=x.mute?0:1; edMixLive(); edSave(); return edPaint(); }
+  const s=g('data-eds'); if(s){ const x=tr(s); x.solo=x.solo?0:1; edMixLive(); edSave(); return edPaint(); }
+  const xx=g('data-edx'); if(xx){ const x=tr(xx); if(x.clips.length&&!confirm(`Delete "${x.name}" and its clips?`)) return; edSnap(); EDX.p.tracks=EDX.p.tracks.filter(k=>k.id!==xx); edSave(); if(EDX.playing) edPlay(true); return edPaint(); }
+  const fx=g('data-edfx'); if(fx){ const x=tr(fx), f=x.fx, r=t.getBoundingClientRect(); P.hidden=false; P.style.left=Math.min(innerWidth-270,r.left)+'px'; P.style.top=(r.bottom+6)+'px';
+    P.innerHTML=`<b>✨ ${esc(x.name)}</b>${[['rev','Reverb',0,1,.01],['lo','Bass',-12,12,.5],['mid','Mids',-12,12,.5],['hi','Treble',-12,12,.5]].map(([k,l,a,b,st])=>`<label>${l}<input type="range" min="${a}" max="${b}" step="${st}" value="${f[k]||0}" data-edfxk="${k}" data-tr="${esc(x.id)}"><small>${k==='rev'?Math.round((f[k]||0)*100)+'%':(f[k]>0?'+':'')+(f[k]||0)+' dB'}</small></label>`).join('')}
+      <label class="ck"><input type="checkbox" data-edfxk="radio" data-tr="${esc(x.id)}" ${f.radio?'checked':''}> 📻 Old radio / phone sound</label><button class="edx-b" data-ed="popx">Done</button>`; return; }
+  const sfx=g('data-edsfx'); if(sfx){ P.hidden=true; return edAddSound(sfx); }
+  const a=g('data-ed'); if(!a) return;
+  if(a==='close') return edClose(); if(a==='play') return EDX.playing?edStop():edPlay(); if(a==='home'){ EDX.ph=0; edPh(); if(EDX.playing) edPlay(true); return; } if(a==='rec') return edRec();
+  if(a==='undo') return edUndo(false); if(a==='redo') return edUndo(true); if(a==='split') return edSplit(); if(a==='dup') return edDup(); if(a==='del') return edDelSel();
+  if(a==='addtrack'){ edSnap(); edNewTrack(); edSave(); return edPaint(); } if(a==='popx'){ P.hidden=true; return edPaint(); }
+  if(a==='bounce') return edBounce('show'); if(a==='wav') return edBounce('wav');
+  if(a==='add'){ const r=t.getBoundingClientRect(); P.hidden=false; P.style.left=Math.max(8,Math.min(innerWidth-270,r.left-120))+'px'; P.style.top=(r.bottom+6)+'px';
+    P.innerHTML=`<b>➕ Add at the playhead</b><label class="edx-b wide">⬆ Audio file(s)<input type="file" accept="audio/*" multiple data-edup hidden></label><small>Sound effects</small><div class="edx-pg">${IMP_SFX.map(([n,e,l])=>`<button data-edsfx="fx:${n}">${e} ${esc(l)}</button>`).join('')}<button data-edsfx="ring">☎️ Phone ring</button></div>
+      <small>Music beds (loop them with ⧉)</small><div class="edx-pg">${IMP_MUSIC.filter(m=>m[0]!=='none').map(([n,l])=>`<button data-edsfx="mus:${n}">${esc(l)}</button>`).join('')}<button data-edsfx="jin:in">🎺 Podcast intro</button><button data-edsfx="jin:out">🎺 Outro</button></div>
+      <small>Station IDs</small><div class="edx-pg">${rdStations().map(s=>`<button data-edsfx="sid:${esc(s.id)}">📻 ${esc(s.name)}</button>`).join('')}</div><button class="edx-b" data-ed="popx">Close</button>`; return; }
+  if(a==='set'){ const r=t.getBoundingClientRect(); P.hidden=false; P.style.left=Math.max(8,r.left-200)+'px'; P.style.top=(r.bottom+6)+'px';
+    P.innerHTML=`<b>⚙️ Recording</b><label>Line up new takes<input type="range" min="0" max=".4" step=".01" value="${EDX.lat}" data-edlat><small>${Math.round(EDX.lat*1000)} ms</small></label><p class="edx-small">If your new takes come in a little late compared to what you were playing along with, slide this right. Wear headphones when you record over other tracks.</p><button class="edx-b" data-ed="popx">Done</button>`; return; } }
+async function edAddSound(k){ edMsg('Making the sound…'); try{ let a; const [type,n]=k.split(':');
+    if(type==='fx') a=await impSfx(n); else if(type==='mus') a=await impLoop(n); else if(type==='jin') a=await impJingle(n==='out'); else if(type==='ring'){ const b=await rdRingBlob(); edMsg(''); return edToTrack(b,'Sound effects'); } else if(type==='sid'){ const b=await rdJingle(n,0); edMsg(''); return edToTrack(b,'Station IDs'); }
+    const blob=new Blob([impWav(a,44100)],{type:'audio/wav'}); await edToTrack(blob,type==='mus'||type==='jin'?'Music':'Sound effects'); }catch(e){ toast('⚠️ '+(e.message||e),'bad'); } edMsg(''); }
+async function edToTrack(blob,name){ let t=EDX.p.tracks.find(x=>x.name===name); const at=EDX.ph; if(t&&t.clips.some(c=>at<c.t+c.len&&at+.1>c.t)) t=null; await edAddBlob(blob,{track:t||undefined,name,at}); }
+async function edInput(e){ const t=e.target, tr=id=>EDX.p.tracks.find(x=>x.id===id);
+  if(t.id==='edName'){ EDX.p.name=t.value.slice(0,80); return edSave(); } if(t.id==='edShow'){ EDX.p.show=t.value||null; return edSave(); }
+  if(t.id==='edZoom'){ const M=document.getElementById('edMain'), mid=(M.scrollLeft+M.clientWidth/2-edHW())/EDX.zoom; EDX.zoom=+t.value; edPaint(); M.scrollLeft=mid*EDX.zoom-M.clientWidth/2+edHW(); return; }
+  if(t.dataset.tn&&e.type==='change'){ tr(t.dataset.tn).name=t.value.slice(0,30)||'Track'; return edSave(); }
+  if(t.dataset.edv){ tr(t.dataset.edv).vol=+t.value; edMixLive(); return edSave(); } if(t.dataset.edp){ tr(t.dataset.edp).pan=+t.value; edMixLive(); return edSave(); }
+  if(t.dataset.edfxk){ const x=tr(t.dataset.tr), k=t.dataset.edfxk; x.fx[k]=t.type==='checkbox'?(t.checked?1:0):+t.value; const sm=t.nextElementSibling; if(sm&&sm.tagName==='SMALL') sm.textContent=k==='rev'?Math.round(x.fx[k]*100)+'%':(x.fx[k]>0?'+':'')+x.fx[k]+' dB'; edMixLive(); return edSave(); }
+  if(t.dataset.edlat!=null){ EDX.lat=+t.value; njLsS('nenjac.edLat',EDX.lat); t.nextElementSibling.textContent=Math.round(EDX.lat*1000)+' ms'; return; }
+  if(t.hasAttribute('data-edup')&&e.type==='change'){ document.getElementById('edPop').hidden=true; for(const f of t.files){ edMsg('Adding '+f.name+'…'); try{ await edAddBlob(f,{name:f.name.replace(/\.[a-z0-9]+$/i,'').slice(0,30)}); }catch(x){ toast(`Couldn't read ${f.name}`,'bad'); } } edMsg(''); } }
+document.addEventListener('dragover',e=>{ if(edOpenNow()&&e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
+document.addEventListener('drop',async e=>{ if(!edOpenNow()||!e.dataTransfer?.files?.length) return; e.preventDefault(); for(const f of e.dataTransfer.files){ if(!/^audio|video/.test(f.type)&&!/\.(mp3|wav|m4a|ogg|flac|aac|webm)$/i.test(f.name)) continue; edMsg('Adding '+f.name+'…'); try{ await edAddBlob(f,{name:f.name.replace(/\.[a-z0-9]+$/i,'').slice(0,30)}); }catch(x){ toast(`Couldn't read ${f.name}`,'bad'); } } edMsg(''); });
+
+/* ===================================================================
+   [Writer 2.7] phone side of Nenjac 6.7: 📻 Nenjac Radio
+   =================================================================== */
+['radio'].forEach(k=>{ if(!MISC.includes(k)) MISC.push(k); });
+{ const _busy=NJP.busy; Object.assign(NJP,{radio:()=>wm('radio',{}),
+  busy:()=>{ try{ if(_busy&&_busy()) return true; if(RDP.on&&RDP.a&&!RDP.a.paused) return true; if(EDX.playing||EDX.rec||document.getElementById('njEd')) return true; if(RR.rec) return true; }catch(e){} return false; }}); }
+{ const _p=PAGES.scripts; PAGES.scripts=function(){ const P=_p.apply(this,arguments); try{ (P.el.querySelector('.wx-hgb')||P.el.querySelector('#wxAim')||P.el.querySelector('.hero .row1 .gear'))?.insertAdjacentHTML('beforebegin','<button class="gear wx-rdb" data-wxrd="1" aria-label="Nenjac Radio">📻</button>'); }catch(e){} return P; }; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-wxrd]')){ tap(); rdOpen(); } });
+{ const _o=openSettings; openSettings=function(){ _o.apply(this,arguments); const b=$('#sheet .body'); if(!b) return;
+  b.insertAdjacentHTML('beforeend',`<div class="sec">New in 2.7</div><div class="list">${[['listen','📻','Nenjac Radio','tune in, live or on demand'],['call','☎️','Call the station','record a caller'],['shows','🎙','Show maker','upload or record episodes'],['ed','🎚','Audio editor','tracks, record, effects']].map(([k,e,n,d])=>`<button class="w2-it" data-st67="${k}"><span>${e}</span><b class="grow">${n}</b><small>${d}</small></button>`).join('')}</div>`);
+  b.addEventListener('click',e=>{ const k=e.target.closest('[data-st67]')?.dataset.st67; if(!k) return; tap(); closeSheet(); if(k==='ed') edOpen(null,{}); else rdOpen(k); }); }; }
+setTimeout(()=>{ if(!PREF.seen27&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.7: 📻 Nenjac Radio (up top on Scripts). Tune in, call the station, record episodes. Improv lines are backed up on every phone now too.',''); PREF.seen27=PREF.seen27||!CFG; savePrefs(); },6400);
 
 /* ---------- refresh after sync ---------- */
 function refreshAll(changed){ for(const p of NAV.stack){ if(p.kind==='script'){ if(changed.has('scripts')||changed.has('notes')||changed.has('chars')){ if(!byId('scripts',p.arg)){ if(topPage()===p){ toast('This script was deleted on another device','bad'); pop(); } continue; } p.refresh?.(); } continue; } p.refresh?.(); } renderSyncPill(); }
