@@ -515,6 +515,40 @@ button.w2-it{width:100%;text-align:left;cursor:pointer}.list .w2-it{border-width
 .wb-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:12px}.wb-meta span{font-weight:700;color:var(--muted)}.wb-meta i{margin-left:auto;color:var(--muted)}
 .idea-in .vr-btn.rec{border-color:#e03131}
 .nj64m .btn{min-height:34px}
+/* ===== [6.5] shared: AIM bits, The Wall, nudge shake ===== */
+@keyframes njShake{0%,100%{transform:translate(0,0)}10%{transform:translate(-14px,6px)}20%{transform:translate(12px,-8px)}30%{transform:translate(-10px,-6px)}40%{transform:translate(14px,8px)}50%{transform:translate(-12px,4px)}60%{transform:translate(10px,-10px)}70%{transform:translate(-8px,8px)}80%{transform:translate(6px,-4px)}90%{transform:translate(-4px,2px)}}
+body.nj-shake{animation:njShake .7s linear}
+.aim-m{margin:3px 0;line-height:1.35;word-wrap:break-word;font-size:14px}.aim-m b.me{color:#e00}.aim-m b.them{color:#00e}.aim-t{color:#888;font-size:11px}
+.aim-sys{margin:6px 0;color:#555;font-style:italic;font-size:13px}.aim-sys.warn{color:#b00}
+.aim-auto{margin:4px 0;color:#444;font-size:13px;background:#fffbe0;border-left:3px solid #f5c400;padding:3px 6px}
+.aim-day{text-align:center;color:#888;font-size:11px;margin:10px 0 4px;border-top:1px solid #ddd;padding-top:4px}
+.aim-emo{height:22px;width:22px;object-fit:contain;vertical-align:-5px}
+.aim-emop{max-height:220px;overflow:auto;padding:4px}.aim-emo-h{font:700 11px Tahoma,Arial,sans-serif;color:#555;text-transform:capitalize;margin:6px 0 2px}
+.aim-emo-row{display:flex;flex-wrap:wrap;gap:2px}.aim-emo-row button{width:40px;height:40px;border:1px solid transparent;background:#fff;border-radius:4px;cursor:pointer;font-size:20px;padding:2px}.aim-emo-row button:hover{border-color:#316ac5;background:#e8f0ff}.aim-emo-row img{width:100%;height:100%;object-fit:contain}
+/* the wall */
+.njw{position:fixed;inset:0;z-index:9300;display:flex;flex-direction:column;background:#2b1d10;font-family:system-ui,sans-serif}
+.njw-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#3b2716;color:#fff;border-bottom:3px solid #1d1209}.njw-bar b{font-size:16px}.njw-bar .grow{flex:1}
+.njw-bar button,.njw-btn{background:#5c3d22;color:#fff;border:1px solid #7a5432;border-radius:9px;padding:6px 10px;font:700 13px system-ui;cursor:pointer}.njw-who{font-size:12px;color:#d9c3a5}
+.njw-view{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
+.njw-board{position:absolute;left:0;top:0;transform-origin:0 0;background:radial-gradient(circle at 20% 30%,rgba(0,0,0,.08) 0 2px,transparent 3px) 0 0/23px 23px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.07) 0 1.5px,transparent 2.5px) 0 0/17px 17px,linear-gradient(135deg,#c89b67,#b5854f 50%,#c69863);box-shadow:inset 0 0 0 18px #7a4f2a,inset 0 0 40px rgba(0,0,0,.4)}
+.njw-it{position:absolute;box-shadow:3px 6px 14px rgba(0,0,0,.35);cursor:grab;user-select:none;-webkit-user-select:none}.njw-it.sel{outline:4px solid #4dabf7;outline-offset:4px}
+.njw-pin{position:absolute;top:-10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c92a2a 60%,#7a0b0b);box-shadow:1px 3px 4px rgba(0,0,0,.5);z-index:2}
+.njw-by{position:absolute;right:6px;bottom:4px;font:700 11px system-ui;opacity:.45;font-style:normal}
+.njw-it.k-note{padding:22px 16px 22px;min-height:150px}.njw-note{font:600 22px/1.3 "Comic Sans MS","Comic Neue","Marker Felt",cursive;color:#222;white-space:pre-wrap;word-wrap:break-word;min-height:80px;outline:none}
+.njw-it.k-text{background:transparent;box-shadow:none}.njw-text{font:900 54px/1.05 "Marker Felt","Comic Sans MS",cursive;white-space:pre-wrap;outline:none;text-shadow:0 2px 0 rgba(255,255,255,.4)}
+.njw-it.k-face{background:transparent;box-shadow:none}.njw-it.k-face img{width:100%;display:block;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.45))}
+.njw-it.k-img{background:#fff;padding:10px 10px 34px}.njw-it.k-img img{width:100%;display:block;pointer-events:none}
+.njw-it.k-link{background:#fff;padding:16px;border-radius:6px}.njw-link{display:flex;flex-direction:column;gap:4px;color:#1c4fa0;text-decoration:none;font-size:18px}.njw-link small{color:#777;font-size:12px;word-break:break-all}
+.njw-sel{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:5}.njw-sel i{width:22px;height:22px;border-radius:50%;border:2px solid #0002;cursor:pointer;display:inline-block}.njw-sel button{border:1px solid #ddd;background:#f5f5f5;border-radius:8px;padding:4px 8px;cursor:pointer;font-size:15px}.njw-sel small{color:#888}
+.njw-pick{position:absolute;right:10px;top:60px;width:min(380px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:#fff;border-radius:14px;padding:10px;z-index:6;box-shadow:0 8px 30px rgba(0,0,0,.45)}.njw-pick-h{display:flex;justify-content:space-between;margin-bottom:6px}.njw-pick-h button{border:0;background:none;cursor:pointer;font-size:16px}
+.njw-pick-row{display:flex;flex-wrap:wrap;gap:4px}.njw-pick-row button{width:64px;height:64px;border:1px solid #eee;background:#fafafa;border-radius:8px;cursor:pointer;padding:2px}.njw-pick-row img{width:100%;height:100%;object-fit:contain}
+@media (max-width:640px){.njw-bar button,.njw-btn{padding:6px 8px;font-size:12px}.njw-who{display:none}}
+/* ===== [Writer 2.5] ===== */
+.wx-aimb{position:relative}.wx-aimb.has::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;background:#e03131;color:#fff;border-radius:999px;font:800 11px system-ui;padding:1px 5px}
+.wx-aim{display:flex;flex-direction:column}.wx-aim-bud{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:13px}.wx-aim-bud span{padding:4px 10px;border-radius:999px;background:var(--card2);border:1.5px solid var(--line);color:var(--muted)}.wx-aim-bud span.on{color:var(--ink);border-color:#2fbf71}.wx-aim-bud small{opacity:.7}
+.wx-aim-msgs{height:46vh;overflow:auto;background:#fff;color:#000;border:1.5px solid #7f9db9;border-radius:10px;padding:8px 10px;font-family:Arial,sans-serif}
+.wx-aim-in{display:flex;gap:6px;align-items:flex-end;margin-top:8px}.wx-aim-in textarea{flex:1;min-height:40px;max-height:120px}
+.wx-aim .aim-emo-host{margin-top:6px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -765,7 +799,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=t=>{ if(!t) return ''; const d=(Date.now()-t)/1000; if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago'; if(d<86400*7) return Math.floor(d/86400)+'d ago'; return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const APP_VER='2.4';
+const APP_VER='2.5';
 Object.assign(GROUPS,{'Main Cast':'#4a86e8','Side Characters':'#e69138','Background Cast':'#9aa3b2','Real Life':'#c2255c','Classic Nenjac':'#a1887f','Fusions':'#cc5de8'});
 const PREF=Object.assign({view:'chat',alt:true,hints:true,fs:17,theme:'auto'},lsGet('nwriter.prefs',{}));
 function savePrefs(){ lsSet('nwriter.prefs',PREF); }
@@ -2799,6 +2833,162 @@ function wxBits(){ const L=njBitList(WXB.tab,WXB.q), inEd=!!$('#cTa');
   b.addEventListener('click',e=>{ const k=e.target.closest('[data-st64]')?.dataset.st64; if(!k) return; tap(); if(k==='status') return njStatusOpen(); if(k==='dev') return njDevicesOpen(); if(k==='bits') return wxBits(); if(k==='prm'){ closeSheet(); return prmOpen(); } if(k==='new') return wn64Sheet(); }); }; }
 function wn64Sheet(){ openSheet('🆕 New in Writer 2.4',`<div class="w2-wn">${[['🎙','Hold to talk','On the Ideas tab: hold 🎙, ramble, let go. It keeps the audio and writes a rough transcript you can fix.'],['🚩','@ flags','When you leave a note on a line, tap 🚩 @Noah and it lands in his "For me" inbox and pings him.'],['🃏','Bit bank','Loose jokes, shared or private. In a script: ⋯ → Bit bank → Use it.'],['📜','Teleprompter','⋯ → Teleprompter: big scrolling lines for recording. Pick a character, or paste anything.'],['🟢','Status','Tap the strip on the Scripts tab to see what Noah is up to and set yours.'],['📱','Devices + auto-update','⚙ → Devices shows every phone and computer and its version. Old versions reload themselves when you are not typing.'],['⌨️','Keyboard clack','Hear the other writer typing when you write together live.']].map(([e,t,d])=>`<div class="w2-wni"><span>${e}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`); }
 setTimeout(()=>{ if(!PREF.seen24&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.4: hold-to-talk ideas, @ flags, bit bank, teleprompter. ⚙ → What\'s new',''); PREF.seen24=PREF.seen24||!CFG; savePrefs(); },3800);
+
+/* ===================================================================
+   [6.5] shared by the Creator and the phone Writer:
+   🏃 Nenjac AIM (buddy list, IMs, away messages, emoticons, nudge, warn)
+   📌 The Wall (one big shared corkboard, live)
+   Each app adds to NJP: im(), wall(), kitFaces() → Promise<[{p,src,stem,char}]>, kitSrc(p), imUI().
+   =================================================================== */
+const njLsG=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
+const njLsS=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+const IM={seen:njLsG('nenjac.imSeen',0),unread:0,autos:[],online:null,st:njLsG('nenjac.imStyle',{c:'#000080',b:false,f:'Arial'}),snd:njLsG('nenjac.imSnd',true),faces:null};
+function imBox(){ const I=NJP.im(); if(!I.m||typeof I.m!=='object') I.m={}; if(!I.warn||typeof I.warn!=='object') I.warn={}; return I.m; }
+function imList(){ return Object.values(imBox()).filter(m=>m&&m.id).sort((a,b)=>a.at-b.at); }
+function imMe(){ return njSlug(NJP.me()||''); }
+function imPrune(){ const L=imList(); if(L.length>400){ const B=imBox(); L.slice(0,L.length-400).forEach(m=>delete B[m.id]); } }
+function imSend(text,o={}){ const me=NJP.me(); if(!me){ toast('Set your name first (⚙ Settings)','bad'); return null; } text=String(text||'').trim(); if(!text&&!o.nudge&&!o.warn) return null;
+  const m={id:uid(),from:imMe(),name:me,text:text.slice(0,2000),at:Date.now(),st:{...IM.st},...o}; imBox()[m.id]=m; imPrune(); IM.seen=m.at; njLsS('nenjac.imSeen',IM.seen); NJP.save(); try{ lvSend({k:'im',m}); }catch(e){}
+  imSound(o.nudge?'nudge':'send'); imAway(); imPing(m); NJP.imUI&&NJP.imUI(); return m; }
+function imPing(m){ const live=new Set(Object.values(LV.others||{}).filter(o=>Date.now()-o.seen<45e3).map(o=>njSlug(o.name)));
+  njPing('im',{title:m.nudge?`🔔 ${m.name} nudged you!`:`🏃 ${m.name}: ${String(m.text).replace(/:[a-z0-9_]+:/g,'🙂').slice(0,80)}`,msg:m.nudge?'Get on AIM 👀':'New IM on Nenjac AIM',tags:['speech_balloon'],key:'im',skip:[...live],click:typeof njAppLink==='function'?njAppLink():undefined}); }
+/* AIM away messages: talk to someone who has a status set and you get their auto response */
+function imAway(){ const now=Date.now(); njOthers().forEach(([k,p])=>{ const s=njStatusOf(k); if(!s.custom) return; const last=IM.autos.filter(a=>a.from===k).pop(); if(last&&now-last.at<10*60e3) return; IM.autos.push({id:'auto'+now+k,from:k,name:p.name,text:`${s.ico} ${s.text}`,at:now+1,auto:true}); }); }
+function imRecv(m,live){ if(!m||!m.id) return; const B=imBox(); if(B[m.id]) return; B[m.id]=m; imPrune(); if(live) NJP.save(); if(m.from===imMe()) return;
+  if(Date.now()-m.at<10*60e3){ IM.unread++; imSound(m.nudge?'nudge':'recv'); if(m.nudge&&Date.now()-m.at<2*60e3) njShake(); if(m.warn&&m.warn===imMe()) toast(`⚠️ ${esc(m.name)} warned you!`,'bad'); }
+  NJP.imUI&&NJP.imUI(true,m); }
+function imCatchUp(){ const me=imMe(); imList().forEach(m=>{ if(m.from!==me&&m.at>IM.seen&&!IM._n?.has(m.id)){ (IM._n=IM._n||new Set()).add(m.id); if(Date.now()-m.at<10*60e3){ IM.unread++; imSound(m.nudge?'nudge':'recv'); if(m.nudge&&Date.now()-m.at<2*60e3) njShake(); } } }); NJP.imUI&&NJP.imUI(); }
+function imMarkRead(){ const L=imList(); IM.seen=Math.max(IM.seen,L.length?L[L.length-1].at:0); IM.unread=0; njLsS('nenjac.imSeen',IM.seen); }
+LV.msg.push((peer,m)=>{ if(m.k==='im') imRecv(m.m,true); if(m.k==='wall') wallRecv(m); });
+/* buddies sign on / off: the door sounds */
+LV.listeners.push(()=>{ const now=Date.now(), on=new Set(Object.values(LV.others||{}).filter(o=>now-o.seen<45e3&&o.name).map(o=>njSlug(o.name))); if(IM.online){ for(const k of on) if(!IM.online.has(k)) imSound('open'); for(const k of IM.online) if(!on.has(k)) imSound('close'); } IM.online=on; NJP.imUI&&NJP.imUI(); });
+function imBuddies(){ const me=imMe(), P=njLive().people||{}, now=Date.now(); return Object.entries(P).filter(([k,p])=>p&&p.name&&k!==me).map(([k,p])=>{ const s=njStatusOf(k); return {k,name:p.name,on:!!(IM.online&&IM.online.has(k))||s.live,away:!!s.custom,st:s,warn:(NJP.im().warn||{})[k]||0}; }).sort((a,b)=>(b.on-a.on)||a.name.localeCompare(b.name)); }
+function imWarn(k){ const I=NJP.im(); I.warn=I.warn||{}; I.warn[k]=Math.min(100,(I.warn[k]||0)+10); const b=imBuddies().find(x=>x.k===k); imSend(`warned ${b?.name||k}. Warning level is now ${I.warn[k]}%.`,{warn:k}); }
+/* ---------- formatting + emoticons ---------- */
+const IM_EMO=[[":'(",'😢'],['>:O','😠'],[':-O','😮'],[':O','😮'],['O:)','😇'],[':-)','🙂'],[':)','🙂'],[':-(','🙁'],[':(','🙁'],[';-)','😉'],[';)','😉'],[':D','😃'],[':P','😛'],[':p','😛'],['B)','😎'],['<3','❤️'],[':-/','😕'],[':$','😳'],[':X','🤐']];
+function imFaceSrc(stem){ const f=(IM.faces||[]).find(x=>x.stem===stem); return f?f.src:null; }
+function imFmt(t){ let h=esc(t); IM_EMO.forEach(([k,e])=>{ const ek=esc(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); h=h.replace(new RegExp('(^|\\s)'+ek+'(?=\\s|$)','g'),'$1'+e); });
+  h=h.replace(/:([a-z0-9_]{2,40}):/g,(m,s)=>{ const u=imFaceSrc(s); return u?`<img class="aim-emo" src="${esc(u)}" alt=":${s}:" title=":${s}:">`:m; });
+  return h.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>'); }
+const imTime=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});
+function imMsgsHTML(){ const me=imMe(), L=imList().concat(IM.autos).sort((a,b)=>a.at-b.at).slice(-200); let lastDay='';
+  return L.map(m=>{ const day=new Date(m.at).toDateString(), sep=day!==lastDay?`<div class="aim-day">${new Date(m.at).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})}</div>`:''; lastDay=day; const mine=m.from===me;
+    if(m.auto) return sep+`<div class="aim-auto"><b>Auto response from ${esc(m.name)}:</b> ${esc(m.text)}</div>`;
+    if(m.nudge) return sep+`<div class="aim-sys">🔔 <b>${esc(m.name)}</b> sent a nudge!</div>`;
+    if(m.warn) return sep+`<div class="aim-sys warn">⚠️ <b>${esc(m.name)}</b> ${esc(m.text)}</div>`;
+    const st=m.st||{}; return sep+`<div class="aim-m"><b class="${mine?'me':'them'}">${esc(m.name)}</b> <span class="aim-t">(${imTime(m.at)})</span>: <span style="color:${esc(st.c||'#000')};font-family:${esc(st.f||'Arial')};${st.b?'font-weight:700':''}">${imFmt(m.text)}</span></div>`; }).join('')||'<div class="aim-sys">No messages yet. Say something dumb.</div>'; }
+async function imLoadFaces(){ if(IM.faces) return IM.faces; try{ IM.faces=await NJP.kitFaces(); }catch(e){ IM.faces=[]; } return IM.faces; }
+function imEmoPicker(onPick,host){ imLoadFaces().then(F=>{ const by={}; F.forEach(f=>(by[f.char]=by[f.char]||[]).push(f)); const classic=IM_EMO.filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i);
+  host.innerHTML=`<div class="aim-emop"><div class="aim-emo-row">${classic.map(([k,e])=>`<button data-emo="${esc(k)}" title="${esc(k)}">${e}</button>`).join('')}</div>${Object.entries(by).map(([c,L])=>`<div class="aim-emo-h">${esc(c)}</div><div class="aim-emo-row">${L.map(f=>`<button data-emo=":${esc(f.stem)}:" title=":${esc(f.stem)}:"><img src="${esc(f.src)}" loading="lazy" alt=""></button>`).join('')}</div>`).join('')}</div>`;
+  host.onclick=e=>{ const b=e.target.closest('[data-emo]'); if(b) onPick(b.dataset.emo); }; }); }
+/* ---------- sounds: door open/close, IM in/out, nudge ---------- */
+let IMA=null; function imCtx(){ try{ IMA=IMA||new (window.AudioContext||window.webkitAudioContext)(); if(IMA.state==='suspended') IMA.resume().catch(()=>{}); }catch(e){} return IMA; }
+function imTone(c,{f0,f1,t=0,d=.12,type='sine',g=.12}){ const o=c.createOscillator(), a=c.createGain(), now=c.currentTime+t; o.type=type; o.frequency.setValueAtTime(f0,now); o.frequency.exponentialRampToValueAtTime(f1||f0,now+d); a.gain.setValueAtTime(0,now); a.gain.linearRampToValueAtTime(g,now+.01); a.gain.exponentialRampToValueAtTime(.0005,now+d); o.connect(a).connect(c.destination); o.start(now); o.stop(now+d+.02); }
+function imNoise(c,{t=0,d=.15,f=800,q=1,g=.25,type='lowpass'}){ const n=Math.floor(c.sampleRate*d), b=c.createBuffer(1,n,c.sampleRate), x=b.getChannelData(0); for(let i=0;i<n;i++) x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3); const s=c.createBufferSource(); s.buffer=b; const fl=c.createBiquadFilter(); fl.type=type; fl.frequency.value=f; fl.Q.value=q; const a=c.createGain(); a.gain.value=g; s.connect(fl).connect(a).connect(c.destination); s.start(c.currentTime+t); }
+function imSound(k){ if(!IM.snd) return; const c=imCtx(); if(!c||c.state!=='running') return;
+  if(k==='recv'){ imTone(c,{f0:520,f1:980,d:.11,g:.13}); imTone(c,{f0:780,f1:1180,t:.1,d:.13,g:.11}); }
+  if(k==='send'){ imTone(c,{f0:700,f1:1400,d:.07,g:.06,type:'triangle'}); }
+  if(k==='open'){ const o=c.createOscillator(), a=c.createGain(), fl=c.createBiquadFilter(), lfo=c.createOscillator(), lg=c.createGain(), now=c.currentTime; o.type='sawtooth'; o.frequency.setValueAtTime(180,now); o.frequency.linearRampToValueAtTime(420,now+.55); lfo.frequency.value=28; lg.gain.value=40; lfo.connect(lg).connect(o.frequency); fl.type='bandpass'; fl.frequency.value=900; fl.Q.value=4; a.gain.setValueAtTime(0,now); a.gain.linearRampToValueAtTime(.07,now+.08); a.gain.linearRampToValueAtTime(0,now+.6); o.connect(fl).connect(a).connect(c.destination); o.start(now); lfo.start(now); o.stop(now+.62); lfo.stop(now+.62); imNoise(c,{t:.6,d:.08,f:2500,type:'bandpass',q:2,g:.2}); }
+  if(k==='close'){ imNoise(c,{d:.05,f:3000,type:'bandpass',q:2,g:.2}); imNoise(c,{t:.05,d:.3,f:180,g:.6}); imTone(c,{f0:90,f1:50,t:.05,d:.25,g:.25}); }
+  if(k==='nudge'){ for(let i=0;i<6;i++) imTone(c,{f0:180,f1:150,t:i*.07,d:.06,type:'square',g:.05}); } }
+function njShake(){ document.body.classList.remove('nj-shake'); void document.body.offsetWidth; document.body.classList.add('nj-shake'); setTimeout(()=>document.body.classList.remove('nj-shake'),900); try{ navigator.vibrate&&navigator.vibrate([120,60,120,60,200]); }catch(e){} }
+function imSetStyle(o){ Object.assign(IM.st,o); njLsS('nenjac.imStyle',IM.st); }
+
+/* ===================================================================
+   📌 THE WALL: one big corkboard you both drag stuff onto, live
+   =================================================================== */
+const WL={z:njLsG('nenjac.wallZ',.6),x:njLsG('nenjac.wallX',-40),y:njLsG('nenjac.wallY',-40),sel:null,drag:null,pan:null,pts:new Map(),lastSend:0};
+const WALL_W=4000, WALL_H=2600, WALL_COLS=['#fff27a','#ffb3c7','#a6e3ff','#b7f5a3','#e2c6ff','#ffd59e'];
+function wallBox(){ const W=NJP.wall(); if(!W.it||typeof W.it!=='object') W.it={}; return W.it; }
+function wallOpen(){ if(document.getElementById('njWall')) return; document.body.insertAdjacentHTML('beforeend',`<div id="njWall" class="njw"><div class="njw-bar"><b>📌 The Wall</b><span class="njw-who" id="njwWho"></span><span class="grow"></span>
+    <button data-wa="note">＋ 📝 Sticky</button><button data-wa="face">＋ 🎭 Face</button><label class="njw-btn">＋ 🖼 Picture<input type="file" accept="image/*" hidden id="njwPic"></label><button data-wa="link">＋ 🔗 Link</button><button data-wa="text">＋ 🅰 Text</button><button data-wa="zo">−</button><button data-wa="zi">＋</button><button data-wa="x">✕</button></div>
+    <div class="njw-view" id="njwView"><div class="njw-board" id="njwBoard" style="width:${WALL_W}px;height:${WALL_H}px"></div></div><div class="njw-sel" id="njwSel" hidden></div><div class="njw-pick" id="njwPick" hidden></div></div>`);
+  wallAll(); wallXf(); document.getElementById('njwPic').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const src=await wallShrink(f,900); wallAdd({k:'img',src,w:360,h:0}); e.target.value=''; }; imLoadFaces(); }
+function wallClose(){ document.getElementById('njWall')?.remove(); njLsS('nenjac.wallZ',WL.z); njLsS('nenjac.wallX',WL.x); njLsS('nenjac.wallY',WL.y); }
+function wallXf(){ const b=document.getElementById('njwBoard'); if(b) b.style.transform=`translate(${WL.x}px,${WL.y}px) scale(${WL.z})`; const w=document.getElementById('njwWho'); if(w){ const n=Object.keys(wallBox()).length; w.textContent=`${n} thing${n===1?'':'s'} · double-click anywhere for a sticky`; } }
+function wallAll(){ const b=document.getElementById('njwBoard'); if(!b) return; b.innerHTML=''; Object.values(wallBox()).filter(Boolean).sort((a,b)=>(a.z||0)-(b.z||0)).forEach(wallDraw); }
+function wallHTML(it){ const by=it.by?`<i class="njw-by">${esc(it.by)}</i>`:'';
+  if(it.k==='note') return `<div class="njw-note" contenteditable="false">${esc(it.text||'')}</div>${by}`;
+  if(it.k==='text') return `<div class="njw-text" contenteditable="false" style="color:${esc(it.c||'#111')}">${esc(it.text||'')}</div>${by}`;
+  if(it.k==='face') return `<img src="${esc(NJP.kitSrc(it.p)||'')}" alt="" draggable="false">${by}`;
+  if(it.k==='img') return `<img src="${it.src}" alt="" draggable="false">${by}`;
+  if(it.k==='link') return `<a class="njw-link" href="${esc(it.url)}" target="_blank" rel="noopener" draggable="false">🔗 <b>${esc(it.title||it.url)}</b><small>${esc(it.url)}</small></a>${by}`; return ''; }
+function wallDraw(it){ const b=document.getElementById('njwBoard'); if(!b||!it) return; let el=b.querySelector(`[data-wid="${CSS.escape(it.id)}"]`); if(!el){ el=document.createElement('div'); el.dataset.wid=it.id; b.appendChild(el); }
+  el.className='njw-it k-'+it.k+(WL.sel===it.id?' sel':''); el.style.cssText=`left:${it.x}px;top:${it.y}px;width:${it.w||220}px;${it.h?`height:${it.h}px;`:''}transform:rotate(${it.r||0}deg);z-index:${it.z||1};${it.k==='note'?`background:${it.c||WALL_COLS[0]};`:''}`;
+  if(el._v!==it.at){ el._v=it.at; if(!el.querySelector('[contenteditable="true"]')) el.innerHTML=`<i class="njw-pin"></i>`+wallHTML(it); } }
+function wallMaxZ(){ return Math.max(1,...Object.values(wallBox()).map(i=>i&&i.z||1)); }
+function wallCenter(){ const v=document.getElementById('njwView'); const r=v?v.getBoundingClientRect():{width:800,height:600}; return {x:Math.round((r.width/2-WL.x)/WL.z),y:Math.round((r.height/2-WL.y)/WL.z)}; }
+function wallAdd(o){ const c=o.x!=null?{x:o.x,y:o.y}:wallCenter(), it={id:uid(),x:c.x-((o.w||220)/2)+Math.round(Math.random()*60-30),y:c.y-90+Math.round(Math.random()*60-30),w:220,r:Math.round(Math.random()*8-4),z:wallMaxZ()+1,...o}; wallPut(it); WL.sel=it.id; wallSelUI(); if(it.k==='note'||it.k==='text') setTimeout(()=>wallEdit(it.id),60); return it; }
+function wallPut(it,{save=true,send=true}={}){ it.at=Date.now(); it.by=NJP.me()||it.by||''; wallBox()[it.id]=it; if(save) NJP.save(); if(send) try{ lvSend({k:'wall',it}); }catch(e){} wallDraw(it); wallXf(); }
+function wallDel(id){ delete wallBox()[id]; NJP.save(); try{ lvSend({k:'wall',del:id}); }catch(e){} document.querySelector(`#njwBoard [data-wid="${CSS.escape(id)}"]`)?.remove(); WL.sel=null; wallSelUI(); wallXf(); }
+function wallRecv(m){ const B=wallBox(); if(m.del){ delete B[m.del]; document.querySelector(`#njwBoard [data-wid="${CSS.escape(m.del)}"]`)?.remove(); return; } const it=m.it; if(!it||!it.id) return; const cur=B[it.id]; if(cur&&(cur.at||0)>(it.at||0)) return; B[it.id]=it; clearTimeout(WL.rs); WL.rs=setTimeout(()=>NJP.save(),1500); wallDraw(it); wallXf(); }
+function wallEdit(id){ const el=document.querySelector(`#njwBoard [data-wid="${CSS.escape(id)}"] [contenteditable]`); if(!el) return; el.contentEditable='true'; el.focus(); const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  el.onblur=()=>{ el.contentEditable='false'; const it=wallBox()[id]; if(!it) return; const t=el.innerText.trim(); if(!t&&it.k!=='img'){ return wallDel(id); } if(t!==it.text){ it.text=t; wallPut(it); } };
+  el.onkeydown=e=>{ if(e.key==='Escape'||(e.key==='Enter'&&(e.metaKey||e.ctrlKey))){ e.preventDefault(); el.blur(); } e.stopPropagation(); }; }
+function wallSelUI(){ const s=document.getElementById('njwSel'); if(!s) return; document.querySelectorAll('#njwBoard .njw-it.sel').forEach(x=>x.classList.remove('sel')); const it=WL.sel&&wallBox()[WL.sel]; if(!it){ s.hidden=true; return; }
+  document.querySelector(`#njwBoard [data-wid="${CSS.escape(it.id)}"]`)?.classList.add('sel'); s.hidden=false;
+  s.innerHTML=`${it.k==='note'?WALL_COLS.map(c=>`<i data-wc="${c}" style="background:${c}"></i>`).join(''):''}${it.k==='text'?['#111','#e03131','#1c7ed6','#2f9e44','#f08c00','#ffffff'].map(c=>`<i data-wc="${c}" style="background:${c}"></i>`).join(''):''}${['note','text'].includes(it.k)?'<button data-ws="edit">✏️</button>':''}<button data-ws="small">−</button><button data-ws="big">＋</button><button data-ws="tilt">↻</button><button data-ws="del">🗑</button><small>${esc(it.by||'')}</small>`; }
+document.addEventListener('click',e=>{ const W=e.target.closest('#njWall'); if(!W) return; const a=e.target.closest('[data-wa]')?.dataset.wa;
+  if(a==='x') return wallClose(); if(a==='zi'||a==='zo'){ const c=wallCenter(); WL.z=Math.max(.2,Math.min(2,WL.z*(a==='zi'?1.2:1/1.2))); const v=document.getElementById('njwView').getBoundingClientRect(); WL.x=v.width/2-c.x*WL.z; WL.y=v.height/2-c.y*WL.z; return wallXf(); }
+  if(a==='note') return wallAdd({k:'note',text:'',c:WALL_COLS[Math.floor(Math.random()*WALL_COLS.length)]}); if(a==='text') return wallAdd({k:'text',text:'',w:420,c:'#111'});
+  if(a==='link'){ const u=prompt('Paste a link'); if(!u) return; let url=u.trim(); if(!/^https?:\/\//i.test(url)) url='https://'+url; let title=url; try{ title=new URL(url).hostname.replace(/^www\./,''); }catch(_){} return wallAdd({k:'link',url,title,w:300}); }
+  if(a==='face'){ const P=document.getElementById('njwPick'); P.hidden=!P.hidden; if(!P.hidden) imLoadFaces().then(F=>{ const by={}; F.forEach(f=>(by[f.char]=by[f.char]||[]).push(f)); P.innerHTML=`<div class="njw-pick-h"><b>Drop a face on the wall</b><button data-wpx="1">✕</button></div>${Object.entries(by).map(([c,L])=>`<div class="aim-emo-h">${esc(c)}</div><div class="njw-pick-row">${L.map(f=>`<button data-wf="${esc(f.p)}"><img src="${esc(f.src)}" loading="lazy" alt=""></button>`).join('')}</div>`).join('')}`; }); return; }
+  const pf=e.target.closest('[data-wf]'); if(pf){ document.getElementById('njwPick').hidden=true; return wallAdd({k:'face',p:pf.dataset.wf,w:260}); } if(e.target.closest('[data-wpx]')){ document.getElementById('njwPick').hidden=true; return; }
+  const wc=e.target.closest('[data-wc]'); if(wc){ const it=wallBox()[WL.sel]; if(it){ it.c=wc.dataset.wc; wallPut(it); } return; }
+  const ws=e.target.closest('[data-ws]')?.dataset.ws; if(ws){ const it=wallBox()[WL.sel]; if(!it) return; if(ws==='del'){ if(confirm('Take it off the wall?')) wallDel(it.id); return; } if(ws==='edit') return wallEdit(it.id);
+    if(ws==='small'||ws==='big'){ it.w=Math.max(80,Math.min(1600,Math.round((it.w||220)*(ws==='big'?1.2:1/1.2)))); } if(ws==='tilt') it.r=((it.r||0)+5+15)%30-15; wallPut(it); return; } });
+document.addEventListener('dblclick',e=>{ if(!e.target.closest('#njwView')) return; const it=e.target.closest('.njw-it'); if(it){ const o=wallBox()[it.dataset.wid]; if(o&&['note','text'].includes(o.k)) wallEdit(o.id); return; } const v=document.getElementById('njwView').getBoundingClientRect(); wallAdd({k:'note',text:'',c:WALL_COLS[Math.floor(Math.random()*WALL_COLS.length)],x:Math.round((e.clientX-v.left-WL.x)/WL.z),y:Math.round((e.clientY-v.top-WL.y)/WL.z)+80}); });
+document.addEventListener('pointerdown',e=>{ const v=e.target.closest('#njwView'); if(!v||e.target.closest('[contenteditable="true"]')) return; WL.pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(WL.pts.size===2){ const [a,b]=[...WL.pts.values()]; WL.pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:WL.z,x:WL.x,y:WL.y,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2}; WL.drag=null; WL.pan=null; return; }
+  const el=e.target.closest('.njw-it'); if(el){ const it=wallBox()[el.dataset.wid]; if(!it) return; WL.sel=it.id; it.z=wallMaxZ()+1; el.style.zIndex=it.z; wallSelUI(); WL.drag={id:it.id,sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y,moved:false}; if(!e.target.closest('a')) e.preventDefault(); }
+  else { WL.sel=null; wallSelUI(); WL.pan={sx:e.clientX,sy:e.clientY,ox:WL.x,oy:WL.y}; } try{ v.setPointerCapture(e.pointerId); }catch(_){} });
+document.addEventListener('pointermove',e=>{ if(!document.getElementById('njWall')) return; if(WL.pts.has(e.pointerId)) WL.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(WL.pinch&&WL.pts.size===2){ const [a,b]=[...WL.pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), P=WL.pinch, z=Math.max(.2,Math.min(2,P.z*d/P.d)), v=document.getElementById('njwView').getBoundingClientRect(), bx=(P.cx-v.left-P.x)/P.z, by=(P.cy-v.top-P.y)/P.z; WL.z=z; WL.x=P.cx-v.left-bx*z; WL.y=P.cy-v.top-by*z; return wallXf(); }
+  if(WL.drag){ const D=WL.drag, it=wallBox()[D.id]; if(!it) return; const dx=(e.clientX-D.sx)/WL.z, dy=(e.clientY-D.sy)/WL.z; if(Math.abs(dx)+Math.abs(dy)>3) D.moved=true; if(!D.moved) return; it.x=Math.round(D.ox+dx); it.y=Math.round(D.oy+dy); const el=document.querySelector(`#njwBoard [data-wid="${CSS.escape(it.id)}"]`); if(el){ el.style.left=it.x+'px'; el.style.top=it.y+'px'; }
+    if(Date.now()-WL.lastSend>90){ WL.lastSend=Date.now(); try{ lvSend({k:'wall',it:{...it,at:Date.now()}}); }catch(_){} } return; }
+  if(WL.pan){ WL.x=WL.pan.ox+e.clientX-WL.pan.sx; WL.y=WL.pan.oy+e.clientY-WL.pan.sy; wallXf(); } });
+document.addEventListener('pointerup',e=>{ WL.pts.delete(e.pointerId); if(WL.pts.size<2) WL.pinch=null; if(WL.drag){ const D=WL.drag, it=wallBox()[D.id]; WL.drag=null; if(it&&D.moved) wallPut(it); else if(it&&!D.moved&&e.target.closest('a.njw-link')){} } if(WL.pan){ WL.pan=null; njLsS('nenjac.wallX',WL.x); njLsS('nenjac.wallY',WL.y); } });
+document.addEventListener('pointercancel',e=>{ WL.pts.delete(e.pointerId); WL.pinch=null; WL.drag=null; WL.pan=null; });
+document.addEventListener('click',e=>{ const a=e.target.closest('#njwBoard a.njw-link'); if(a&&WL._moved){ e.preventDefault(); } },true);
+document.addEventListener('wheel',e=>{ const v=e.target.closest('#njwView'); if(!v) return; e.preventDefault(); const r=v.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  if(e.ctrlKey||e.metaKey||Math.abs(e.deltaY)>=40&&!e.shiftKey&&!e.deltaX){ const bx=(mx-WL.x)/WL.z, by=(my-WL.y)/WL.z; WL.z=Math.max(.2,Math.min(2,WL.z*(e.deltaY<0?1.1:1/1.1))); WL.x=mx-bx*WL.z; WL.y=my-by*WL.z; } else { WL.x-=e.deltaX; WL.y-=e.deltaY; } wallXf(); },{passive:false});
+document.addEventListener('keydown',e=>{ if(!document.getElementById('njWall')||e.target.closest?.('[contenteditable="true"],input,textarea')) return; if(e.key==='Escape') return wallClose(); if((e.key==='Delete'||e.key==='Backspace')&&WL.sel){ e.preventDefault(); wallDel(WL.sel); } });
+document.addEventListener('paste',async e=>{ if(!document.getElementById('njWall')||e.target.closest?.('[contenteditable="true"],input,textarea')) return; const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type)); if(f){ e.preventDefault(); wallAdd({k:'img',src:await wallShrink(f,900),w:360}); return; } const t=e.clipboardData?.getData('text')||''; if(/^https?:\/\//.test(t.trim())){ e.preventDefault(); let title=t.trim(); try{ title=new URL(t.trim()).hostname.replace(/^www\./,''); }catch(_){} wallAdd({k:'link',url:t.trim(),title,w:300}); } else if(t.trim()){ e.preventDefault(); wallAdd({k:'note',text:t.trim().slice(0,500),c:WALL_COLS[0]}); } });
+function wallShrink(file,max){ return new Promise(res=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ const s=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg',.8)); }; im.onerror=()=>{ URL.revokeObjectURL(u); res(''); }; im.src=u; }); }
+function wallRefresh(){ if(document.getElementById('njWall')) wallAll(); }
+
+/* ===================================================================
+   [Writer 2.5] phone side of Nenjac 6.5: 🏃 AIM + 📌 The Wall
+   =================================================================== */
+['im','wall'].forEach(k=>{ if(!MISC.includes(k)) MISC.push(k); });
+const WXK={man:null};
+const wxKitEnc=p=>'../kit/'+String(p).split('/').map(encodeURIComponent).join('/');
+Object.assign(NJP,{im:()=>wm('im',{}),wall:()=>wm('wall',{}),kitSrc:p=>p?wxKitEnc(p):'',
+  kitFaces:async()=>{ if(!WXK.man){ try{ const r=await fetch('../kit/kit.json',{cache:'no-cache'}); WXK.man=r.ok?await r.json():{files:[]}; }catch(e){ WXK.man={files:[]}; } }
+    return (WXK.man.files||[]).filter(f=>f.p.startsWith('Characters/')).map(f=>{ const parts=f.p.split('/'); return {p:f.p,src:wxKitEnc(f.p),stem:parts[parts.length-1].replace(/\.png$/i,'').toLowerCase().replace(/[^a-z0-9_]+/g,'_'),char:parts.length>2?parts[1]:parts[1].replace(/\.png$/i,'')}; }).sort((a,b)=>a.char.localeCompare(b.char)||a.stem.localeCompare(b.stem)); },
+  imUI:(fresh,m)=>wxImUI(fresh,m)});
+const WXA={open:false};
+function wxImBadge(){ const b=$('#wxAim'); if(!b) return; b.dataset.n=IM.unread||''; b.classList.toggle('has',IM.unread>0); }
+function wxImUI(fresh,m){ wxImBadge(); if(WXA.open){ wxImPaint(); if(document.visibilityState==='visible'){ imMarkRead(); wxImBadge(); } } else if(fresh&&m&&m.from!==imMe()&&!m.nudge) toast(`🏃 ${esc(m.name)}: ${esc(String(m.text).slice(0,60))}`,''); }
+function wxImPaint(){ const L=$('#wxImMsgs'); if(!L) return; const atEnd=L.scrollHeight-L.scrollTop-L.clientHeight<60; L.innerHTML=imMsgsHTML(); if(atEnd||!L._p){ L.scrollTop=L.scrollHeight; L._p=1; } const B=$('#wxImBud'); if(B) B.innerHTML=imBuddies().map(b=>`<span class="${b.on?'on':''} ${b.away?'away':''}">${b.away?'📝':b.on?'🏃':'💤'} <b>${esc(b.name)}</b>${b.away?` <small>${esc(b.st.text)}</small>`:''}</span>`).join('')||'<span><small>No buddies yet</small></span>'; }
+function wxAim(){ WXA.open=true; const body=openSheet('🏃 Nenjac AIM',`<div class="wx-aim"><div class="wx-aim-bud" id="wxImBud"></div><div class="wx-aim-msgs aim-msgs" id="wxImMsgs"></div><div class="aim-emo-host" id="wxImEmo" hidden></div>
+    <div class="wx-aim-in"><button class="chip" data-wxa="emo">😊</button><textarea class="inp" id="wxImIn" rows="1" placeholder="IM…" style="color:${esc(IM.st.c)}"></textarea><button class="btn pri" data-wxa="send" style="width:auto;padding:0 16px">Send</button></div>
+    <div class="row" style="gap:6px;margin-top:8px"><button class="chip" data-wxa="nudge">🔔 Nudge</button><button class="chip" data-wxa="warn">⚠️ Warn</button><button class="chip" data-wxa="away">📝 Away msg</button><button class="chip" data-wxa="snd">${IM.snd?'🔊':'🔇'}</button><input type="color" id="wxImC" value="${esc(IM.st.c)}" style="width:34px;height:30px;border:0;background:none"></div></div>`,{onClose:()=>{ WXA.open=false; }});
+  imLoadFaces().then(wxImPaint); wxImPaint(); imMarkRead(); wxImBadge(); const ta=$('#wxImIn'); ta.oninput=()=>grow(ta); ta.onkeydown=e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); body.querySelector('[data-wxa="send"]').click(); } };
+  $('#wxImC').oninput=e=>{ imSetStyle({c:e.target.value}); ta.style.color=e.target.value; };
+  body.onclick=e=>{ const a=e.target.closest('[data-wxa]')?.dataset.wxa; if(!a) return; tap();
+    if(a==='send'){ if(!ta.value.trim()) return; imSend(ta.value); ta.value=''; grow(ta); wxImPaint(); return; }
+    if(a==='nudge'){ if(Date.now()-(IM.lastNudge||0)<8000) return toast('Easy. One nudge every few seconds.'); IM.lastNudge=Date.now(); imSend('',{nudge:true}); njShake(); return wxImPaint(); }
+    if(a==='warn'){ const b=imBuddies()[0]; if(b){ imWarn(b.k); wxImPaint(); } return; } if(a==='away'){ WXA.open=false; return njStatusOpen(); }
+    if(a==='snd'){ IM.snd=!IM.snd; njLsS('nenjac.imSnd',IM.snd); e.target.textContent=IM.snd?'🔊':'🔇'; return; }
+    if(a==='emo'){ const h=$('#wxImEmo'); h.hidden=!h.hidden; if(!h.hidden) imEmoPicker(code=>{ ta.value=(ta.value?ta.value.replace(/\s*$/,' '):'')+code+' '; ta.focus(); },h); } }; }
+{ const _p=PAGES.scripts; PAGES.scripts=function(){ const P=_p.apply(this,arguments); try{ P.el.querySelector('.hero .row1 .gear')?.insertAdjacentHTML('beforebegin','<button class="gear wx-aimb" id="wxAim" data-wxaim="1" aria-label="AIM">🏃</button><button class="gear" data-wxwall="1" aria-label="The Wall">📌</button>'); setTimeout(wxImBadge,50); }catch(e){} return P; }; }
+document.addEventListener('click',e=>{ if(e.target.closest('[data-wxaim]')){ tap(); return wxAim(); } if(e.target.closest('[data-wxwall]')){ tap(); return wallOpen(); } });
+SYNC.listeners.push(changed=>{ if(changed.has('misc')){ try{ imCatchUp(); wallRefresh(); }catch(e){} } });
+setTimeout(()=>{ imLoadFaces(); IM._n=new Set(imList().filter(m=>m.at<=IM.seen).map(m=>m.id)); imCatchUp(); wxImBadge(); },2500);
+{ const _o=openSettings; openSettings=function(){ _o.apply(this,arguments); const b=$('#sheet .body'); if(!b) return;
+  b.insertAdjacentHTML('beforeend',`<div class="sec">New in 2.5</div><div class="list"><button class="w2-it" data-st65="aim"><span>🏃</span><b class="grow">Nenjac AIM</b><small>IMs, nudges</small></button><button class="w2-it" data-st65="wall"><span>📌</span><b class="grow">The Wall</b><small>shared corkboard</small></button></div>`);
+  b.addEventListener('click',e=>{ const k=e.target.closest('[data-st65]')?.dataset.st65; if(!k) return; tap(); if(k==='aim') return wxAim(); if(k==='wall'){ closeSheet(); return wallOpen(); } }); }; }
+setTimeout(()=>{ if(!PREF.seen25&&CFG&&!document.body.classList.contains('onb')&&!$('#sheet.on')) toast('🆕 Writer 2.5: 🏃 AIM (with nudges) and 📌 The Wall. Buttons up top on Scripts.',''); PREF.seen25=PREF.seen25||!CFG; savePrefs(); },4200);
 
 /* ---------- refresh after sync ---------- */
 function refreshAll(changed){ for(const p of NAV.stack){ if(p.kind==='script'){ if(changed.has('scripts')||changed.has('notes')||changed.has('chars')){ if(!byId('scripts',p.arg)){ if(topPage()===p){ toast('This script was deleted on another device','bad'); pop(); } continue; } p.refresh?.(); } continue; } p.refresh?.(); } renderSyncPill(); }

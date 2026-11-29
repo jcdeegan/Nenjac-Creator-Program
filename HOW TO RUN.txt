@@ -1,4 +1,4 @@
-NENJAC CREATOR 6.4: how to run it
+NENJAC CREATOR 6.5: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
@@ -91,6 +91,48 @@ ON YOUR PHONE
   notes and the wheels. The Pit, Animate and Art Studio work but are made for a big
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
+
+NEW IN 6.5: THE AIM UPDATE
+  🏃 NENJAC AIM (🏃 up top, or Ctrl+K → AIM; on the phone it's 🏃 on Scripts)
+  - Buddy list with the door open/close sounds when Noah signs on/off.
+  - IMs with your own font, color and bold. 😊 picks emoticons, including
+    every kit face (:deegs_mad:). Type :) and friends like it's 2004.
+  - Your status is your AWAY MESSAGE: IM someone who's away and you get
+    their auto response.
+  - 🔔 Nudge shakes his whole screen (and buzzes his phone). ⚠️ Warn is
+    the classic AIM warning level. Pure disrespect.
+  - IMs go through instantly when you're both on, and through the shared
+    show + a phone ping when he's not.
+  💬 CHAT STUDIO (Make → 💬 Chat Studio): fake group chats between
+     characters. Pick a style (AIM, MSN, iMessage, Discord, Facebook 2009,
+     YouTube 2008, Yahoo! Answers, Reddit AITA, Tumblr), add characters,
+     type it like a script (Tab switches who's talking, or type
+     "deegs: yo"). Each message can have a mood face. 🎬 Make 9:16 video
+     records it with typing bubbles and the right sounds (keep the tab in
+     front while it records).
+  📕 FACE-DEX (Kit → 📕 Face-Dex): 20 emotion slots for every main
+     character. Tap a ?, then paste (Ctrl+V) or drop your PNG from Google
+     Drawings. It's named, filed, and sized for you. Pasting a PNG anywhere
+     in the Kit asks whose face it is.
+  - New faces show up as AIM emoticons, in screensavers, as mood pics in
+    chats, and pop up around the app (delete something, angry face).
+    Ctrl+K → Faces react to turn that off.
+  - 🖼 FACE MUSEUM: the newest face hangs on Home. Click for the gallery.
+  🎨 SKINS (Ctrl+K → Skins): Windows XP, Frutiger Aero, MySpace/Geocities,
+     YouTube 2008, Wii. Each computer picks its own.
+  🖥 SCREENSAVER (Ctrl+K → Screensaver): DVD Deegs, 3D pipes, the flying
+     cast, a starfield of faces. Starts after 5 minutes away (you can
+     change it). Never while you're recording or rendering.
+  📌 THE WALL (Write → 📌 The Wall, or 📌 on the phone): one big shared
+     corkboard. Double-click for a sticky. Faces, pictures (or paste one),
+     links, big text. Drag to move, scroll/pinch to zoom.
+  😂 MEMES (Make → 😂 Memes): classic Impact, Nah/Yeah, galaxy brain,
+     caption on top, demotivational poster.
+  👾 DISCORD PACK (Make → 👾): 128px emojis named like :deegs_mad: (a
+     free server holds 50), and reaction GIFs (shake, bounce, zoom, spin,
+     talk, rainbow…) with an Impact caption.
+  🎮 GAME BOX (Make → 🎮): fake PS1, N64, PS2, GameCube and Wii covers.
+     Same editor as the thumbnail lab.
 
 NEW IN 6.4: THE KIT + CREW UPDATE
   🎭 KIT (Make → Kit)
