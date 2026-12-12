@@ -1164,7 +1164,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ago=t=>{ if(!t) return ''; const d=(Date.now()-t)/1000; if(d<60) return 'just now'; if(d<3600) return Math.floor(d/60)+'m ago'; if(d<86400) return Math.floor(d/3600)+'h ago'; if(d<86400*7) return Math.floor(d/86400)+'d ago'; return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const APP_VER='2.8';
+const APP_VER='2.9';
 Object.assign(GROUPS,{'Main Cast':'#4a86e8','Side Characters':'#e69138','Background Cast':'#9aa3b2','Real Life':'#c2255c','Classic Nenjac':'#a1887f','Fusions':'#cc5de8'});
 const PREF=Object.assign({view:'chat',alt:true,hints:true,fs:17,theme:'auto'},lsGet('nwriter.prefs',{}));
 function savePrefs(){ lsSet('nwriter.prefs',PREF); }
@@ -4296,8 +4296,8 @@ function rdSegTitle(s){ if(!s) return ''; const it=s.id&&RD.lib.items[s.id], sh=
 
 /* ---------- synth station IDs + the phone ring ---------- */
 async function rdJingle(st,v,hol){ const k='j:'+st+':'+v+':'+(hol||''); if(RD.cache2?.[k]) return RD.cache2[k]; RD.cache2=RD.cache2||{};
-  const h=rdHash(st+':'+v), scales=[[0,4,7,12,16],[0,3,7,10,12],[0,5,7,12,14],[0,4,7,11,14]], sc=hol==='hal'?[0,3,6,10,12]:hol==='xmas'?[0,4,7,12,16]:scales[h%4], root=[196,220,246.94,261.63,293.66][(h>>3)%5], wave=['triangle','sine','square'][(h>>6)%3];
-  const a=await impRender(RD_JD/1000,function rdJ(oc,D){ const seq=[0,1,2,3,4].map(i=>sc[(i+(h>>9))%sc.length]); seq.sort((x,y)=>(h>>12)&1?y-x:x-y);
+  const h=rdHash(st+':'+v), scales=[[0,4,7,12,16],[0,3,7,10,12],[0,5,7,12,14],[0,4,7,11,14]], sc=hol==='hal'?[0,3,6,10,12]:hol==='xmas'?[0,4,7,12,16]:scales[(h>>>0)%4], root=[196,220,246.94,261.63,293.66][(h>>>3)%5], wave=['triangle','sine','square'][(h>>>6)%3];
+  const a=await impRender(RD_JD/1000,function rdJ(oc,D){ const seq=[0,1,2,3,4].map(i=>sc[(i+(h>>>9))%sc.length]); seq.sort((x,y)=>(h>>12)&1?y-x:x-y);
     seq.forEach((n,i)=>{ const f=root*Math.pow(2,n/12), t=.25+i*.2; oNote(oc,D,{t,f,d:i===4?1.6:.32,type:wave,g:.16,lp:3200,r:.4}); oNote(oc,D,{t,f:f*2,d:i===4?1.4:.25,type:'sine',g:.07,lp:6000,r:.5}); });
     oKick(oc,D,.25,.7); oKick(oc,D,1.05,.6); const n=impNoise(oc,1.2); n.connect(oF(oc,'bandpass',2400,.6)).connect(oHit(oc,D,.05,.3,.18,.7)); n.start(.05);
     [0,7,12].forEach(n2=>oNote(oc,D,{t:1.05,f:root/2*Math.pow(2,n2/12),d:2.4,type:'sawtooth',g:.06,lp:900,r:1.2}));

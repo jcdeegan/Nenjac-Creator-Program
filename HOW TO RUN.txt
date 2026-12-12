@@ -1,4 +1,4 @@
-NENJAC CREATOR 6.8: how to run it
+NENJAC CREATOR 6.9: how to run it
 =================================
 The whole object-show studio in one file: write it, draw it, voice it, score it,
 animate it, post it.
@@ -93,6 +93,18 @@ ON YOUR PHONE
   notes and the wheels. The Pit, Animate and Art Studio work but are made for a big
   screen. Connect the shared show on your phone too and lines you record there show up
   on your computer.
+
+NEW IN 6.9: MAKE STUFF
+  Make → 🖨️ Make Stuff (or Ctrl+K → "Make Stuff").
+  💿 Discs at exact Kunaki sizes: episode DVD, Season 1 DVD (+ DVD menus), BANNED
+     Classic Edition DVD, and a Nenjac CD-ROM. 🔍 Kunaki check before you download.
+     💽 "Make what goes ON the disc" builds the CD-ROM's contents as one zip.
+  🖨️ Print: Playbill (booklet PDF), papercraft theater, 2027 calendar, membership
+     cards, trading cards.
+  🎨 Title cards (animated PNG sequences for Premiere), wallpaper maker, Mac folder
+     icons, YouTube channel art.
+  📸 Nenjac in the wild (characters in your photos), 🧶 rug pattern + yarn list,
+  🗣 background voice bank (Radio → Shows).
 
 NEW IN 6.8: SONGS, VOICES + HOLIDAYS (all in the 📻 radio)
 --------------------------------------------------------------
