@@ -7481,7 +7481,7 @@ drawWheel=function(){ whRender(); }; spinWheel=function(){ whSpin(); };
    points, storage safety, one-tab guard, error catcher, offline app,
    help menu, what's new, accessibility.
    =================================================================== */
-const APP_NAME='Nenjac Creator', APP_VER='7.0', BACKUP_FORMAT=2;
+const APP_NAME='Nenjac Creator', APP_VER='7.1', BACKUP_FORMAT=2;
 const showName = () => (S.settings.showName||'').trim() || 'Nenjac';
 S.version = Math.max(S.version||1, 4);
 const ONLINE_APP = /^https?:$/.test(location.protocol);
@@ -7517,6 +7517,9 @@ const CHANGELOG=[
     ['🎚','Mic matcher + 📜 teleprompter','Takes from different mics get nudged toward one shared sound (originals never change). The teleprompter scrolls a character’s lines, or anything you paste, big.'],
     ['🖼','Thumbnail lab','YouTube thumbnails with kit characters (white outline, glow), kit backgrounds or a frame you upload, arrows, circles, emoji and real old-school WordArt: 3D, arch, wave, bulge, rainbow, chrome, fire. Make a B version and compare them at feed size.'],
     ['🟢','Status, devices, clack, offline','Set a status (with presets and an expiry). 📱 Devices shows every phone and computer and its version, and old versions reload themselves when nobody is typing. ⌨️ Hear Noah typing when you write live. 📦 Offline copy: one file with the app, your show and the kit.']]},
+  {v:'7.1',title:'✨ Simple Mode',items:[
+    ['✨','Simple Mode','One button (✨ Simple, top right, or Alt+Shift+E) keeps just the ✍️ Writing Desk and the 🎙 Voice Booth. No hubs, ticker, pet, wallet, pop-ups or confetti. The desk toolbar fits on one line (⋯ More shows the rest). It remembers it\'s on and which room you were in. 🎪 Everything brings the whole app back.'],
+    ['🎙','Clean takes','Nothing in the app makes a sound while you record, and music that\'s playing (Vibe Station, the radio) pauses when a take starts so it stays out of your line.']]},
   {v:'7.0',title:'🏙 Papercraft City',items:[
     ['🗺','Ground tiles','Make Stuff → 🏙 Papercraft City. Roads (straight, corner, T, 4-way, dead end), grass, sidewalk, plaza, parking, water, shore, dirt, sand, train tracks, a solid color or your own image. Street names painted on the road, crosswalks, cracks + oil stains, and alignment triangles so tiles line up into a city as big as your floor. Big (7.5") or small (3.6") tiles.'],
     ['🏢','Buildings','11 starters (Nenjac Theater, Papa Nottony\'s, Fat Larry\'s, the police station, Nenjac High, a skyscraper, apartments, a corner store, a warehouse, a motel, a house) or your own. Change the size, floors, roof (flat, peaked, slanted), walls (brick, siding, stone, glass, concrete, planks), windows, doors, store windows, awnings, signs, Nenjac damage (graffiti, broken + boarded windows, scorch marks) and lights on. Your pictures can go on any wall (the whole wall, a mural or the sign) and the roof. Tall buildings print in parts that tuck into each other.'],
@@ -44134,3 +44137,103 @@ if(!FIRST_RUN&&!S.settings.seen700) setTimeout(()=>{ if($('#tour')||$('.hello40'
   $('#h700go').onclick=()=>{ done(); msOpen(); }; $('#h700w').onclick=()=>{ done(); openWhatsNew(); }; $('#h700x').onclick=done; },2600);
 if(FIRST_RUN) S.settings.seen700=true;
 
+
+
+/* ===================================================================
+   [7.1] ✨ SIMPLE MODE
+   Just the Writing Desk and the Voice Booth. No hubs, no ticker, no pet,
+   no wallet, no confetti, no pop-ups. Remembers that it's on and which
+   of the two rooms you were in. One button brings everything back.
+   Per computer (it's a setting, so it doesn't sync).
+   =================================================================== */
+const SIMPLE_SCR=['desk','voice'];
+const simpleOn=()=>!!S.settings.simple;
+const SIMPLE_KEEP=['readBtn','stuckBtn','findBtn','draftBtn','focusBtn','importBtn','exportBtn'];
+document.head.insertAdjacentHTML('beforeend',`<style id="simpleCss">
+#simpleBtn{width:auto;padding:0 12px;font-weight:800;font-size:13px;white-space:nowrap}
+#simpleNav{display:none}
+body.simple #simpleNav{display:flex;gap:10px;align-items:center;margin-left:14px}
+#simpleNav .sn-tab{display:flex;align-items:center;gap:8px;padding:9px 18px;border:3px solid #111;border-radius:14px;background:#fff;font-family:inherit;font-weight:800;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 3px 0 #111;color:#111}
+#simpleNav .sn-tab.on{background:var(--yellow,#ffd23f)}
+#simpleNav .sn-tab:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+#simpleNav .sn-tab kbd{font:600 10px/1 ui-monospace,monospace;opacity:.55;border:1px solid currentColor;border-radius:4px;padding:2px 4px}
+body.simple #hubs,body.simple #tabs,body.simple #hubbar,body.simple .ticker,body.simple #holGar,body.simple #holFx,body.simple #fx,body.simple #pet,body.simple #cameo,
+body.simple .clouds,body.simple .weather,body.simple footer.grass,body.simple .hello40,body.simple .ach-pop,body.simple .confetti,
+body.simple #studioBtn{display:none!important}
+body.simple .hdr-right>*:not(#nightBtn):not(#openSettings):not(#helpBtn):not(#cmdBtn):not(#simpleBtn):not(#notesBtn){display:none!important}
+body.simple #simpleBtn{background:#111;color:#fff}
+body.simple #app{grid-template-rows:auto minmax(0,1fr)}
+body.simple main{padding-bottom:16px}
+body.simple .toasts{top:auto;bottom:18px;right:18px;left:auto}
+/* desk: two columns, quieter left side, toolbar on one line + More */
+body.simple .desk{grid-template-columns:230px minmax(0,1fr);max-width:1120px;margin:0 auto}
+body.simple .desk aside.side-right{display:none}
+body.simple .desk.show-right{grid-template-columns:230px minmax(0,1fr) 290px;max-width:1440px}
+body.simple .desk.show-right aside.side-right{display:flex}
+body.simple .desk.focus{grid-template-columns:0 minmax(0,1fr) 0}
+body.simple .side-scripts .sep,body.simple .side-scripts h3:not(.grow),body.simple .side-scripts .legend{display:none}
+body.simple:not(.sm-more) #toolbar .sm-x{display:none!important}
+body.simple #findBtn::after{content:' Find'}
+body.simple #draftBtn::after{content:' Drafts'}
+body.simple #focusBtn::after{content:' Focus'}
+body.simple #prmBtn::after{content:' Prompter'}
+body.simple #sprintBtn::after{content:' Sprint'}
+body.simple #toggleRight::after{content:' Stats'}
+body.simple #paperBtn::after{content:' Paper'}
+#smMore{display:none}
+body.simple #smMore{display:inline-flex}
+/* voice booth: let the header wrap instead of clipping */
+body.simple #scr-voice .vb-head,body.simple #scr-voice .vb-top{flex-wrap:wrap}
+/* anything outside the two rooms gets a way back */
+#simpleBack{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95}
+body.simple.simple-away #simpleBack{display:block}
+</style>`);
+$('.marquee .logo')?.insertAdjacentHTML('afterend',`<nav id="simpleNav" aria-label="Simple Mode rooms"><button class="sn-tab" data-sn="desk">✍️ Writing Desk</button><button class="sn-tab" data-sn="voice">🎙 Voice Booth</button></nav>`);
+$('.hdr-right')?.insertAdjacentHTML('afterbegin','<button class="iconbtn" id="simpleBtn" title="Simple Mode: just the Writing Desk and the Voice Booth (Alt+Shift+E)">✨ Simple</button>');
+document.body.insertAdjacentHTML('beforeend','<button class="btn primary" id="simpleBack">↩ Back to Simple Mode</button>');
+$('#exportMenu')?.insertAdjacentHTML('beforebegin','<button class="tbtn" id="smMore" title="Show the rest of the writing tools">⋯ More</button>');
+$('#smMore')?.addEventListener('mousedown',e=>{ e.preventDefault(); document.body.classList.toggle('sm-more'); S.settings.simpleMore=document.body.classList.contains('sm-more'); save(); simpleTagTools(); });
+function simpleTagTools(){ const tb=$('#toolbar'); if(!tb) return;
+  [...tb.querySelectorAll(':scope > .tbtn, :scope > button')].forEach(b=>{ if(b.id==='smMore') return; b.classList.toggle('sm-x',!SIMPLE_KEEP.includes(b.id)); });
+  const m=$('#smMore'); if(m) m.textContent=document.body.classList.contains('sm-more')?'✕ Less':'⋯ More'; }
+function simpleMark(){ const away=simpleOn()&&!SIMPLE_SCR.includes(current); document.body.classList.toggle('simple-away',away);
+  $$('#simpleNav [data-sn]').forEach(b=>b.classList.toggle('on',b.dataset.sn===current)); }
+function simpleApply(){ const on=simpleOn(); document.body.classList.toggle('simple',on); document.body.classList.toggle('sm-more',on&&!!S.settings.simpleMore);
+  const b=$('#simpleBtn'); if(b){ b.innerHTML=on?'🎪 Everything':'✨ Simple'; b.title=on?'Bring back the whole app (Alt+Shift+E)':'Simple Mode: just the Writing Desk and the Voice Booth (Alt+Shift+E)'; }
+  simpleTagTools(); simpleMark(); }
+function simpleToggle(force){ S.settings.simple=force==null?!simpleOn():!!force; save(); simpleApply();
+  if(simpleOn()){ if(!SIMPLE_SCR.includes(current)) go(S.settings.simpleScr||'desk'); toast('✨ Simple Mode. Just the desk and the booth. 🎪 Everything brings it all back.','good'); }
+  else { toast('🎪 Everything is back.'); } }
+{ const _g=go; go=function(scr,...a){
+    if(simpleOn()&&(scr==='lobby'||scr==='hq')) scr=SIMPLE_SCR.includes(current)?current:(S.settings.simpleScr||'desk');
+    const r=_g(scr,...a);
+    if(simpleOn()&&SIMPLE_SCR.includes(scr)&&S.settings.simpleScr!==scr){ S.settings.simpleScr=scr; save(); }
+    if(scr==='desk') setTimeout(simpleTagTools,0);
+    simpleMark(); return r; }; }
+$('#simpleNav')?.addEventListener('click',e=>{ const b=e.target.closest('[data-sn]'); if(b) go(b.dataset.sn); });
+$('#simpleBtn')?.addEventListener('click',()=>simpleToggle());
+$('#simpleBack')?.addEventListener('click',()=>go(S.settings.simpleScr||'desk'));
+document.addEventListener('keydown',e=>{ if(e.altKey&&e.shiftKey&&e.code==='KeyE'){ e.preventDefault(); simpleToggle(); } },true);
+/* quiet: nothing pops up about bucks, cameos or achievements while you work */
+{ const _t=toast; toast=function(msg,kind){ if(simpleOn()&&/N\$|Nenjac Bucks|Casino|Empire|cameo|ACHIEVEMENT|🏆/i.test(String(msg||''))) return; return _t(msg,kind); }; }
+{ const _u=unlock; unlock=function(id){ if(!simpleOn()) return _u(id); const _s=sfx; sfx=function(){}; try{ return _u(id); } finally{ sfx=_s; } }; }
+{ const _c=commands; commands=function(){ const C=_c(); C.unshift({ico:'✨',label:simpleOn()?'Turn Simple Mode off (show everything)':'Simple Mode: just the desk + the booth',run:()=>simpleToggle(),kw:'simple mode easy minimal clean desk booth overwhelming less'}); return C; }; }
+simpleApply();
+if(simpleOn()) setTimeout(()=>{ if(!SIMPLE_SCR.includes(current)) go(S.settings.simpleScr||'desk'); else simpleMark(); },0);
+
+/* ===================================================================
+   [7.1] 🎙 CLEAN TAKES
+   Nothing in the app makes a sound while the Voice Booth is recording
+   (achievements, cameos, the pet, the bucks), and any music that's
+   playing (Vibe Station, the radio) pauses when a take starts so it
+   doesn't end up in your line.
+   =================================================================== */
+{ const _s=sfx; sfx=function(k){ if(typeof VB!=='undefined'&&(VB.recording||VB.counting)) return; return _s(k); }; }
+new MutationObserver(()=>{ const rec=document.body.classList.contains('vb-recording'); if(rec&&!CT_PAUSED){ CT_PAUSED=true; let n=0; $$('audio,video').forEach(m=>{ if(!m.paused&&!m.closest('#scr-voice')){ try{ m.pause(); n++; }catch(_){} } }); if(n) toast('⏸ Paused the music so it stays out of your take.'); } if(!rec) CT_PAUSED=false; }).observe(document.body,{attributes:true,attributeFilter:['class']});
+var CT_PAUSED=false;
+
+/* ---------- 7.1 hello ---------- */
+if(!FIRST_RUN&&!S.settings.seen710&&!simpleOn()) setTimeout(()=>{ if($('#tour')||$('.hello40')||current==='booth'||$('#wqEd')) return; document.body.insertAdjacentHTML('beforeend',`<div class="hello40" id="hello710" role="status"><div class="h40-art">${castArt('Deegs')}</div><div><b>7.1: Simple Mode.</b><p>Too much going on? ✨ Simple (top right) keeps just the ✍️ Writing Desk and the 🎙 Voice Booth. It remembers, and 🎪 Everything brings the rest back.</p><div class="row"><button class="btn sm primary" id="h710go">✨ Try Simple Mode</button><button class="btn sm" id="h710x">Later</button></div></div></div>`);
+  const done=()=>{ ['seen710','seen700','seen690','seen680','seen670','seen660','seen650','seen640','seen620','seen610','seen600'].forEach(k=>S.settings[k]=true); save(); $('#hello710')?.remove(); };
+  $('#h710go').onclick=()=>{ done(); simpleToggle(true); }; $('#h710x').onclick=done; },3200);
+if(FIRST_RUN) S.settings.seen710=true;
